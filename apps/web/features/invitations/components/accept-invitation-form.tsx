@@ -13,7 +13,7 @@ import {
   FormMessage,
 } from "@/shared/components/ui/form";
 import { Input } from "@/shared/components/ui/input";
-import { ApiError } from "@/shared/lib/api-client";
+import { useApiErrorText } from "@/shared/hooks/use-api-error-text";
 import { useAcceptInvitation } from "../hooks";
 import { createAcceptInvitationFormSchema, type AcceptInvitationFormValues } from "../schemas";
 
@@ -26,7 +26,7 @@ interface AcceptInvitationFormProps {
 export function AcceptInvitationForm({ token, email, accountExists }: AcceptInvitationFormProps) {
   const acceptInvitation = useAcceptInvitation(token);
   const t = useTranslations("Invite.AcceptInvitationForm");
-  const tToasts = useTranslations("Toasts");
+  const errorText = useApiErrorText();
   const form = useForm<AcceptInvitationFormValues>({
     resolver: zodResolver(createAcceptInvitationFormSchema(accountExists)),
     defaultValues: { firstName: "", lastName: "", password: "" },
@@ -94,11 +94,7 @@ export function AcceptInvitationForm({ token, email, accountExists }: AcceptInvi
         />
 
         {acceptInvitation.isError && (
-          <p className="text-sm text-destructive">
-            {acceptInvitation.error instanceof ApiError
-              ? acceptInvitation.error.message
-              : tToasts("genericError")}
-          </p>
+          <p className="text-sm text-destructive">{errorText(acceptInvitation.error)}</p>
         )}
 
         <Button type="submit" disabled={acceptInvitation.isPending}>
