@@ -82,6 +82,37 @@ describe("apiFetch", () => {
     });
   });
 
+  it("carries the code and the Retry-After wait of a rate-limit refusal", async () => {
+    mockFetchOnce({
+      ok: false,
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: new Headers({ "Retry-After": "42" }),
+      json: async () => ({ code: "TOO_MANY_REQUESTS", message: "Too many requests." }),
+    });
+
+    await expect(apiFetch("/auth/login")).rejects.toMatchObject({
+      status: 429,
+      code: "TOO_MANY_REQUESTS",
+      retryAfterSeconds: 42,
+    });
+  });
+
+  it("leaves the wait unknown when Retry-After is missing or not a number of seconds", async () => {
+    mockFetchOnce({
+      ok: false,
+      status: 429,
+      statusText: "Too Many Requests",
+      headers: new Headers({ "Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT" }),
+      json: async () => ({ code: "TOO_MANY_REQUESTS" }),
+    });
+
+    const error = await apiFetch("/auth/login").catch((e: unknown) => e);
+
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).retryAfterSeconds).toBeUndefined();
+  });
+
   it("joins array validation messages from class-validator", async () => {
     mockFetchOnce({
       ok: false,

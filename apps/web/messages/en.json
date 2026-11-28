@@ -762,5 +762,9 @@
       "denied": "You didn't allow access in Notion. Press the button again when you're ready.",
       "failed": "Something went wrong connecting to Notion. Please try again."
     }
+  },
+  "ApiErrors": {
+    "tooManyRequests": "Too many attempts. Try again in {seconds} s.",
+    "tooManyRequestsSoon": "Too many attempts. Try again in a moment."
   }
 }

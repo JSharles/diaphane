@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { useInvitationDetails } from "@/features/invitations/hooks";
+import { ApiError } from "@/shared/lib/api-client";
 import InvitePage from "./page";
 
 vi.mock("react", async (importOriginal) => {
@@ -65,6 +66,20 @@ describe("InvitePage", () => {
     renderPage();
 
     expect(screen.getByText("invalidLink")).toBeInTheDocument();
+  });
+
+  it("says the reading was refused, not that the link is invalid, when rate-limited", () => {
+    mockedUseInvitationDetails.mockReturnValue({
+      data: undefined,
+      isPending: false,
+      isError: true,
+      error: new ApiError("Too many requests.", 429, "TOO_MANY_REQUESTS", 30),
+    } as unknown as ReturnType<typeof useInvitationDetails>);
+
+    renderPage();
+
+    expect(screen.getByText("tooManyRequests")).toBeInTheDocument();
+    expect(screen.queryByText("invalidLink")).not.toBeInTheDocument();
   });
 
   it("shows a no-longer-available message for an expired invitation", () => {
