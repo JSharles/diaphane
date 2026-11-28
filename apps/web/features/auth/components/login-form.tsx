@@ -15,14 +15,14 @@ import {
 } from "@/shared/components/ui/form";
 import { PasswordInput } from "@/shared/components/ui/password-input";
 import { Input } from "@/shared/components/ui/input";
-import { ApiError } from "@/shared/lib/api-client";
+import { useApiErrorText } from "@/shared/hooks/use-api-error-text";
 import { useLogin } from "../hooks";
 import { createLoginFormSchema, type LoginFormValues } from "../schemas";
 
 export function LoginForm() {
   const login = useLogin();
   const t = useTranslations("Auth.LoginForm");
-  const tToasts = useTranslations("Toasts");
+  const errorText = useApiErrorText();
   const loginFormSchema = useMemo(
     () =>
       createLoginFormSchema({
@@ -78,9 +78,7 @@ export function LoginForm() {
           )}
         />
         {login.isError && (
-          <p className="text-sm text-destructive">
-            {login.error instanceof ApiError ? login.error.message : tToasts("genericError")}
-          </p>
+          <p className="text-sm text-destructive">{errorText(login.error)}</p>
         )}
         <Button type="submit" disabled={login.isPending}>
           {login.isPending ? t("submitPending") : t("submit")}

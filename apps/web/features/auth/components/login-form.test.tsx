@@ -79,6 +79,19 @@ describe("LoginForm", () => {
     expect(screen.getByText("Invalid credentials")).toBeInTheDocument();
   });
 
+  it("words a rate-limit refusal itself instead of showing the API's English message", () => {
+    mockedUseLogin.mockReturnValue({
+      ...baseMutation(),
+      isError: true,
+      error: new ApiError("Too many requests. Try again in 42 seconds.", 429, "TOO_MANY_REQUESTS", 42),
+    } as unknown as ReturnType<typeof useLogin>);
+
+    render(<LoginForm />);
+
+    expect(screen.getByText("tooManyRequests")).toBeInTheDocument();
+    expect(screen.queryByText(/Too many requests/)).not.toBeInTheDocument();
+  });
+
   it("disables the submit button while pending", () => {
     mockedUseLogin.mockReturnValue({
       ...baseMutation(),

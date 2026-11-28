@@ -762,5 +762,9 @@
       "denied": "Vous n’avez pas autorisé l’accès dans Notion. Appuyez à nouveau sur le bouton quand vous êtes prêt.",
       "failed": "Une erreur est survenue lors de la connexion à Notion. Merci de réessayer."
     }
+  },
+  "ApiErrors": {
+    "tooManyRequests": "Trop de tentatives. Réessayez dans {seconds} s.",
+    "tooManyRequestsSoon": "Trop de tentatives. Réessayez dans un instant."
   }
 }
