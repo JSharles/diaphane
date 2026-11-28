@@ -22,7 +22,7 @@ export function GlassBar({ children }: { children: ReactNode }) {
 
   if (!mounted) {
     return (
-      <div className="mx-auto flex h-16 max-w-6xl items-center rounded-2xl border border-white/8 bg-pane p-2 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center rounded-2xl bg-pane p-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.07)] backdrop-blur-md">
         {children}
       </div>
     );
@@ -35,6 +35,17 @@ export function GlassBar({ children }: { children: ReactNode }) {
       // A narrow refraction band: the wide default drew a visible ring at
       // the edge instead of bending what passes under it.
       borderWidth={0.03}
+      // The landing is Encre whatever the OS preference: without this a Mac
+      // in light mode got the light variant and its hard white frame.
+      tone="dark"
+      // Calmer refraction: the default bend and colour split tore the hero
+      // title apart as it scrolled under the bar. A light tint and a touch
+      // of blur keep the glass felt without fighting the text beneath.
+      distortionScale={-90}
+      greenOffset={6}
+      blueOffset={12}
+      displace={3}
+      backgroundOpacity={0.3}
       className="mx-auto max-w-6xl"
     >
       {children}
