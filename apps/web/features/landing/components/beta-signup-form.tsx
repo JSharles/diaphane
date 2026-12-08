@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type FormEvent } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
@@ -13,6 +13,7 @@ type Status = "idle" | "submitting" | "done" | "invalid" | "error";
 // in the hero and in the closing band; the nav links to the hero's one.
 export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: "center" | "start" }) {
   const t = useTranslations("Landing.beta");
+  const locale = useLocale();
   const fieldId = useId();
   const messageId = useId();
   const [email, setEmail] = useState("");
@@ -28,7 +29,7 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
     }
     setStatus("submitting");
     try {
-      await joinBeta(value);
+      await joinBeta(value, locale);
       setStatus("done");
     } catch {
       setStatus("error");

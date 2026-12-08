@@ -1,6 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { EMAIL_CLIENT, type EmailClient } from './email-client';
+import {
+  betaConfirmationEmail,
+  type BetaConfirmationLocale,
+} from './beta-confirmation-email';
 import { invitationEmail, type InvitationEmailInput } from './invitation-email';
 
 // What the rest of the API asks of email: one method per email the product
@@ -23,6 +27,18 @@ export class MailerService {
       throw new Error('MAIL_FROM is not configured.');
     }
     const { subject, text, html } = invitationEmail(input);
+    await this.client.send({ from, to: input.to, subject, text, html });
+  }
+
+  async sendBetaConfirmation(input: {
+    to: string;
+    locale: BetaConfirmationLocale;
+  }): Promise<void> {
+    const from = this.config.get<string>('MAIL_FROM');
+    if (!from) {
+      throw new Error('MAIL_FROM is not configured.');
+    }
+    const { subject, text, html } = betaConfirmationEmail(input.locale);
     await this.client.send({ from, to: input.to, subject, text, html });
   }
 }

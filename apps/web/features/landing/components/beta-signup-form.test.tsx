@@ -4,7 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { BetaSignupForm } from "./beta-signup-form";
 
 const joinBeta = vi.fn();
-vi.mock("../api", () => ({ joinBeta: (email: string) => joinBeta(email) }));
+vi.mock("../api", () => ({
+  joinBeta: (email: string, locale: string) => joinBeta(email, locale),
+}));
 
 describe("BetaSignupForm", () => {
   beforeEach(() => {
@@ -27,7 +29,7 @@ describe("BetaSignupForm", () => {
     await userEvent.type(screen.getByRole("textbox", { name: "label" }), " dev@agence.fr ");
     await userEvent.click(screen.getByRole("button", { name: "cta" }));
 
-    expect(joinBeta).toHaveBeenCalledWith("dev@agence.fr");
+    expect(joinBeta).toHaveBeenCalledWith("dev@agence.fr", "fr");
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("success"));
   });
 

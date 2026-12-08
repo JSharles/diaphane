@@ -50,6 +50,8 @@ const DELEGATE_NAMES = [
   // Durable generation delegates.
   'generationOperation',
   'generationAttempt',
+  // Landing beta signups.
+  'betaSignup',
 ] as const;
 
 type DelegateName = (typeof DELEGATE_NAMES)[number];
