@@ -117,7 +117,7 @@ export function ClientTimeline({
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <p className="font-medium">{milestone.title}</p>
               {milestone.when && (
-                <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                <p className="ui-meta text-muted-foreground">
                   {milestone.when}
                 </p>
               )}
@@ -157,7 +157,7 @@ export function ClientTimeline({
                         {substep.title}
                       </span>
                       {substep.when && (
-                        <span className="shrink-0 text-xs uppercase tracking-wide text-muted-foreground">
+                        <span className="shrink-0 ui-meta text-muted-foreground">
                           {substep.when}
                         </span>
                       )}

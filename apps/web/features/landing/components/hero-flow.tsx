@@ -217,7 +217,7 @@ export function HeroFlow() {
             className="absolute flex -translate-x-full -translate-y-1/2 items-center gap-3"
             style={{ left: pct(x + 16, 1000), top: pct(y, 400) }}
           >
-            <span className="font-mono text-[0.6875rem] tracking-[0.08em] whitespace-nowrap text-fg-2 uppercase">
+            <span className="ui-meta whitespace-nowrap text-fg-2">
               {t(`inputs.${key}`)}
             </span>
             <span
@@ -237,7 +237,7 @@ export function HeroFlow() {
         {KINDS.map((k) => (
           <p
             key={k}
-            className="absolute left-0 -translate-y-1/2 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase"
+            className="absolute left-0 -translate-y-1/2 ui-meta text-fg-3"
             style={{ top: pct(k === "docs" ? 12 : 392, 400) }}
           >
             {t(`groups.${k}`)}
@@ -274,7 +274,7 @@ export function HeroFlow() {
           {INPUTS.map(({ key, icon: Icon, chip }) => (
             <li
               key={key}
-              className="flex items-center gap-1.5 rounded-md border border-hairline-strong px-2 py-1 font-mono text-[0.6875rem] text-fg-2 uppercase"
+              className="flex items-center gap-1.5 ui-meta rounded-md border border-hairline-strong px-2 py-1 text-fg-2"
             >
               <span
                 aria-hidden="true"
@@ -347,7 +347,7 @@ function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
         <p className="flex items-center gap-2">
           <Emblem className="size-5" />
           <span className="text-sm font-medium text-foreground">{t("hub.name")}</span>
-          <span className="ml-auto font-mono text-[0.625rem] tracking-[0.08em] text-machine uppercase">
+          <span className="ui-meta ml-auto text-fg-3">
             {t("hub.tagline")}
           </span>
         </p>

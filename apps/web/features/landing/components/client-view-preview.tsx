@@ -47,7 +47,7 @@ export function ClientViewPreview() {
 
   return (
     <div className="flex flex-col gap-4">
-      <span className="ui-eyebrow w-fit">
+      <span className="ui-meta w-fit text-fg-3">
         {t("label")}
       </span>
       <div data-theme="lait" className="rounded-lg bg-background p-5 text-foreground sm:p-6">

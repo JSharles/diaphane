@@ -12,7 +12,7 @@ export function AiPreview() {
 
   return (
     <div className="flex flex-col gap-4">
-      <span className="ui-eyebrow w-fit">
+      <span className="ui-meta w-fit text-fg-3">
         {t("badge")}
       </span>
 

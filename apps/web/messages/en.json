@@ -82,16 +82,10 @@
       "accessTitle": "Clients view; they do not edit",
       "accessDescription": "Their workspace is read-only, while your working process stays in your tools.",
       "documentPreview": {
-        "documentBadge": "One document, sorted and explained by the AI",
+        "documentBadge": "One document, written into sections by the AI",
         "sourceLabel": "Source document",
         "sourceTitle": "Project brief v3.docx",
         "sourceExcerpt": "Goals, business rules, user journeys, and next steps are mixed together in one working document.",
-        "classifyTitle": "1. Classify",
-        "classifyDescription": "Every passage goes to the right topic.",
-        "structureTitle": "2. Structure",
-        "structureDescription": "Information is split into useful parts.",
-        "simplifyTitle": "3. Explain",
-        "simplifyDescription": "Content becomes clear without losing meaning.",
         "clientLabel": "In Diaphane",
         "reviewStatus": "Needs review",
         "projectCategory": "The site",
@@ -101,7 +95,13 @@
         "sectionText": "Clients find progress, decisions, and useful context in an organized view without digging through working documents.",
         "controlLabel": "Before publishing:",
         "controlText": "you review and approve every proposed rubrique.",
-        "rubriquesLabel": "Your rubriques"
+        "rubriquesLabel": "Your rubriques",
+        "storeTitle": "1. Kept as it is",
+        "storeDescription": "The document is stored without being split or changed.",
+        "referenceTitle": "2. Reference document",
+        "referenceDescription": "The AI writes one common base from all your sources.",
+        "rubriqueTitle": "3. Section",
+        "rubriqueDescription": "Each section is written from that base, at the level you choose."
       }
     },
     "howItWorks": {
@@ -112,7 +112,7 @@
       "connectTitle": "Connect your sources",
       "connectDescription": "Link your board and add PDFs, documents, images, or Notion pages. GitHub Projects is the first available board integration.",
       "contextTitle": "The AI translates and organizes, you review",
-      "contextDescription": "Tasks are rewritten in plain language. Documents are sorted, structured, then explained in rubriques you review.",
+      "contextDescription": "Tasks are rewritten in plain language. From your documents, the AI writes a reference document, then the sections you define.",
       "inviteTitle": "Review, then share",
       "inviteDescription": "Approve the rubriques to publish, then share a secure invitation. Your client can only access the relevant project."
     },
@@ -125,7 +125,7 @@
       "card2Title": "Keep working in your project tracker",
       "card2Description": "Your board remains your workspace. Diaphane creates a client-friendly view from it.",
       "card3Title": "Transform existing documentation",
-      "card3Description": "Diaphane sorts, structures and explains the content; you approve every rubrique before publishing."
+      "card3Description": "The AI draws a reference document from it, then writes your sections; you approve each one before it is published."
     },
     "clients": {
       "eyebrow": "For clients",
@@ -166,7 +166,7 @@
       "q1": "Does Diaphane replace my project tracker?",
       "a1": "No. Your board remains where you manage the project. Diaphane reads a GitHub Projects board; it is the only tracker integration for now.",
       "q2": "What does Diaphane do with my documents?",
-      "a2": "Diaphane analyzes their content, sorts it into the project's rubriques, structures it, then explains it in plain language. You review and approve every rubrique before publishing.",
+      "a2": "They are kept as they are. The AI uses them to write a reference document for the project, then the sections you define, at the language level you choose. You review and approve each section before it is published.",
       "q3": "What exactly can my client see?",
       "a3": "A read-only view of their project: current task, progress, team, approved documentation, and meeting information when provided.",
       "q4": "How do I invite my client?",
@@ -176,7 +176,7 @@
       "q6": "How is access protected?",
       "a6": "Every session is authenticated and tied to one user. Clients can only access projects they have been invited to.",
       "q7": "How much does Diaphane cost?",
-      "a7": "Diaphane is in launch phase. Pricing will be announced soon; you can already create an account and a first project.",
+      "a7": "Diaphane is in private beta and free during this period. Pricing will be shared before the beta ends.",
       "title": "Frequently asked questions"
     },
     "closing": {

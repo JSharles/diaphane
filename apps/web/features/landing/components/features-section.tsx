@@ -10,7 +10,7 @@ export function FeaturesSection() {
   return (
     <section
       id="product"
-      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col px-6 py-16 sm:py-24"
+      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col px-6 py-16 sm:py-20"
     >
       <div className="mb-10 max-w-2xl">
         <h2 className="text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">

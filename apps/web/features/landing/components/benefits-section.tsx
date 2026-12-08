@@ -11,7 +11,7 @@ function TrackHeading({ namespace }: { namespace: "clients" | "developers" }) {
       <p className="text-[0.9375rem] font-medium text-fg-3">
         {t("eyebrow")}
       </p>
-      <h2 className="mt-4 max-w-md text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
+      <h2 className="mt-4 max-w-xl text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
         {t("title")}
       </h2>
       <p className="mt-5 max-w-md leading-relaxed text-fg-2">
@@ -49,11 +49,11 @@ export function BenefitsSection() {
   return (
     <section
       id="benefits"
-      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col px-6 py-8 sm:py-12"
+      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col px-6"
     >
       <div
         id="developers"
-        className="grid scroll-mt-24 gap-10 border-t border-hairline py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:py-20"
+        className="grid scroll-mt-24 gap-10 border-t border-hairline py-16 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16"
       >
         <TrackHeading namespace="developers" />
         <BenefitList namespace="developers" />
@@ -61,9 +61,9 @@ export function BenefitsSection() {
 
       <div
         id="clients"
-        className="flex scroll-mt-24 flex-col gap-10 border-t border-hairline py-14 lg:py-20"
+        className="flex scroll-mt-24 flex-col gap-12 border-t border-hairline py-16 sm:py-20"
       >
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16">
           <TrackHeading namespace="clients" />
           <ClientViewPreview />
         </div>

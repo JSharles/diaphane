@@ -13,7 +13,7 @@ export function Hero() {
     <section className="relative isolate mx-auto flex w-full max-w-6xl flex-col items-center gap-14 px-6 pt-14 pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:pt-16 sm:pb-8">
       {/* The promise, centred and given room; the mechanism below it. */}
       <div className="flex max-w-4xl flex-col items-center text-center">
-        <p className="mb-6 flex items-center gap-2 rounded-full border border-hairline-strong px-3 py-1 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-2 uppercase">
+        <p className="ui-meta mb-6 flex items-center gap-2 text-fg-2">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-[rgb(255_226_196)]" />
           {tBeta("badge")}
         </p>

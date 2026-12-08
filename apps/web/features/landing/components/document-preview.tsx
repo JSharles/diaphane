@@ -4,7 +4,7 @@ import { Badge } from "@/shared/components/ui/badge";
 
 // The three operations are a pipeline, so their order is the information:
 // numbered in the copy, no icon tile per step.
-const OPERATIONS = ["classify", "structure", "simplify"] as const;
+const OPERATIONS = ["store", "reference", "rubrique"] as const;
 
 const CATEGORIES = ["project", "how", "roadmap"] as const;
 
@@ -13,7 +13,7 @@ export function DocumentPreview() {
 
   return (
     <div className="mt-12 flex flex-col gap-6">
-      <span className="ui-eyebrow w-fit">
+      <span className="ui-meta w-fit text-fg-3">
         {t("documentBadge")}
       </span>
 
