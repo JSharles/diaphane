@@ -23,42 +23,45 @@ describe("HeroFlow", () => {
     vi.unstubAllGlobals();
   });
 
-  it("starts complete: every stage, the review and the client's paper view", () => {
+  it("starts complete: both lanes, the approval and the client's paper view", () => {
     mockReducedMotion(false);
     render(<HeroFlow />);
 
     const figure = screen.getByRole("figure", { name: "label" });
-    expect(figure).toHaveAttribute("data-step", "5");
-    expect(figure).toHaveAttribute("data-item", "ticket");
-    for (const stage of ["source", "classify", "structure", "simplify", "review", "client"]) {
-      expect(screen.getByText(`stages.${stage}`)).toBeInTheDocument();
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-level", "low");
+    for (const stage of ["sources", "reference", "rubrique", "approve", "client", "board", "task"]) {
+      expect(screen.getAllByText(`stages.${stage}`)[0]).toBeInTheDocument();
     }
-    expect(screen.getAllByText("ticket.source")[0].className).toContain("font-mono");
-    expect(screen.getAllByText("ticket.title")[0].className).toContain("font-serif");
+    expect(screen.getByText("docsLane")).toBeInTheDocument();
+    expect(screen.getByText("ticketsLane")).toBeInTheDocument();
+    expect(screen.getByText("ticket.source").className).toContain("font-mono");
+    expect(screen.getByText("ticket.title").className).toContain("font-serif");
     expect(screen.getByText("approved")).toHaveClass("opacity-100");
     expect(
-      screen.getByText("ticket.clientWhy").closest("[data-theme]"),
+      screen.getByText("client.low.title").closest("[data-theme]"),
     ).toHaveAttribute("data-theme", "lait");
   });
 
-  it("loops: the next source starts at its first stage, then moves one stage at a time", () => {
+  it("loops: the other familiarity level starts again from the sources, one stage at a time", () => {
     mockReducedMotion(false);
     render(<HeroFlow />);
     const figure = screen.getByRole("figure");
 
     act(() => {
-      vi.advanceTimersByTime(3200);
+      vi.advanceTimersByTime(3400);
     });
-    expect(figure).toHaveAttribute("data-item", "doc");
+    expect(figure).toHaveAttribute("data-level", "high");
     expect(figure).toHaveAttribute("data-step", "0");
-    expect(screen.getByText("doc.source")).toBeInTheDocument();
-    expect(screen.queryByText("doc.clientWhy")).not.toBeInTheDocument();
+    expect(screen.queryByText("client.high.title")).not.toBeInTheDocument();
 
-    act(() => {
-      vi.advanceTimersByTime(1100);
-    });
-    expect(figure).toHaveAttribute("data-step", "1");
-    expect(screen.getByText("doc.rubrique")).toBeInTheDocument();
+    for (let i = 0; i < 4; i++) {
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+    }
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(screen.getByText("client.high.title")).toBeInTheDocument();
   });
 
   it("stays still and complete when the visitor asks for reduced motion", () => {
@@ -69,7 +72,7 @@ describe("HeroFlow", () => {
     act(() => {
       vi.advanceTimersByTime(20000);
     });
-    expect(figure).toHaveAttribute("data-step", "5");
-    expect(figure).toHaveAttribute("data-item", "ticket");
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-level", "low");
   });
 });

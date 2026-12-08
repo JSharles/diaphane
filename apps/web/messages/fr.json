@@ -20,41 +20,56 @@
       "primaryCta": "Créer un projet",
       "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
       "flow": {
-        "label": "La boucle de vulgarisation",
+        "label": "Le chemin de la donnée",
+        "docsLane": "Vos documents",
+        "ticketsLane": "Vos tickets",
         "stages": {
-          "source": "Source",
-          "classify": "Classer",
-          "structure": "Structurer",
-          "simplify": "Vulgariser",
-          "review": "Vous relisez",
-          "client": "Vue client"
+          "sources": "Sources",
+          "reference": "Document de référence",
+          "rubrique": "Votre rubrique",
+          "approve": "Vous approuvez",
+          "client": "Vue client",
+          "board": "Board",
+          "ai": "IA",
+          "task": "Tâche en cours"
+        },
+        "ai": "IA",
+        "storedAsIs": "Stockés tels quels",
+        "sourceFiles": {
+          "docx": "Cahier de cadrage v3.docx",
+          "notion": "Notion · Spécifications",
+          "image": "maquette-accueil.png"
+        },
+        "reference": {
+          "part": "Authentification",
+          "text": "Connexion unique via le fournisseur d’identité de l’entreprise (SSO, OIDC). Sessions de 30 minutes. Trois rôles : administrateur, éditeur, lecteur.",
+          "open": "Point ouvert : durée de session à confirmer"
+        },
+        "rubrique": {
+          "name": "Ce qui change pour vous",
+          "length": "Longueur",
+          "lengthValue": "Courte",
+          "familiarity": "Familiarité technique",
+          "low": "Faible",
+          "high": "Élevée",
+          "tone": "Ton",
+          "toneValue": "Chaleureux"
         },
         "approved": "Approuvé",
-        "fieldWhy": "Pourquoi",
-        "fieldState": "État",
-        "ticket": {
-          "kind": "Ticket · GitHub Projects",
-          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "rubrique": "Tâche en cours",
-          "why": "N+1 queries on invoice lines",
-          "impact": "p95 latency on /orders",
-          "state": "in review",
-          "title": "Vos pages de commandes restent rapides",
-          "lede": "Plus l’historique grandit, plus certaines pages ralentissaient.",
-          "clientWhy": "Certaines pages ralentissaient à mesure que l’historique grandissait.",
-          "clientState": "En validation"
+        "client": {
+          "low": {
+            "title": "Une seule connexion pour toute votre équipe",
+            "text": "Vos collaborateurs se connectent avec le compte qu’ils utilisent déjà au travail. Chacun ne voit que ce qui le concerne."
+          },
+          "high": {
+            "title": "Connexion unique (SSO) et trois niveaux d’accès",
+            "text": "Connexion par votre fournisseur d’identité (OIDC), sessions de 30 minutes. Rôles administrateur, éditeur et lecteur."
+          }
         },
-        "doc": {
-          "kind": "Document · Cahier de cadrage v3.docx",
-          "source": "§4.2 Auth : SSO via OIDC, session TTL 30 min, RBAC admin / editor / viewer",
-          "rubrique": "Ce qui change pour vous",
-          "why": "SSO via OIDC",
-          "impact": "RBAC, 3 roles",
-          "state": "specified",
-          "title": "Une seule connexion pour toute votre équipe",
-          "lede": "Chacun se connecte avec son compte d’entreprise.",
-          "clientWhy": "Vos collaborateurs utilisent le compte qu’ils ont déjà.",
-          "clientState": "Prévu pour la phase 2"
+        "ticket": {
+          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+          "title": "Vos pages de commandes restent rapides",
+          "note": "Mise à jour automatique, sans relecture"
         }
       }
     },

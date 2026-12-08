@@ -20,41 +20,56 @@
       "primaryCta": "Create a project",
       "reassurance": "Your board stays the source, and nothing is published without your approval.",
       "flow": {
-        "label": "The plain-language loop",
+        "label": "How the data travels",
+        "docsLane": "Your documents",
+        "ticketsLane": "Your tickets",
         "stages": {
-          "source": "Source",
-          "classify": "Sort",
-          "structure": "Structure",
-          "simplify": "Simplify",
-          "review": "You review",
-          "client": "Client view"
+          "sources": "Sources",
+          "reference": "Reference document",
+          "rubrique": "Your rubrique",
+          "approve": "You approve",
+          "client": "Client view",
+          "board": "Board",
+          "ai": "AI",
+          "task": "Current task"
+        },
+        "ai": "AI",
+        "storedAsIs": "Stored as they are",
+        "sourceFiles": {
+          "docx": "Scoping brief v3.docx",
+          "notion": "Notion · Specifications",
+          "image": "homepage-mockup.png"
+        },
+        "reference": {
+          "part": "Authentication",
+          "text": "Single sign-on through the company’s identity provider (SSO, OIDC). 30-minute sessions. Three roles: admin, editor, viewer.",
+          "open": "Open point: session length to confirm"
+        },
+        "rubrique": {
+          "name": "What changes for you",
+          "length": "Length",
+          "lengthValue": "Short",
+          "familiarity": "Technical familiarity",
+          "low": "Low",
+          "high": "High",
+          "tone": "Tone",
+          "toneValue": "Warm"
         },
         "approved": "Approved",
-        "fieldWhy": "Why",
-        "fieldState": "State",
-        "ticket": {
-          "kind": "Ticket · GitHub Projects",
-          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "rubrique": "Current task",
-          "why": "N+1 queries on invoice lines",
-          "impact": "p95 latency on /orders",
-          "state": "in review",
-          "title": "Your order pages stay fast",
-          "lede": "The more the history grew, the slower some pages became.",
-          "clientWhy": "Some pages slowed down as the order history grew.",
-          "clientState": "In review"
+        "client": {
+          "low": {
+            "title": "One sign-in for your whole team",
+            "text": "Your colleagues sign in with the account they already use at work. Everyone only sees what concerns them."
+          },
+          "high": {
+            "title": "Single sign-on (SSO) and three access levels",
+            "text": "Sign-in through your identity provider (OIDC), 30-minute sessions. Admin, editor and viewer roles."
+          }
         },
-        "doc": {
-          "kind": "Document · Scoping brief v3.docx",
-          "source": "§4.2 Auth: SSO via OIDC, session TTL 30 min, RBAC admin / editor / viewer",
-          "rubrique": "What changes for you",
-          "why": "SSO via OIDC",
-          "impact": "RBAC, 3 roles",
-          "state": "specified",
-          "title": "One sign-in for your whole team",
-          "lede": "Everyone signs in with their company account.",
-          "clientWhy": "Your colleagues use the account they already have.",
-          "clientState": "Planned for phase 2"
+        "ticket": {
+          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+          "title": "Your order pages stay fast",
+          "note": "Updated automatically, no review"
         }
       }
     },
