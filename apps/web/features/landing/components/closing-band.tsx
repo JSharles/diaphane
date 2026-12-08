@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { Button } from "@/shared/components/ui/button";
+import { BetaSignupForm } from "./beta-signup-form";
 
 export function ClosingBand() {
   const t = useTranslations("Landing.closing");
@@ -16,14 +15,9 @@ export function ClosingBand() {
         <p className="mt-5 max-w-xl leading-relaxed text-fg-2">
           {t("subhead")}
         </p>
-        <Button
-          asChild
-          size="lg"
-          typography="marketing"
-          className="mt-8"
-        >
-          <Link href="/signup">{t("cta")}</Link>
-        </Button>
+        <div className="mt-8 flex w-full justify-center">
+          <BetaSignupForm />
+        </div>
       </div>
     </section>
   );

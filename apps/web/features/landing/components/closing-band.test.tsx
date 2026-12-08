@@ -19,16 +19,13 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("ClosingBand", () => {
-  it("renders the closing title and a call to action link", () => {
+  it("renders the closing title and the beta signup", () => {
     render(<ClosingBand />);
 
     expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("title");
     expect(screen.getByText("subhead")).toBeInTheDocument();
-    const cta = screen.getByRole("link", { name: "cta" });
-    expect(cta).toHaveAttribute("href", "/signup");
-    expect(cta).toHaveAttribute("data-variant", "default");
-    expect(cta).toHaveAttribute("data-size", "lg");
-    expect(cta).toHaveAttribute("data-typography", "marketing");
+    expect(screen.getByRole("textbox", { name: "label" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "cta" })).toBeInTheDocument();
   });
 });

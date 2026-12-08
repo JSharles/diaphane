@@ -45,7 +45,7 @@ describe("NavBar", () => {
     expect(login.className).toContain("text-fg-2");
 
     const signup = screen.getByRole("link", { name: "signUp" });
-    expect(signup).toHaveAttribute("href", "/signup");
+    expect(signup).toHaveAttribute("href", "#beta");
     expect(signup).toHaveAttribute("data-variant", "default");
     expect(signup).toHaveAttribute("data-size", "lg");
     expect(signup).toHaveAttribute("data-typography", "marketing");

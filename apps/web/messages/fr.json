@@ -4,7 +4,7 @@
     "description": "Diaphane traduit la complexité technique en une expérience client claire et rassurante, sans déformer la réalité du projet."
   },
   "Landing": {
-    "signUp": "Créer un projet",
+    "signUp": "Rejoindre la bêta",
     "logIn": "Se connecter",
     "openMenu": "Ouvrir le menu",
     "nav": {
@@ -17,8 +17,7 @@
       "titleHighlight": "ce que vous construisez",
       "titleAfter": "",
       "subhead": "Diaphane se place entre la tech et vos clients pour la rendre claire, accessible et moins intimidante, sans déformer la réalité du projet.",
-      "primaryCta": "Créer un projet",
-      "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
+      "reassurance": "Gratuit pendant la bêta. Rien n’est publié sans votre accord.",
       "flow": {
         "label": "Le chemin de la donnée",
         "inputs": {
@@ -181,15 +180,24 @@
       "title": "Questions fréquentes"
     },
     "closing": {
-      "title": "Montrez à vos clients où en est leur projet",
-      "subhead": "Rendez votre travail compréhensible sans changer votre façon de travailler.",
-      "cta": "Créer un projet"
+      "title": "Soyez parmi les premiers à essayer Diaphane",
+      "subhead": "Nous ouvrons la bêta par petits groupes de développeurs et d’agences. Laissez votre e-mail, on vous écrit quand votre accès est prêt."
     },
     "footer": {
       "statement": "La complexité technique, rendue compréhensible pour vos clients.",
       "status": "Produit en phase de lancement",
       "invitedHint": "Vous avez reçu une invitation ? Suivez le lien de l’email, ou",
       "invitedLogin": "connectez-vous"
+    },
+    "beta": {
+      "badge": "Bêta privée",
+      "label": "Votre adresse e-mail",
+      "placeholder": "vous@agence.fr",
+      "cta": "Rejoindre la bêta",
+      "submitting": "Inscription…",
+      "success": "C’est noté. On vous écrit dès que votre accès est prêt.",
+      "invalid": "Entrez une adresse e-mail valide.",
+      "error": "L’inscription n’a pas abouti. Réessayez dans un instant."
     }
   },
   "Auth": {

@@ -4,7 +4,7 @@
     "description": "Diaphane translates technical complexity into a clear, reassuring client experience without distorting the reality of the project."
   },
   "Landing": {
-    "signUp": "Create a project",
+    "signUp": "Join the beta",
     "logIn": "Log in",
     "openMenu": "Open menu",
     "nav": {
@@ -17,8 +17,7 @@
       "titleHighlight": "what you're building",
       "titleAfter": "",
       "subhead": "Diaphane sits between technology and your clients, making it clear, accessible, and less intimidating, without distorting the reality of the project.",
-      "primaryCta": "Create a project",
-      "reassurance": "Your board stays the source, and nothing is published without your approval.",
+      "reassurance": "Free during the beta. Nothing is published without your approval.",
       "flow": {
         "label": "How the data travels",
         "inputs": {
@@ -181,15 +180,24 @@
       "title": "Frequently asked questions"
     },
     "closing": {
-      "title": "Show your clients where their project stands",
-      "subhead": "Make your work understandable without changing the way you work.",
-      "cta": "Create a project"
+      "title": "Be among the first to try Diaphane",
+      "subhead": "We’re opening the beta to small groups of developers and studios. Leave your email and we’ll write when your access is ready."
     },
     "footer": {
       "statement": "Technical complexity, made understandable for your clients.",
       "status": "Product in launch phase",
       "invitedHint": "Received an invitation? Follow the link in the email, or",
       "invitedLogin": "log in"
+    },
+    "beta": {
+      "badge": "Private beta",
+      "label": "Your email address",
+      "placeholder": "you@studio.com",
+      "cta": "Join the beta",
+      "submitting": "Joining…",
+      "success": "You’re on the list. We’ll write as soon as your access is ready.",
+      "invalid": "Enter a valid email address.",
+      "error": "That didn’t go through. Please try again in a moment."
     }
   },
   "Auth": {

@@ -69,7 +69,7 @@ export function NavBar() {
               typography="marketing"
               className="hidden md:inline-flex"
             >
-              <Link href="/signup">{t("signUp")}</Link>
+              <Link href="#beta">{t("signUp")}</Link>
             </Button>
 
             <Sheet>
@@ -136,7 +136,7 @@ export function NavBar() {
                       typography="marketing"
                       className="w-full"
                     >
-                      <Link href="/signup">{t("signUp")}</Link>
+                      <Link href="#beta">{t("signUp")}</Link>
                     </Button>
                   </SheetClose>
                 </SheetFooter>

@@ -19,7 +19,7 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the promise, one call to action, one reassurance line and the plain-language loop", () => {
+  it("renders the beta badge, the promise, the beta signup, one reassurance line and the loop", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
@@ -32,12 +32,13 @@ describe("Hero", () => {
     expect(screen.getByText("subhead")).toBeInTheDocument();
     expect(screen.getByText("reassurance")).toBeInTheDocument();
 
-    const links = screen.getAllByRole("link");
-    expect(links).toHaveLength(1);
-    expect(links[0]).toHaveAttribute("href", "/signup");
-    expect(links[0]).toHaveAttribute("data-variant", "default");
-    expect(links[0]).toHaveAttribute("data-size", "lg");
-    expect(links[0]).toHaveAttribute("data-typography", "marketing");
+    // Launch: no account opening from the hero, a beta signup the nav
+    // links to.
+    expect(screen.getByText("badge")).toBeInTheDocument();
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
+    const form = document.getElementById("beta");
+    expect(form?.tagName).toBe("FORM");
+    expect(within(form as HTMLElement).getByRole("button", { name: "cta" })).toBeInTheDocument();
 
     expect(screen.getByRole("figure", { name: "label" })).toBeInTheDocument();
   });
