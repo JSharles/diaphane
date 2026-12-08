@@ -18,6 +18,7 @@ import {
   MousePointer2,
   NotebookText,
   SquareKanban,
+  Upload,
 } from "lucide-react";
 
 // The hero's one moment, drawn like a small architecture diagram: how the
@@ -114,35 +115,18 @@ export function HeroFlow() {
       <figcaption className="sr-only">{t("label")}</figcaption>
 
       <div className="grid grid-cols-1 items-center gap-2 lg:grid-cols-[minmax(0,0.85fr)_3rem_minmax(0,2.3fr)_3rem_minmax(0,1.05fr)] lg:gap-0">
-        {/* 01 Sources: a pile of sheets, stored as they are. */}
+        {/* 01 Sources: several kinds, from several places, stored as they
+            are and converging on Diaphane. */}
         <Node label={t("stages.sources")} marker="bg-fg-3" reached>
-          <Sheet>
-            <ul className="flex flex-col gap-2 p-3">
-              {(
-                [
-                  ["docx", FileText],
-                  ["notion", NotebookText],
-                  ["image", ImageIcon],
-                ] as const
-              ).map(([key, Icon]) => (
-                <li
-                  key={key}
-                  className="flex items-center gap-2 font-mono text-xs text-machine"
-                >
-                  <Icon className="size-3.5 shrink-0 text-fg-3" aria-hidden="true" />
-                  <span className="truncate">{t(`sourceFiles.${key}`)}</span>
-                </li>
-              ))}
-            </ul>
-          </Sheet>
+          <Sources replay={levelIndex} />
           <Note>{t("storedAsIs")}</Note>
         </Node>
 
         <Arrow reached={shown >= 1} />
 
         {/* Diaphane: AI plus the developer's approval, in a dashed group. */}
-        <div className="relative rounded-xl border border-dashed border-hairline-strong px-4 pt-8 pb-5 lg:px-5">
-          <p className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-hairline-strong bg-background px-3 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] whitespace-nowrap text-fg-2 uppercase">
+        <div className="relative rounded-xl border border-dashed border-machine/45 bg-machine-dim/15 px-4 pt-8 pb-5 lg:px-5">
+          <p className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-machine/45 bg-background px-3 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] whitespace-nowrap text-machine uppercase">
             <span aria-hidden="true" className="size-2 bg-machine" />
             {t("group")}
           </p>
@@ -232,8 +216,13 @@ export function HeroFlow() {
           task through one AI pass. */}
       <div className="mt-6 hidden items-center lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-0">
         <div className="rounded-lg border border-hairline-strong bg-surface-1 px-3 py-2">
-          <p className="ui-meta flex items-center gap-1.5 text-fg-3">
-            <SquareKanban className="size-3.5" aria-hidden="true" />
+          <p className="flex items-center gap-2 text-[0.8125rem] font-medium text-foreground">
+            <span
+              aria-hidden="true"
+              className="flex size-5 items-center justify-center rounded-[5px] bg-[#8bd4a5] text-[#0b2416]"
+            >
+              <SquareKanban className="size-3" strokeWidth={2.25} />
+            </span>
             {t("stages.board")}
           </p>
           <p className="mt-0.5 truncate font-mono text-xs text-machine">
@@ -260,6 +249,130 @@ export function HeroFlow() {
         </div>
       </div>
     </figure>
+  );
+}
+
+// Three kinds of source, each drawn as what it is: a Notion page tree,
+// uploaded files, a picture. A bracket on the right gathers them into the
+// one arrow towards Diaphane.
+function Sources({ replay }: { replay: number }) {
+  const t = useTranslations("Landing.hero.flow");
+  // Each kind keeps its own colour, the one place the diagram leaves the
+  // monochrome: these come from outside, from the developer's own tools.
+  const tiles = [
+    {
+      key: "notion",
+      icon: NotebookText,
+      chip: "bg-[#f1f1ef] text-[#191919]",
+      body: (
+        <div className="mt-2 flex flex-col gap-1 text-xs">
+          <p className="flex items-center gap-1.5 truncate font-medium text-foreground">
+            <FileText aria-hidden="true" className="size-3.5 shrink-0 text-[#7fb3ff]" />
+            {t("sources.notion.page")}
+          </p>
+          {(["sub1", "sub2"] as const).map((sub) => (
+            <p key={sub} className="flex items-center gap-1.5 truncate pl-3 text-fg-2">
+              <span aria-hidden="true" className="text-fg-3">↳</span>
+              {t(`sources.notion.${sub}`)}
+            </p>
+          ))}
+        </div>
+      ),
+    },
+    {
+      key: "files",
+      icon: Upload,
+      chip: "bg-[#f5b25b] text-[#2a1a05]",
+      body: (
+        <ul className="mt-2 flex flex-col gap-1.5 font-mono text-xs">
+          {(
+            [
+              ["pdf", "bg-[#e5484d]/18 text-[#ff9592]"],
+              ["docx", "bg-[#3e63dd]/22 text-[#9eb1ff]"],
+            ] as const
+          ).map(([kind, badge]) => (
+            <li key={kind} className="flex items-center gap-1.5">
+              <span
+                className={`w-9 shrink-0 rounded-[3px] py-px text-center text-[0.625rem] font-medium uppercase ${badge}`}
+              >
+                {kind}
+              </span>
+              <span className="truncate text-machine">{t(`sources.files.${kind}`)}</span>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      key: "image",
+      icon: ImageIcon,
+      chip: "bg-[#b18cf2] text-[#1d0f36]",
+      body: (
+        <div className="mt-2 flex items-center gap-2.5">
+          {/* A tiny mock-up in flat colours: the picture is a picture. */}
+          <span
+            aria-hidden="true"
+            className="relative flex h-11 w-16 shrink-0 flex-col gap-0.5 overflow-hidden rounded-[4px] bg-[#f4efe6] p-1"
+          >
+            <span className="flex items-center gap-0.5">
+              <span className="size-1.5 rounded-full bg-[#e5484d]" />
+              <span className="h-1 w-5 rounded-[1px] bg-[#2b2f3a]/70" />
+            </span>
+            <span className="flex flex-1 gap-0.5">
+              <span className="flex-[1.4] rounded-[2px] bg-[#7fb3ff]" />
+              <span className="flex flex-1 flex-col gap-0.5">
+                <span className="flex-1 rounded-[2px] bg-[#f5b25b]" />
+                <span className="flex-1 rounded-[2px] bg-[#8bd4a5]" />
+              </span>
+            </span>
+          </span>
+          <span className="truncate font-mono text-xs text-machine">
+            {t("sources.image.file")}
+          </span>
+        </div>
+      ),
+    },
+  ] as const;
+
+  return (
+    <ul key={replay} className="flex flex-col gap-2 lg:pr-4">
+      {tiles.map(({ key, icon: Icon, chip, body }, i) => (
+        <li
+          key={key}
+          className="relative motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-2 motion-safe:fill-mode-both motion-safe:duration-500"
+          style={{ animationDelay: `${i * 140}ms` }}
+        >
+          <div className="rounded-lg border border-hairline-strong bg-surface-1 px-2.5 py-2 shadow-[4px_4px_0_-1px_var(--surface-2)]">
+            <p className="flex items-center gap-2 text-[0.8125rem] font-medium text-foreground">
+              <span
+                aria-hidden="true"
+                className={`flex size-5 items-center justify-center rounded-[5px] ${chip}`}
+              >
+                <Icon className="size-3" strokeWidth={2.25} />
+              </span>
+              {t(`sources.${key}.label`)}
+            </p>
+            {body}
+          </div>
+          {/* The bracket: a stub from each tile, and the vertical that
+              joins them, cut so it starts and ends on the outer tiles. */}
+          <span
+            aria-hidden="true"
+            className="absolute top-1/2 -right-4 hidden w-4 border-t border-dashed border-hairline-strong lg:block"
+          />
+          <span
+            aria-hidden="true"
+            className={`absolute -right-4 hidden border-r border-dashed border-hairline-strong lg:block ${
+              i === 0
+                ? "top-1/2 -bottom-2"
+                : i === tiles.length - 1
+                  ? "top-0 bottom-1/2"
+                  : "top-0 -bottom-2"
+            }`}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 

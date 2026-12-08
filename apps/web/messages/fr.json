@@ -30,11 +30,6 @@
           "task": "Tâche en cours"
         },
         "storedAsIs": "Stockés tels quels",
-        "sourceFiles": {
-          "docx": "Cahier de cadrage v3.docx",
-          "notion": "Notion · Spécifications",
-          "image": "maquette-accueil.png"
-        },
         "reference": {
           "part": "Authentification",
           "text": "Connexion unique via le fournisseur d’identité de l’entreprise (SSO, OIDC). Sessions de 30 minutes. Trois rôles : administrateur, éditeur, lecteur.",
@@ -72,7 +67,24 @@
         },
         "approve": "Approuver",
         "published": "Publié",
-        "bypass": "Tickets · IA, sans relecture"
+        "bypass": "Tickets · IA, sans relecture",
+        "sources": {
+          "notion": {
+            "label": "Notion",
+            "page": "Spécifications",
+            "sub1": "Parcours utilisateur",
+            "sub2": "Rôles et droits"
+          },
+          "files": {
+            "label": "Fichiers importés",
+            "pdf": "cadrage-v3.pdf",
+            "docx": "kickoff.docx"
+          },
+          "image": {
+            "label": "Image",
+            "file": "maquette.png"
+          }
+        }
       }
     },
     "features": {

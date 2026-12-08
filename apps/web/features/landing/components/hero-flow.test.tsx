@@ -33,6 +33,10 @@ describe("HeroFlow", () => {
     for (const stage of ["sources", "reference", "rubrique", "client", "board", "task"]) {
       expect(screen.getByText(`stages.${stage}`)).toBeInTheDocument();
     }
+    // Several kinds of source, from several places.
+    for (const source of ["notion", "files", "image"]) {
+      expect(screen.getByText(`sources.${source}.label`)).toBeInTheDocument();
+    }
     expect(screen.getByText("group")).toBeInTheDocument();
     expect(screen.getByText("bypass")).toBeInTheDocument();
     expect(screen.getByText("published")).toBeInTheDocument();

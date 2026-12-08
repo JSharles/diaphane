@@ -30,11 +30,6 @@
           "task": "Current task"
         },
         "storedAsIs": "Stored as they are",
-        "sourceFiles": {
-          "docx": "Scoping brief v3.docx",
-          "notion": "Notion · Specifications",
-          "image": "homepage-mockup.png"
-        },
         "reference": {
           "part": "Authentication",
           "text": "Single sign-on through the company’s identity provider (SSO, OIDC). 30-minute sessions. Three roles: admin, editor, viewer.",
@@ -72,7 +67,24 @@
         },
         "approve": "Approve",
         "published": "Published",
-        "bypass": "Tickets · AI, no review"
+        "bypass": "Tickets · AI, no review",
+        "sources": {
+          "notion": {
+            "label": "Notion",
+            "page": "Specifications",
+            "sub1": "User journeys",
+            "sub2": "Roles and permissions"
+          },
+          "files": {
+            "label": "Uploaded files",
+            "pdf": "scoping-v3.pdf",
+            "docx": "kickoff.docx"
+          },
+          "image": {
+            "label": "Image",
+            "file": "mockup.png"
+          }
+        }
       }
     },
     "features": {
