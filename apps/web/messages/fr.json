@@ -21,19 +21,14 @@
       "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
       "flow": {
         "label": "Le chemin de la donnée",
-        "docsLane": "Vos documents",
-        "ticketsLane": "Vos tickets",
         "stages": {
           "sources": "Sources",
           "reference": "Document de référence",
           "rubrique": "Votre rubrique",
-          "approve": "Vous approuvez",
-          "client": "Vue client",
+          "client": "Votre client lit",
           "board": "Board",
-          "ai": "IA",
           "task": "Tâche en cours"
         },
-        "ai": "IA",
         "storedAsIs": "Stockés tels quels",
         "sourceFiles": {
           "docx": "Cahier de cadrage v3.docx",
@@ -68,9 +63,16 @@
         },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "title": "Vos pages de commandes restent rapides",
-          "note": "Mise à jour automatique, sans relecture"
-        }
+          "title": "Vos pages de commandes restent rapides"
+        },
+        "group": "Diaphane = IA + votre accord",
+        "windows": {
+          "reference": "reference.md",
+          "rubrique": "rubrique · réglages"
+        },
+        "approve": "Approuver",
+        "published": "Publié",
+        "bypass": "Tickets · IA, sans relecture"
       }
     },
     "features": {

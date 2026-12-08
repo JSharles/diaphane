@@ -21,19 +21,14 @@
       "reassurance": "Your board stays the source, and nothing is published without your approval.",
       "flow": {
         "label": "How the data travels",
-        "docsLane": "Your documents",
-        "ticketsLane": "Your tickets",
         "stages": {
           "sources": "Sources",
           "reference": "Reference document",
           "rubrique": "Your rubrique",
-          "approve": "You approve",
-          "client": "Client view",
+          "client": "Your client reads",
           "board": "Board",
-          "ai": "AI",
           "task": "Current task"
         },
-        "ai": "AI",
         "storedAsIs": "Stored as they are",
         "sourceFiles": {
           "docx": "Scoping brief v3.docx",
@@ -68,9 +63,16 @@
         },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "title": "Your order pages stay fast",
-          "note": "Updated automatically, no review"
-        }
+          "title": "Your order pages stay fast"
+        },
+        "group": "Diaphane = AI + your approval",
+        "windows": {
+          "reference": "reference.md",
+          "rubrique": "section · settings"
+        },
+        "approve": "Approve",
+        "published": "Published",
+        "bypass": "Tickets · AI, no review"
       }
     },
     "features": {

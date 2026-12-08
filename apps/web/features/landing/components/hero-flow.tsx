@@ -1,38 +1,49 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useTranslations } from "next-intl";
 import {
   Check,
+  ChevronDown,
+  ChevronRight,
   FileText,
   Image as ImageIcon,
+  MousePointer2,
   NotebookText,
   SquareKanban,
 } from "lucide-react";
 
-// The hero's one moment: how the data really travels (docs/PRODUCT.md, « La
-// base documentaire », « Les rubriques », « La tâche en cours »).
+// The hero's one moment, drawn like a small architecture diagram: how the
+// data really travels (docs/PRODUCT.md, « La base documentaire », « Les
+// rubriques », « La tâche en cours »).
 //
-// Documents: sources are stored as they are, nothing extracted; one AI pass
-// writes the reference document from all of them; the developer's rubrique
-// sets the level (length, technical familiarity, tone); a second pass writes
-// it from the reference document only; the developer approves; a last pass
-// adapts it to the client, who reads it on paper. The loop alternates the
-// technical familiarity, so the client's text visibly follows the setting.
+// Documents: the sources are stored as they are; inside Diaphane, an AI pass
+// writes the reference document, then the developer's rubrique sets the
+// level (a cursor drags the technical familiarity) and the developer
+// approves; the client reads the result on paper. The loop alternates the
+// familiarity, so the client's text visibly follows the setting.
 //
-// Tickets take a shorter path, drawn as a thin second lane: board, one AI
-// pass, the current task, with no review.
+// Tickets go round Diaphane's review: board, one AI pass, the current task,
+// drawn as a bypass under the group.
 //
 // Motion explains here, within DESIGN.md: one easing curve, opacity,
 // transform and colour only. With reduced motion the diagram is complete
-// and still.
+// and still, without the cursor.
 
 const LEVELS = ["low", "high"] as const;
 type Level = (typeof LEVELS)[number];
 
-// Steps: 0 sources, 1 reference, 2 rubrique, 3 approve, 4 client.
-const STEP_COUNT = 5;
-const STEP_MS = 1200;
+// Steps: 0 sources, 1 reference, 2 cursor on the setting, 3 drag,
+// 4 approve, 5 client.
+const STEP_COUNT = 6;
+const STEP_MS = 1100;
 const HOLD_MS = 3400;
 
 function usePrefersReducedMotion() {
@@ -87,6 +98,10 @@ export function HeroFlow() {
 
   const shown = reduced ? STEP_COUNT - 1 : step;
   const level: Level = LEVELS[levelIndex];
+  const previous: Level = LEVELS[(levelIndex + 1) % LEVELS.length];
+  // The knob shows the old level until the cursor drags it.
+  const knobLevel: Level = shown >= 3 ? level : previous;
+  const approved = shown >= 4;
 
   return (
     <figure
@@ -96,77 +111,244 @@ export function HeroFlow() {
       data-level={level}
       className="w-full"
     >
-      <figcaption className="ui-eyebrow mb-5">{t("label")}</figcaption>
+      <figcaption className="sr-only">{t("label")}</figcaption>
 
-      <p className="mb-3 text-sm font-medium text-fg-2">{t("docsLane")}</p>
-      <ol className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.9fr)_1.75rem_minmax(0,1.15fr)_1.75rem_minmax(0,1.1fr)_1.75rem_auto_1.75rem_minmax(0,1.35fr)] lg:gap-0">
-        <Stage n={1} index={0} shown={shown} label={t("stages.sources")}>
-          <ul className="flex flex-col gap-2">
-            {(
-              [
-                ["docx", FileText],
-                ["notion", NotebookText],
-                ["image", ImageIcon],
-              ] as const
-            ).map(([key, Icon]) => (
-              <li
-                key={key}
-                className="flex items-center gap-2 rounded-md border border-hairline px-2 py-1.5 font-mono text-xs text-machine"
-              >
-                <Icon className="size-3.5 shrink-0 text-fg-3" aria-hidden="true" />
-                <span className="truncate">{t(`sourceFiles.${key}`)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="ui-meta mt-3 text-fg-3">{t("storedAsIs")}</p>
-        </Stage>
+      <div className="grid grid-cols-1 items-center gap-2 lg:grid-cols-[minmax(0,0.85fr)_3rem_minmax(0,2.3fr)_3rem_minmax(0,1.05fr)] lg:gap-0">
+        {/* 01 Sources: a pile of sheets, stored as they are. */}
+        <Node label={t("stages.sources")} marker="bg-fg-3" reached>
+          <Sheet>
+            <ul className="flex flex-col gap-2 p-3">
+              {(
+                [
+                  ["docx", FileText],
+                  ["notion", NotebookText],
+                  ["image", ImageIcon],
+                ] as const
+              ).map(([key, Icon]) => (
+                <li
+                  key={key}
+                  className="flex items-center gap-2 font-mono text-xs text-machine"
+                >
+                  <Icon className="size-3.5 shrink-0 text-fg-3" aria-hidden="true" />
+                  <span className="truncate">{t(`sourceFiles.${key}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </Sheet>
+          <Note>{t("storedAsIs")}</Note>
+        </Node>
 
-        <Connector reached={shown >= 1} desktopOnly />
+        <Arrow reached={shown >= 1} />
 
-        <Stage
-          n={2}
-          index={1}
-          shown={shown}
-          label={t("stages.reference")}
-          ai={t("ai")}
-          desktopOnly
+        {/* Diaphane: AI plus the developer's approval, in a dashed group. */}
+        <div className="relative rounded-xl border border-dashed border-hairline-strong px-4 pt-8 pb-5 lg:px-5">
+          <p className="absolute -top-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-hairline-strong bg-background px-3 py-0.5 font-mono text-[0.6875rem] tracking-[0.08em] whitespace-nowrap text-fg-2 uppercase">
+            <span aria-hidden="true" className="size-2 bg-machine" />
+            {t("group")}
+          </p>
+          <div className="grid grid-cols-1 items-center gap-2 lg:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)] lg:gap-0">
+            {/* 02 Reference document, written by the AI. */}
+            <Node
+              label={t("stages.reference")}
+              marker="bg-machine"
+              reached={shown >= 1}
+              className="hidden lg:block"
+            >
+              <Sheet>
+                <WindowBar title={t("windows.reference")} />
+                <div className="p-3">
+                  <p className="text-sm font-medium text-foreground">
+                    {t("reference.part")}
+                  </p>
+                  <Written shown={shown >= 1} delay={0}>
+                    <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-fg-2">
+                      {t("reference.text")}
+                    </p>
+                  </Written>
+                  <Written shown={shown >= 1} delay={250}>
+                    <p
+                      className="ui-meta mt-2.5 border-l border-[rgb(255_226_196)]/50 pl-2 text-fg-3"
+                    >
+                      {t("reference.open")}
+                    </p>
+                  </Written>
+                </div>
+              </Sheet>
+            </Node>
+
+            <Arrow reached={shown >= 2} className="hidden lg:flex" />
+
+            {/* 03 The developer's rubrique: a cursor sets the level, then
+                approves. */}
+            <Node
+              label={t("stages.rubrique")}
+              marker="bg-[rgb(255_226_196)]"
+              reached={shown >= 2}
+            >
+              <Rubrique
+                knobLevel={knobLevel}
+                step={shown}
+                cursor={!reduced}
+                approved={approved}
+              />
+            </Node>
+          </div>
+        </div>
+
+        <Arrow reached={shown >= 5} />
+
+        {/* 04 What the client reads, on paper. */}
+        <Node label={t("stages.client")} marker="bg-success" reached={shown >= 5}>
+          <div
+            {...(shown >= 5 ? { "data-theme": "lait" } : {})}
+            data-reached={shown >= 5}
+            className={`relative rounded-lg border transition-[background-color,border-color] duration-enter ease-out-quiet ${
+              shown >= 5
+                ? "border-transparent bg-background text-foreground shadow-[5px_5px_0_-1px_var(--surface-3)]"
+                : "border-dashed border-hairline-strong"
+            }`}
+          >
+            {shown >= 5 ? (
+              <div className="p-3.5 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-2 motion-safe:duration-500">
+                <p className="flex items-center gap-1.5 text-sm font-medium text-success">
+                  <Check className="size-4" aria-hidden="true" />
+                  {t("published")}
+                </p>
+                <p className="mt-2 border-t border-dashed border-hairline-strong pt-2 text-balance font-serif text-[1.0625rem] leading-snug">
+                  {t(`client.${level}.title`)}
+                </p>
+                <p className="mt-1.5 font-serif text-[0.8125rem] leading-relaxed text-fg-2">
+                  {t(`client.${level}.text`)}
+                </p>
+              </div>
+            ) : (
+              <div className="h-44" />
+            )}
+          </div>
+        </Node>
+      </div>
+
+      {/* Tickets: a bypass under Diaphane's review, board to the current
+          task through one AI pass. */}
+      <div className="mt-6 hidden items-center lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-0">
+        <div className="rounded-lg border border-hairline-strong bg-surface-1 px-3 py-2">
+          <p className="ui-meta flex items-center gap-1.5 text-fg-3">
+            <SquareKanban className="size-3.5" aria-hidden="true" />
+            {t("stages.board")}
+          </p>
+          <p className="mt-0.5 truncate font-mono text-xs text-machine">
+            {t("ticket.source")}
+          </p>
+        </div>
+        <div className="relative mx-3 flex items-center">
+          <span className="h-0 flex-1 border-t border-dashed border-hairline-strong" />
+          <span className="mx-2 flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-3 uppercase">
+            <span aria-hidden="true" className="size-2 bg-machine" />
+            {t("bypass")}
+          </span>
+          <span className="h-0 flex-1 border-t border-dashed border-hairline-strong" />
+          <ChevronRight className="-ml-1.5 size-3.5 text-fg-3" aria-hidden="true" />
+        </div>
+        <div
+          data-theme="lait"
+          className="rounded-lg bg-background px-3 py-2 text-foreground"
         >
-          <p className="text-sm font-medium text-foreground">
-            {t("reference.part")}
+          <p className="ui-meta text-fg-3">{t("stages.task")}</p>
+          <p className="mt-0.5 truncate font-serif text-[0.9375rem]">
+            {t("ticket.title")}
           </p>
-          <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-fg-2">
-            {t("reference.text")}
-          </p>
-          <p className="ui-meta mt-3 border-l border-[rgb(255_226_196)]/50 pl-2 text-fg-3">
-            {t("reference.open")}
-          </p>
-        </Stage>
+        </div>
+      </div>
+    </figure>
+  );
+}
 
-        <Connector reached={shown >= 2} desktopOnly />
+function Rubrique({
+  knobLevel,
+  step,
+  cursor,
+  approved,
+}: {
+  knobLevel: Level;
+  step: number;
+  cursor: boolean;
+  approved: boolean;
+}) {
+  const t = useTranslations("Landing.hero.flow");
+  const frameRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLSpanElement>(null);
+  const [point, setPoint] = useState<{ x: number; y: number } | null>(null);
 
-        <Stage n={3} index={2} shown={shown} label={t("stages.rubrique")} desktopOnly>
-          <p className="text-sm font-medium text-foreground">
-            {t("rubrique.name")}
-          </p>
-          <dl className="mt-3 flex flex-col gap-3 text-[0.8125rem]">
+  // The cursor goes to the knob (steps 2 and 3, following the drag), then
+  // to the approve button (step 4). The knob's place is computed from its
+  // track, so the cursor and the knob travel together; then it is applied
+  // with a transform.
+  const active = cursor && step >= 2 && step <= 4;
+  const measure = useCallback(() => {
+    const frame = frameRef.current?.getBoundingClientRect();
+    if (!frame || !active) {
+      setPoint(null);
+      return;
+    }
+    if (step >= 4) {
+      const button = buttonRef.current?.getBoundingClientRect();
+      if (!button) return;
+      setPoint({
+        x: button.left - frame.left + button.width * 0.62,
+        y: button.top - frame.top + button.height * 0.55,
+      });
+      return;
+    }
+    const track = trackRef.current?.getBoundingClientRect();
+    if (!track) return;
+    const knob = 12;
+    const x =
+      knobLevel === "low" ? track.width * 0.15 : track.width * 0.85 - knob;
+    setPoint({
+      x: track.left - frame.left + x + knob / 2,
+      y: track.top - frame.top + track.height / 2,
+    });
+  }, [active, step, knobLevel]);
+
+  useLayoutEffect(() => {
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [measure]);
+
+  const showCursor = active && point !== null;
+  const pressing = step === 4;
+
+  return (
+    <Sheet>
+      <div ref={frameRef} className="relative">
+        <WindowBar title={t("windows.rubrique")} />
+        <div className="p-3">
+          <p className="text-sm font-medium text-foreground">{t("rubrique.name")}</p>
+          <dl className="mt-2.5 flex flex-col gap-2.5 text-[0.8125rem]">
             <Setting label={t("rubrique.length")} value={t("rubrique.lengthValue")} />
             <div>
               <div className="flex items-baseline justify-between gap-2">
-                <dt className="text-fg-3">{t("rubrique.familiarity")}</dt>
+                <dt className="whitespace-nowrap text-fg-3">{t("rubrique.familiarity")}</dt>
                 <dd
-                  key={level}
-                  className="text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+                  key={knobLevel}
+                  className="whitespace-nowrap text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
                 >
-                  {t(`rubrique.${level}`)}
+                  {t(`rubrique.${knobLevel}`)}
                 </dd>
               </div>
               {/* The setting as a slider: the knob's track is a full-width
                   layer moved with a transform, never with left. */}
-              <div aria-hidden="true" className="relative mt-2 h-1 rounded-full bg-surface-3">
+              <div
+                ref={trackRef}
+                aria-hidden="true"
+                className="relative mt-2 h-1 rounded-full bg-surface-3"
+              >
                 <span
                   data-slot="familiarity-knob"
                   className={`absolute inset-y-0 left-0 w-full transition-transform duration-500 ease-out-quiet ${
-                    level === "low"
+                    knobLevel === "low"
                       ? "translate-x-[15%]"
                       : "translate-x-[calc(85%-0.75rem)]"
                   }`}
@@ -177,68 +359,124 @@ export function HeroFlow() {
             </div>
             <Setting label={t("rubrique.tone")} value={t("rubrique.toneValue")} />
           </dl>
-        </Stage>
-
-        <Connector reached={shown >= 3} desktopOnly />
-
-        <Gate reached={shown >= 3} label={t("stages.approve")} approved={t("approved")} />
-
-        <Connector reached={shown >= 4} />
-
-        <Stage n={5} index={4} shown={shown} label={t("stages.client")} ai={t("ai")} paper>
-          <p className="ui-meta text-fg-3">{t("rubrique.name")}</p>
-          <p className="mt-2 text-balance font-serif text-lg leading-snug">
-            {t(`client.${level}.title`)}
-          </p>
-          <p className="mt-2 font-serif text-sm leading-relaxed text-fg-2">
-            {t(`client.${level}.text`)}
-          </p>
-        </Stage>
-      </ol>
-
-      {/* Tickets: a shorter path, with no review. */}
-      <div className="mt-8 hidden lg:block">
-        <p className="mb-3 flex items-baseline gap-3 text-sm">
-          <span className="font-medium text-fg-2">{t("ticketsLane")}</span>
-          <span className="text-fg-3">{t("ticket.note")}</span>
-        </p>
-        <ol className="grid grid-cols-[minmax(0,2.15fr)_1.75rem_auto_1.75rem_minmax(0,1.35fr)] items-center">
-          <li className="rounded-lg border border-hairline bg-surface-1 px-3 py-2.5">
-            <p className="ui-meta flex items-center gap-1.5 text-fg-3">
-              <SquareKanban className="size-3.5" aria-hidden="true" />
-              {t("stages.board")}
-            </p>
-            <p className="mt-1 truncate font-mono text-xs text-machine">
-              {t("ticket.source")}
-            </p>
-          </li>
-          <InlineConnector reached={shown >= 1} />
-          <li className="flex justify-center">
-            <AiChip label={t("ai")} lit={shown >= 1} />
-          </li>
-          <InlineConnector reached={shown >= 2} />
-          <li
-            {...(shown >= 2 ? { "data-theme": "lait" } : {})}
-            data-reached={shown >= 2}
-            className={`rounded-lg border px-3 py-2.5 transition-[background-color,border-color] duration-enter ease-out-quiet ${
-              shown >= 2
-                ? "border-transparent bg-background text-foreground"
-                : "border-dashed border-hairline-strong"
-            }`}
+          <span
+            ref={buttonRef}
+            data-approved={approved}
+            className={`mt-3 flex items-center justify-center gap-1.5 rounded-md border px-3 py-1.5 text-[0.8125rem] font-medium transition-[background-color,border-color,color,transform] duration-fast ease-out-quiet ${
+              approved
+                ? "border-transparent bg-success-bg text-success"
+                : "border-transparent bg-foreground text-background"
+            } ${pressing ? "scale-[0.97]" : ""}`}
           >
-            <p className="ui-meta text-fg-3">{t("stages.task")}</p>
-            <p
-              className={`mt-1 truncate font-serif text-[0.9375rem] transition-opacity duration-enter ${
-                shown >= 2 ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              {t("ticket.title")}
-            </p>
-          </li>
-        </ol>
+            {approved ? (
+              <>
+                <Check className="size-3.5" aria-hidden="true" />
+                {t("approved")}
+              </>
+            ) : (
+              t("approve")
+            )}
+          </span>
+        </div>
+
+        {showCursor ? (
+          <span
+            aria-hidden="true"
+            data-slot="cursor"
+            className="pointer-events-none absolute top-0 left-0 transition-transform duration-500 ease-out-quiet"
+            style={{ transform: `translate(${point.x - 4}px, ${point.y - 3}px)` }}
+          >
+            <MousePointer2
+              className="size-5 fill-foreground text-background drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]"
+              strokeWidth={1.5}
+            />
+          </span>
+        ) : null}
       </div>
-    </figure>
+    </Sheet>
   );
+}
+
+function Node({
+  label,
+  marker,
+  reached,
+  className = "",
+  children,
+}: {
+  label: string;
+  marker: string;
+  reached: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      data-reached={reached}
+      className={`transition-opacity duration-enter ease-out-quiet ${
+        reached ? "opacity-100" : "opacity-40"
+      } ${className}`}
+    >
+      <p className="mb-2 flex items-center gap-2 font-mono text-[0.6875rem] tracking-[0.08em] text-fg-2 uppercase">
+        <span aria-hidden="true" className={`size-2 ${marker}`} />
+        {label}
+      </p>
+      {children}
+    </div>
+  );
+}
+
+// A card with a second sheet behind it: the diagram's one ornament.
+function Sheet({ children }: { children: ReactNode }) {
+  return (
+    <div className="relative">
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-lg border border-hairline-strong bg-surface-1"
+      />
+      <div className="relative overflow-hidden rounded-lg border border-hairline-strong bg-surface-1">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function WindowBar({ title }: { title: string }) {
+  return (
+    <div className="flex items-center gap-2 border-b border-hairline px-3 py-1.5">
+      <span aria-hidden="true" className="flex gap-1">
+        <span className="size-1.5 rounded-full bg-fg-3" />
+        <span className="size-1.5 rounded-full border border-fg-3" />
+        <span className="size-1.5 rounded-full border border-fg-3" />
+      </span>
+      <span className="truncate font-mono text-[0.6875rem] text-fg-3">{title}</span>
+    </div>
+  );
+}
+
+function Written({
+  shown,
+  delay,
+  children,
+}: {
+  shown: boolean;
+  delay: number;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`transition-[opacity,transform] duration-enter ease-out-quiet ${
+        shown ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"
+      }`}
+      style={{ transitionDelay: shown ? `${delay}ms` : "0ms" }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function Note({ children }: { children: ReactNode }) {
+  return <p className="ui-meta mt-3 text-fg-3">{children}</p>;
 }
 
 function Setting({ label, value }: { label: string; value: string }) {
@@ -250,176 +488,26 @@ function Setting({ label, value }: { label: string; value: string }) {
   );
 }
 
-function AiChip({ label, lit }: { label: string; lit: boolean }) {
+// A dashed arrow; a small packet travels along it when the data passes.
+function Arrow({ reached, className = "" }: { reached: boolean; className?: string }) {
   return (
-    <span
-      data-lit={lit}
-      className={`ui-badge rounded-sm border px-1.5 py-0.5 transition-colors duration-fast ease-out-quiet ${
-        lit
-          ? "border-[rgb(255_226_196)]/40 text-[rgb(255_226_196)]"
-          : "border-hairline-strong text-fg-3"
-      }`}
-    >
-      {label}
-    </span>
-  );
-}
-
-function Stage({
-  n,
-  index,
-  shown,
-  label,
-  ai,
-  paper,
-  desktopOnly,
-  children,
-}: {
-  n: number;
-  index: number;
-  shown: number;
-  label: string;
-  ai?: string;
-  paper?: boolean;
-  desktopOnly?: boolean;
-  children: ReactNode;
-}) {
-  const reached = shown >= index;
-  const active = shown === index;
-  return (
-    <li
-      data-reached={reached}
-      className={`min-w-0 flex-col ${desktopOnly ? "hidden lg:flex" : "flex"}`}
-    >
-      <p
-        className={`ui-meta mb-2 flex h-5 items-center gap-2 transition-colors duration-fast ease-out-quiet ${
-          active ? "text-machine" : "text-fg-3"
-        }`}
-      >
-        <span>
-          <span className="tabular-nums">{String(n).padStart(2, "0")}</span>{" "}
-          {label}
-        </span>
-        {ai && <AiChip label={ai} lit={reached} />}
-      </p>
-      <div
-        {...(paper && reached ? { "data-theme": "lait" } : {})}
-        className={`relative overflow-hidden rounded-lg border p-3 transition-[opacity,background-color,border-color] duration-enter ease-out-quiet lg:h-[15rem] ${
-          paper
-            ? reached
-              ? "border-transparent bg-background text-foreground"
-              : "border-dashed border-hairline-strong bg-transparent"
-            : `border-hairline bg-surface-1 ${reached ? "opacity-100" : "opacity-30"}`
-        }`}
-      >
-        {reached ? (
-          <div className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-1 motion-safe:duration-500">
-            {children}
-          </div>
-        ) : paper ? null : (
-          <Placeholder />
-        )}
-      </div>
-    </li>
-  );
-}
-
-function Placeholder() {
-  return (
-    <div aria-hidden="true" className="flex flex-col gap-2">
-      <span className="h-2 w-3/4 rounded-sm bg-surface-2" />
-      <span className="h-2 w-1/2 rounded-sm bg-surface-2" />
-    </div>
-  );
-}
-
-// The dotted connector between two stages. On large screens the line sits at
-// the middle of the cards: label row (1.25rem + 0.5rem) plus half of a 15rem
-// card. On small screens the chain is vertical.
-function Connector({
-  reached,
-  desktopOnly,
-}: {
-  reached: boolean;
-  desktopOnly?: boolean;
-}) {
-  return (
-    <li
-      aria-hidden="true"
-      className={`relative mx-auto h-6 w-px lg:mx-0 lg:h-auto lg:w-full ${
-        desktopOnly ? "hidden lg:block" : "block"
-      }`}
-    >
-      <span className="absolute inset-y-0 left-0 border-l border-dashed border-hairline-strong lg:inset-x-0 lg:top-[9.25rem] lg:bottom-auto lg:border-t lg:border-l-0" />
-      {reached && (
-        <Dot className="bottom-0 left-0 -translate-x-1/2 lg:top-[9.25rem] lg:right-0 lg:bottom-auto lg:left-auto lg:translate-x-1/2 lg:-translate-y-1/2" />
-      )}
-    </li>
-  );
-}
-
-function InlineConnector({ reached }: { reached: boolean }) {
-  return (
-    <li aria-hidden="true" className="relative h-px">
-      <span className="absolute inset-x-0 top-0 border-t border-dashed border-hairline-strong" />
-      {reached && <Dot className="top-0 right-0 translate-x-1/2 -translate-y-1/2" />}
-    </li>
-  );
-}
-
-// The light that travels: it slides in along the connector it reached.
-function Dot({ className }: { className: string }) {
-  return (
-    <span
-      className={`absolute size-1.5 rounded-full bg-[rgb(255_226_196)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-4 motion-safe:duration-500 lg:motion-safe:slide-in-from-top-0 lg:motion-safe:slide-in-from-left-6 ${className}`}
-    />
-  );
-}
-
-function Gate({
-  reached,
-  label,
-  approved,
-}: {
-  reached: boolean;
-  label: string;
-  approved: string;
-}) {
-  // The circle sits on the line; its words hang under it, so the chain stays
-  // straight.
-  return (
-    <li
-      data-reached={reached}
-      className="flex justify-center py-2 lg:h-[16.75rem] lg:min-w-[7rem] lg:items-center lg:self-start lg:pt-7 lg:pb-0"
-    >
-      <div className="relative flex flex-col items-center gap-2 lg:block">
+    <div aria-hidden="true" className={`flex justify-center ${className}`}>
+      <ChevronDown className="size-4 text-fg-3 lg:hidden" />
+      <div className="relative mx-1.5 hidden h-4 flex-1 items-center lg:mt-6 lg:flex">
+        <span className="h-0 flex-1 border-t border-dashed border-hairline-strong" />
+        <ChevronRight className="-ml-1.5 size-3.5 text-fg-3" />
         <span
-          className={`flex size-10 items-center justify-center rounded-full border transition-colors duration-fast ease-out-quiet ${
-            reached
-              ? "border-success bg-success-bg text-success"
-              : "border-hairline-strong text-fg-3"
+          className={`absolute inset-x-0 top-1/2 transition-transform duration-700 ease-out-quiet ${
+            reached ? "translate-x-full" : "translate-x-0"
           }`}
         >
-          {reached && (
-            <Check
-              className="size-4 motion-safe:animate-in motion-safe:zoom-in-50 motion-safe:fade-in motion-safe:duration-300"
-              aria-hidden="true"
-            />
-          )}
-        </span>
-        <div className="flex flex-col items-center gap-1 lg:absolute lg:top-full lg:left-1/2 lg:mt-2 lg:-translate-x-1/2">
-          <span className="ui-meta whitespace-nowrap text-fg-3">
-            <span className="tabular-nums">04</span> {label}
-          </span>
           <span
-            className={`ui-meta text-success transition-opacity duration-fast ${
+            className={`absolute top-1/2 left-0 size-1.5 -translate-x-full -translate-y-1/2 bg-[rgb(255_226_196)] transition-opacity duration-fast ${
               reached ? "opacity-100" : "opacity-0"
             }`}
-          >
-            {approved}
-          </span>
-        </div>
+          />
+        </span>
       </div>
-    </li>
+    </div>
   );
 }

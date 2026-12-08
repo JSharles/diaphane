@@ -23,21 +23,25 @@ describe("HeroFlow", () => {
     vi.unstubAllGlobals();
   });
 
-  it("starts complete: both lanes, the approval and the client's paper view", () => {
+  it("starts complete: the Diaphane group, the approval, the client's paper view and the ticket bypass", () => {
     mockReducedMotion(false);
     render(<HeroFlow />);
 
     const figure = screen.getByRole("figure", { name: "label" });
-    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-step", "5");
     expect(figure).toHaveAttribute("data-level", "low");
-    for (const stage of ["sources", "reference", "rubrique", "approve", "client", "board", "task"]) {
-      expect(screen.getAllByText(`stages.${stage}`)[0]).toBeInTheDocument();
+    for (const stage of ["sources", "reference", "rubrique", "client", "board", "task"]) {
+      expect(screen.getByText(`stages.${stage}`)).toBeInTheDocument();
     }
-    expect(screen.getByText("docsLane")).toBeInTheDocument();
-    expect(screen.getByText("ticketsLane")).toBeInTheDocument();
+    expect(screen.getByText("group")).toBeInTheDocument();
+    expect(screen.getByText("bypass")).toBeInTheDocument();
+    expect(screen.getByText("published")).toBeInTheDocument();
     expect(screen.getByText("ticket.source").className).toContain("font-mono");
     expect(screen.getByText("ticket.title").className).toContain("font-serif");
-    expect(screen.getByText("approved")).toHaveClass("opacity-100");
+    expect(screen.getByText("approved").closest("[data-approved]")).toHaveAttribute(
+      "data-approved",
+      "true",
+    );
     expect(
       screen.getByText("client.low.title").closest("[data-theme]"),
     ).toHaveAttribute("data-theme", "lait");
@@ -54,13 +58,17 @@ describe("HeroFlow", () => {
     expect(figure).toHaveAttribute("data-level", "high");
     expect(figure).toHaveAttribute("data-step", "0");
     expect(screen.queryByText("client.high.title")).not.toBeInTheDocument();
+    expect(screen.getByText("approve")).toBeInTheDocument();
+    // The knob still shows the old level until the cursor drags it.
+    expect(screen.getByText("rubrique.low")).toBeInTheDocument();
 
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       act(() => {
-        vi.advanceTimersByTime(1200);
+        vi.advanceTimersByTime(1100);
       });
     }
-    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-step", "5");
+    expect(screen.getByText("rubrique.high")).toBeInTheDocument();
     expect(screen.getByText("client.high.title")).toBeInTheDocument();
   });
 
@@ -72,7 +80,8 @@ describe("HeroFlow", () => {
     act(() => {
       vi.advanceTimersByTime(20000);
     });
-    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-step", "5");
     expect(figure).toHaveAttribute("data-level", "low");
+    expect(document.querySelector('[data-slot="cursor"]')).toBeNull();
   });
 });
