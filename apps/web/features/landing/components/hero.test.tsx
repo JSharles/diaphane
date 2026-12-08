@@ -19,33 +19,28 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the product promise, primary call to action, and trust signals", () => {
+  it("renders the promise, one call to action, one reassurance line and the product preview", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
     const hero = heading.closest("section");
 
-    expect(hero?.className).toContain("w-full");
-    expect(hero?.className).toContain("overflow-hidden");
-    expect(hero?.className).toContain("lg:items-start");
-    expect(hero?.className).toContain("lg:text-left");
-    expect(hero?.className).not.toContain("max-w-5xl");
-    expect(heading.parentElement?.className).toContain("lg:max-w-[42vw]");
-    expect(heading.parentElement?.className).toContain("lg:items-start");
+    expect(hero?.className).toContain("lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]");
+    expect(hero?.className).toContain("items-center");
     expect(heading.textContent).toBe("titleBeforetitleHighlighttitleAfter");
     expect(within(heading).getByText("titleHighlight")).toBeInTheDocument();
-    expect(screen.getByText("eyebrow")).toBeInTheDocument();
+    expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
     expect(screen.getByText("subhead")).toBeInTheDocument();
-    const primaryCta = screen.getByRole("link", { name: "primaryCta" });
-    expect(primaryCta).toHaveAttribute("href", "/signup");
-    expect(primaryCta).toHaveAttribute("data-variant", "default");
-    expect(primaryCta).toHaveAttribute("data-size", "lg");
-    expect(primaryCta).toHaveAttribute("data-typography", "marketing");
-    expect(
-      screen.queryByRole("link", { name: "secondaryCta" }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByText("trustSources")).toBeInTheDocument();
-    expect(screen.getByText("trustReadOnly")).toBeInTheDocument();
-    expect(screen.getByText("trustPublishing")).toBeInTheDocument();
+    expect(screen.getByText("reassurance")).toBeInTheDocument();
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+
+    const links = screen.getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "/signup");
+    expect(links[0]).toHaveAttribute("data-variant", "default");
+    expect(links[0]).toHaveAttribute("data-size", "lg");
+    expect(links[0]).toHaveAttribute("data-typography", "marketing");
+
+    expect(screen.getByRole("figure")).toBeInTheDocument();
   });
 });

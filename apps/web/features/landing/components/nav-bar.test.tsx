@@ -38,16 +38,11 @@ describe("NavBar", () => {
       "href",
       "#faq",
     );
+    // Log in is a quiet text link, not a second button.
     const login = screen.getByRole("link", { name: "logIn" });
     expect(login).toHaveAttribute("href", "/login");
-    expect(login).toHaveAttribute("data-variant", "outline");
-    expect(login).toHaveAttribute("data-size", "lg");
-    expect(login).toHaveAttribute("data-typography", "marketing");
-    expect(login.className).toContain("border-hairline-strong");
-    expect(login.className).toContain("bg-transparent");
-    expect(login.className).toContain("text-action-secondary");
-    expect(login.className).not.toContain("bg-surface-2");
-    expect(login.className).not.toContain("text-fg");
+    expect(login).not.toHaveAttribute("data-variant");
+    expect(login.className).toContain("text-fg-2");
 
     const signup = screen.getByRole("link", { name: "signUp" });
     expect(signup).toHaveAttribute("href", "/signup");

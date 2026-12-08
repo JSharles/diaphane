@@ -10,7 +10,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="mx-auto max-w-5xl scroll-mt-24 px-6 py-16 sm:py-24"
+      className="mx-auto max-w-6xl scroll-mt-24 px-6 py-16 sm:py-24"
     >
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div>

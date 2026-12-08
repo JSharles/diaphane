@@ -17,7 +17,7 @@ export function DocumentPreview() {
         {t("documentBadge")}
       </span>
 
-      <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(11rem,0.55fr)_minmax(0,1.2fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(11rem,0.55fr)_minmax(0,1.2fr)]">
         <div className="rounded-lg border border-hairline bg-surface-1 p-5 sm:p-6">
           <p className="ui-meta text-fg-3">
             {t("sourceLabel")}

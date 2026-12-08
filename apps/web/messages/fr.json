@@ -13,19 +13,26 @@
       "benefits": "Bénéfices"
     },
     "hero": {
-      "eyebrow": "La tech, sans la barrière du jargon",
       "titleBefore": "Vos clients comprennent enfin ",
       "titleHighlight": "ce que vous construisez",
-      "titleAfter": ".",
+      "titleAfter": "",
       "subhead": "Diaphane se place entre la tech et vos clients pour la rendre claire, accessible et moins intimidante, sans déformer la réalité du projet.",
       "primaryCta": "Créer un projet",
-      "trustSources": "Le travail réel reste la source",
-      "trustReadOnly": "Accès client en lecture seule",
-      "trustPublishing": "Documents publiés sous votre contrôle"
+      "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
+      "preview": {
+        "label": "Un ticket, puis ce que lit votre client",
+        "sourceLabel": "Dans votre board",
+        "sourceStatus": "In progress",
+        "sourceTitle": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+        "clientLabel": "Dans Diaphane",
+        "clientStatus": "En cours",
+        "clientTitle": "Vos pages de commandes restent rapides",
+        "clientText": "Plus l’historique de commandes grandit, plus certaines pages ralentissaient. Les données sont réorganisées pour qu’elles s’affichent vite, même avec des années d’historique."
+      }
     },
     "features": {
       "eyebrow": "La complexité, traduite",
-      "title": "La tech reste précise. Elle devient accessible.",
+      "title": "Chaque ticket devient une phrase que votre client comprend",
       "subhead": "Diaphane retire le jargon et l’opacité, pas la substance. Chaque information reste fidèle au travail réel et devient compréhensible pour votre client.",
       "preview": {
         "badge": "Reformulé par l’IA depuis le ticket source",
@@ -74,7 +81,7 @@
     },
     "howItWorks": {
       "eyebrow": "Mise en place",
-      "title": "Trois étapes, sans changer de méthode.",
+      "title": "Branchez votre board, relisez, partagez",
       "subhead": "Diaphane se place entre vos outils et votre client. Votre travail continue là où il est déjà.",
       "stepLabel": "Étape {number}",
       "connectTitle": "Connectez vos sources",
@@ -86,7 +93,7 @@
     },
     "developers": {
       "eyebrow": "Pour le développeur",
-      "title": "Moins de reporting. Plus de contexte fiable.",
+      "title": "Votre client a ses réponses sans vous écrire",
       "subhead": "Vous rendez le projet lisible sans construire et maintenir un compte-rendu parallèle.",
       "card1Title": "Réduisez les demandes de statut",
       "card1Description": "Votre client peut consulter la tâche en cours, sa raison et son état sans attendre votre prochain message.",
@@ -97,7 +104,7 @@
     },
     "clients": {
       "eyebrow": "Pour le client",
-      "title": "Une vue claire, sans apprendre vos outils.",
+      "title": "Votre client suit le projet sans apprendre vos outils",
       "subhead": "Le client accède au contexte qui l’aide à comprendre et à participer, pas à la complexité de votre environnement technique.",
       "card1Title": "Comprendre ce qui se passe maintenant",
       "card1Description": "La tâche en cours est présentée avec sa raison, son impact et son état en langage clair.",
@@ -148,11 +155,9 @@
       "title": "Questions fréquentes"
     },
     "closing": {
-      "eyebrow": "Prêt à lever le voile ?",
-      "title": "Montrez ce qui se passe vraiment. ",
+      "title": "Montrez à vos clients où en est leur projet",
       "subhead": "Rendez votre travail compréhensible sans changer votre façon de travailler.",
-      "cta": "Créer un projet",
-      "titleAccent": "Gagnez leur confiance."
+      "cta": "Créer un projet"
     },
     "footer": {
       "statement": "La complexité technique, rendue compréhensible pour vos clients.",

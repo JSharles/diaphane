@@ -13,19 +13,26 @@
       "benefits": "Benefits"
     },
     "hero": {
-      "eyebrow": "Technology, without the jargon barrier",
       "titleBefore": "Let clients understand ",
       "titleHighlight": "what you're building",
-      "titleAfter": ".",
+      "titleAfter": "",
       "subhead": "Diaphane sits between technology and your clients, making it clear, accessible, and less intimidating, without distorting the reality of the project.",
       "primaryCta": "Create a project",
-      "trustSources": "The real work stays the source",
-      "trustReadOnly": "Read-only client access",
-      "trustPublishing": "You control published documents"
+      "reassurance": "Your board stays the source, and nothing is published without your approval.",
+      "preview": {
+        "label": "A ticket, then what your client reads",
+        "sourceLabel": "In your board",
+        "sourceStatus": "In progress",
+        "sourceTitle": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+        "clientLabel": "In Diaphane",
+        "clientStatus": "In progress",
+        "clientTitle": "Your order pages stay fast",
+        "clientText": "The more the order history grew, the slower some pages became. The data is being reorganized so they load quickly, even with years of history."
+      }
     },
     "features": {
       "eyebrow": "Complexity, translated",
-      "title": "The technology stays precise. It becomes accessible.",
+      "title": "Every ticket becomes a sentence your client understands",
       "subhead": "Diaphane removes jargon and opacity, not substance. Every piece of information stays true to the real work and becomes understandable to your client.",
       "preview": {
         "badge": "Rewritten by the AI from the source ticket",
@@ -74,7 +81,7 @@
     },
     "howItWorks": {
       "eyebrow": "Set up",
-      "title": "Three steps. No new methodology.",
+      "title": "Connect your board, review, share",
       "subhead": "Diaphane sits between your tools and your client. Your work stays where it already happens.",
       "stepLabel": "Step {number}",
       "connectTitle": "Connect your sources",
@@ -86,7 +93,7 @@
     },
     "developers": {
       "eyebrow": "For developers",
-      "title": "Less reporting. More reliable context.",
+      "title": "Your client gets answers without writing to you",
       "subhead": "Make the project understandable without building and maintaining a parallel status report.",
       "card1Title": "Reduce status requests",
       "card1Description": "Clients can check the current task, why it matters, and its state without waiting for your next message.",
@@ -97,7 +104,7 @@
     },
     "clients": {
       "eyebrow": "For clients",
-      "title": "A clear view, without learning your tools.",
+      "title": "Your client follows the project without learning your tools",
       "subhead": "Clients get the context they need to understand and participate, without the complexity of your technical environment.",
       "card1Title": "Understand what is happening now",
       "card1Description": "The current task is presented with its purpose, impact, and state in plain language.",
@@ -148,11 +155,9 @@
       "title": "Frequently asked questions"
     },
     "closing": {
-      "eyebrow": "Ready to lift the veil?",
-      "title": "Show what is really happening. ",
+      "title": "Show your clients where their project stands",
       "subhead": "Make your work understandable without changing the way you work.",
-      "cta": "Create a project",
-      "titleAccent": "Earn their trust."
+      "cta": "Create a project"
     },
     "footer": {
       "statement": "Technical complexity, made understandable for your clients.",

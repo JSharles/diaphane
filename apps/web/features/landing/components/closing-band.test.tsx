@@ -22,8 +22,8 @@ describe("ClosingBand", () => {
   it("renders the closing title and a call to action link", () => {
     render(<ClosingBand />);
 
-    expect(screen.getByText("eyebrow")).toBeInTheDocument();
-    expect(screen.getByText("title")).toBeInTheDocument();
+    expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("title");
     expect(screen.getByText("subhead")).toBeInTheDocument();
     const cta = screen.getByRole("link", { name: "cta" });
     expect(cta).toHaveAttribute("href", "/signup");

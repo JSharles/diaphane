@@ -12,14 +12,14 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="mx-auto flex max-w-3xl scroll-mt-24 flex-col gap-10 px-6 py-20"
+      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col gap-10 px-6 py-20 [&>*]:max-w-3xl"
     >
       <h2 className="text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
         {t("title")}
       </h2>
       {GROUPS.map((group) => (
         <div key={group.labelKey} className="flex flex-col gap-2">
-          <h3 className="ui-eyebrow">
+          <h3 className="text-[0.9375rem] font-medium text-fg-3">
             {t(group.labelKey)}
           </h3>
           <div className="flex flex-col divide-y divide-hairline">

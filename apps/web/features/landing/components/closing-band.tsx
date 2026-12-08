@@ -10,12 +10,8 @@ export function ClosingBand() {
   return (
     <section className="border-t px-6 py-20 text-center">
       <div className="mx-auto flex max-w-2xl flex-col items-center">
-        <p className="ui-eyebrow mb-4">
-          {t("eyebrow")}
-        </p>
         <h2 className="text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
           {t("title")}
-          <span>{t("titleAccent")}</span>
         </h2>
         <p className="mt-5 max-w-xl leading-relaxed text-fg-2">
           {t("subhead")}

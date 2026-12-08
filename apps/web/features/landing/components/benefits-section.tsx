@@ -8,7 +8,7 @@ function TrackHeading({ namespace }: { namespace: "clients" | "developers" }) {
   const t = useTranslations(`Landing.${namespace}`);
   return (
     <div>
-      <p className="ui-eyebrow">
+      <p className="text-[0.9375rem] font-medium text-fg-3">
         {t("eyebrow")}
       </p>
       <h2 className="mt-4 max-w-md text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
@@ -49,7 +49,7 @@ export function BenefitsSection() {
   return (
     <section
       id="benefits"
-      className="mx-auto flex max-w-5xl scroll-mt-24 flex-col px-6 py-8 sm:py-12"
+      className="mx-auto flex max-w-6xl scroll-mt-24 flex-col px-6 py-8 sm:py-12"
     >
       <div
         id="developers"

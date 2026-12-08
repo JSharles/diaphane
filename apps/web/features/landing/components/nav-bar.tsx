@@ -30,7 +30,7 @@ export function NavBar() {
             <span className="text-base font-medium">Diaphane</span>
           </Link>
 
-          <nav className="ui-control hidden items-center gap-7 text-fg-2 md:flex">
+          <nav className="hidden items-center gap-7 text-[0.9375rem] text-fg-2 md:flex">
             <a
               href="#product"
               className="transition-colors hover:text-foreground"
@@ -55,15 +55,14 @@ export function NavBar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              typography="marketing"
-              className="hidden border-hairline-strong bg-transparent text-action-secondary hover:text-foreground md:inline-flex"
+            {/* Log in is a quiet text link: one button in the bar, the way
+                in for someone new. */}
+            <Link
+              href="/login"
+              className="hidden rounded-md px-3 py-2 text-[0.9375rem] text-fg-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:inline-flex"
             >
-              <Link href="/login">{t("logIn")}</Link>
-            </Button>
+              {t("logIn")}
+            </Link>
             <Button
               asChild
               size="lg"
@@ -84,7 +83,7 @@ export function NavBar() {
                 <SheetHeader>
                   <SheetTitle>Diaphane</SheetTitle>
                 </SheetHeader>
-                <nav className="ui-control flex flex-col gap-1 px-4 text-fg-2">
+                <nav className="flex flex-col gap-1 px-4 text-[0.9375rem] text-fg-2">
                   <SheetClose asChild>
                     <a
                       href="#product"
