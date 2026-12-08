@@ -38,6 +38,10 @@ describe("HeroFlow", () => {
       expect(screen.getByText(`sources.${source}.label`)).toBeInTheDocument();
     }
     expect(screen.getByText("group")).toBeInTheDocument();
+    // The reference document shows the mechanism: named parts, each
+    // marked with the sources it came from, and the open points.
+    expect(screen.getByText("reference.parts.context")).toBeInTheDocument();
+    expect(screen.getByText("reference.open")).toBeInTheDocument();
     // Documents and tasks go through the same settings and approval.
     expect(screen.getByText("rubrique.docs")).toBeInTheDocument();
     expect(screen.getByText("rubrique.tasks")).toBeInTheDocument();
@@ -52,7 +56,7 @@ describe("HeroFlow", () => {
       "true",
     );
     expect(
-      screen.getByText("client.low.title").closest("[data-theme]"),
+      screen.getByText("outputs.rubriques.changes").closest("[data-theme]"),
     ).toHaveAttribute("data-theme", "lait");
   });
 
@@ -66,7 +70,7 @@ describe("HeroFlow", () => {
     });
     expect(figure).toHaveAttribute("data-level", "high");
     expect(figure).toHaveAttribute("data-step", "0");
-    expect(screen.queryByText("client.high.title")).not.toBeInTheDocument();
+    expect(screen.queryByText("outputs.rubriques.changes")).not.toBeInTheDocument();
     expect(screen.getByText("approve")).toBeInTheDocument();
     // The knob still shows the old level until the cursor drags it.
     expect(screen.getByText("rubrique.low")).toBeInTheDocument();
@@ -79,7 +83,7 @@ describe("HeroFlow", () => {
     expect(figure).toHaveAttribute("data-step", "5");
     expect(screen.getByText("rubrique.high")).toBeInTheDocument();
     expect(screen.getByText("task.high")).toBeInTheDocument();
-    expect(screen.getByText("client.high.title")).toBeInTheDocument();
+    expect(screen.getByText("outputs.rubriques.changes")).toBeInTheDocument();
   });
 
   it("stays still and complete when the visitor asks for reduced motion", () => {

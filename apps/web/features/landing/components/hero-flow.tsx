@@ -42,6 +42,22 @@ import {
 // and still, without the cursor.
 
 const LEVELS = ["low", "high"] as const;
+
+// Where each part of the reference document came from: the dots take the
+// colours of the source tiles.
+type SourceKind = "notion" | "files" | "image";
+const SOURCE_DOT: Record<SourceKind, string> = {
+  notion: "bg-[#f1f1ef]",
+  files: "bg-[#f5b25b]",
+  image: "bg-[#b18cf2]",
+};
+const REFERENCE_PARTS: { key: string; from: SourceKind[] }[] = [
+  { key: "context", from: ["notion", "files"] },
+  { key: "features", from: ["notion", "files"] },
+  { key: "screens", from: ["image", "notion"] },
+  { key: "architecture", from: ["files"] },
+  { key: "planning", from: ["notion"] },
+];
 type Level = (typeof LEVELS)[number];
 
 // Steps: 0 sources, 1 reference, 2 cursor on the setting, 3 drag,
@@ -157,19 +173,35 @@ export function HeroFlow() {
           >
             <Sheet>
               <WindowBar title={t("windows.reference")} />
-              <div className="p-3">
-                <p className="text-sm font-medium text-foreground">{t("reference.part")}</p>
-                <Written shown={shown >= 1} delay={0}>
-                  <p className="mt-1.5 text-[0.8125rem] leading-relaxed text-fg-2">
-                    {t("reference.text")}
-                  </p>
-                </Written>
-                <Written shown={shown >= 1} delay={250}>
-                  <p className="ui-meta mt-2 border-l border-[rgb(255_226_196)]/50 pl-2 text-fg-3">
-                    {t("reference.open")}
-                  </p>
-                </Written>
-              </div>
+              {/* The mechanism, not an example: every source merged into one
+                  document, in named parts, each part showing where it came
+                  from, and the open points set aside. */}
+              <ul className="flex flex-col gap-1.5 px-3 py-2.5">
+                {REFERENCE_PARTS.map(({ key, from }, i) => (
+                  <li key={key}>
+                    <Written shown={shown >= 1} delay={i * 110}>
+                      <div className="flex items-center gap-2">
+                        <span className="flex-1 truncate text-[0.8125rem] text-foreground">
+                          {t(`reference.parts.${key}`)}
+                        </span>
+                        <span aria-hidden="true" className="flex gap-1">
+                          {from.map((source) => (
+                            <span key={source} className={`size-2 rounded-full ${SOURCE_DOT[source]}`} />
+                          ))}
+                        </span>
+                      </div>
+                      <Bar className={i % 2 ? "w-3/4" : "w-11/12"} />
+                    </Written>
+                  </li>
+                ))}
+                <li>
+                  <Written shown={shown >= 1} delay={REFERENCE_PARTS.length * 110}>
+                    <p className="ui-meta border-l border-[rgb(255_226_196)]/60 pl-2 text-fg-2">
+                      {t("reference.open")}
+                    </p>
+                  </Written>
+                </li>
+              </ul>
             </Sheet>
           </Node>
 
@@ -183,11 +215,30 @@ export function HeroFlow() {
             <Sheet>
               <WindowBar title={t("windows.ticket")} />
               <div className="p-3">
-                <Written shown={shown >= 1} delay={120}>
-                  <dl className="flex flex-col gap-1 text-[0.8125rem]">
-                    <Setting label={t("ticketRead.why")} value={t("ticketRead.whyValue")} />
-                    <Setting label={t("ticketRead.impact")} value={t("ticketRead.impactValue")} />
-                    <Setting label={t("ticketRead.estimate")} value={t("ticketRead.estimateValue")} />
+                {/* The ticket, read against the reference document. */}
+                <Written shown={shown >= 1} delay={300}>
+                  <p className="flex flex-wrap items-center gap-1.5 text-xs">
+                    <span className="text-fg-3">{t("ticketRead.linked")}</span>
+                    {(["architecture", "planning"] as const).map((part) => (
+                      <span
+                        key={part}
+                        className="rounded-full border border-machine/40 px-2 py-px text-machine"
+                      >
+                        {t(`reference.parts.${part}`)}
+                      </span>
+                    ))}
+                  </p>
+                </Written>
+                <Written shown={shown >= 1} delay={450}>
+                  <dl className="mt-2 grid grid-cols-[auto_1fr] items-center gap-x-3 gap-y-1 text-[0.8125rem]">
+                    {(["why", "impact", "estimate"] as const).map((field, i) => (
+                      <div key={field} className="contents">
+                        <dt className="text-fg-3">{t(`ticketRead.${field}`)}</dt>
+                        <dd>
+                          <Bar className={["w-5/6", "w-2/3", "w-1/3"][i]} />
+                        </dd>
+                      </div>
+                    ))}
                   </dl>
                 </Written>
               </div>
@@ -225,13 +276,27 @@ export function HeroFlow() {
           className="lg:col-start-7 lg:row-start-1"
         >
           <Paper reached={shown >= 5} placeholder="h-40">
-            <p className="ui-meta text-fg-3">{t("rubrique.name")}</p>
-            <p className="mt-1.5 text-balance font-serif text-[1.0625rem] leading-snug">
-              {t(`client.${level}.title`)}
+            <p className="ui-meta text-fg-3">
+              {t("rubrique.familiarity")} · {t(`rubrique.${level}`)}
             </p>
-            <p className="mt-1.5 font-serif text-[0.8125rem] leading-relaxed text-fg-2">
-              {t(`client.${level}.text`)}
-            </p>
+            <ul className="mt-2 flex flex-col gap-1.5">
+              {(["changes", "progress", "next"] as const).map((rubrique, i) => (
+                <li key={rubrique}>
+                  <p className="font-serif text-[0.9375rem] leading-snug">
+                    {t(`outputs.rubriques.${rubrique}`)}
+                  </p>
+                  {/* The text itself is the client's: drawn as lines, longer
+                      when the reader is less familiar with the tech. */}
+                  <Bar
+                    paper
+                    className={`transition-[width] duration-500 ease-out-quiet ${
+                      level === "low" ? ["w-full", "w-11/12", "w-full"][i] : ["w-2/3", "w-1/2", "w-3/5"][i]
+                    }`}
+                  />
+                  {level === "low" ? <Bar paper className="w-3/4" /> : null}
+                </li>
+              ))}
+            </ul>
           </Paper>
         </Node>
         <Node
@@ -412,6 +477,16 @@ function Board({ replay }: { replay: number }) {
         {t("ticket.source")}
       </p>
     </div>
+  );
+}
+
+// A line of text, drawn: the diagram shows the mechanism, not a sample.
+function Bar({ className = "", paper = false }: { className?: string; paper?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-1 block h-1 rounded-full ${paper ? "bg-fg-3/30" : "bg-fg-3/25"} ${className}`}
+    />
   );
 }
 

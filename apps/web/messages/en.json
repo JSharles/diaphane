@@ -31,9 +31,14 @@
           "task": "Current task"
         },
         "reference": {
-          "part": "Authentication",
-          "text": "Single sign-on through the company’s identity provider (SSO, OIDC). 30-minute sessions. Three roles: admin, editor, viewer.",
-          "open": "Open point: session length to confirm"
+          "parts": {
+            "context": "Context and goals",
+            "features": "Features",
+            "screens": "Journeys and screens",
+            "architecture": "Architecture",
+            "planning": "Schedule"
+          },
+          "open": "Open points · 3"
         },
         "rubrique": {
           "name": "What changes for you",
@@ -50,23 +55,13 @@
           "pedagogyValue": "Concrete examples"
         },
         "approved": "Approved",
-        "client": {
-          "low": {
-            "title": "One sign-in for your whole team",
-            "text": "Your colleagues sign in with the account they already use at work. Everyone only sees what concerns them."
-          },
-          "high": {
-            "title": "Single sign-on (SSO) and three access levels",
-            "text": "Sign-in through your identity provider (OIDC), 30-minute sessions. Admin, editor and viewer roles."
-          }
-        },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
           "column": "In progress"
         },
         "group": "Diaphane = AI + your approval",
         "windows": {
-          "reference": "reference.md",
+          "reference": "reference document",
           "ticket": "ticket #412",
           "rubrique": "section · settings"
         },
@@ -94,16 +89,21 @@
         },
         "ticketRead": {
           "why": "Why",
-          "whyValue": "Slow pages",
           "impact": "Impact",
-          "impactValue": "Orders",
           "estimate": "Estimate",
-          "estimateValue": "2 days"
+          "linked": "Linked to"
         },
         "taskState": "In progress · 2 days",
         "task": {
           "low": "Your order pages stay fast, even with years of history",
           "high": "Index on orders and N+1 queries fixed: faster lists"
+        },
+        "outputs": {
+          "rubriques": {
+            "changes": "What changes for you",
+            "progress": "Where the project stands",
+            "next": "Next steps"
+          }
         }
       }
     },

@@ -31,9 +31,14 @@
           "task": "Tâche en cours"
         },
         "reference": {
-          "part": "Authentification",
-          "text": "Connexion unique via le fournisseur d’identité de l’entreprise (SSO, OIDC). Sessions de 30 minutes. Trois rôles : administrateur, éditeur, lecteur.",
-          "open": "Point ouvert : durée de session à confirmer"
+          "parts": {
+            "context": "Contexte et objectifs",
+            "features": "Fonctionnalités",
+            "screens": "Parcours et écrans",
+            "architecture": "Architecture",
+            "planning": "Planning"
+          },
+          "open": "Points ouverts · 3"
         },
         "rubrique": {
           "name": "Ce qui change pour vous",
@@ -50,23 +55,13 @@
           "pedagogyValue": "Exemples concrets"
         },
         "approved": "Approuvé",
-        "client": {
-          "low": {
-            "title": "Une seule connexion pour toute votre équipe",
-            "text": "Vos collaborateurs se connectent avec le compte qu’ils utilisent déjà au travail. Chacun ne voit que ce qui le concerne."
-          },
-          "high": {
-            "title": "Connexion unique (SSO) et trois niveaux d’accès",
-            "text": "Connexion par votre fournisseur d’identité (OIDC), sessions de 30 minutes. Rôles administrateur, éditeur et lecteur."
-          }
-        },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
           "column": "En cours"
         },
         "group": "Diaphane = IA + votre accord",
         "windows": {
-          "reference": "reference.md",
+          "reference": "document de référence",
           "ticket": "ticket #412",
           "rubrique": "rubrique · réglages"
         },
@@ -94,16 +89,21 @@
         },
         "ticketRead": {
           "why": "Pourquoi",
-          "whyValue": "Pages lentes",
           "impact": "Impact",
-          "impactValue": "Commandes",
           "estimate": "Estimation",
-          "estimateValue": "2 jours"
+          "linked": "Relié à"
         },
         "taskState": "En cours · 2 jours",
         "task": {
           "low": "Vos pages de commandes restent rapides, même avec des années d’historique",
           "high": "Index sur les commandes et requêtes N+1 corrigées : listes plus rapides"
+        },
+        "outputs": {
+          "rubriques": {
+            "changes": "Ce qui change pour vous",
+            "progress": "Où en est le projet",
+            "next": "Prochaines étapes"
+          }
         }
       }
     },
