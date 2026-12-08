@@ -1,8 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import Image from "next/image";
 import { Suspense } from "react";
 import { AuthGateway } from "@/features/auth/components/auth-gateway";
 import { Link } from "@/i18n/navigation";
+import { Emblem } from "@/shared/components/emblem";
 import { Card, CardContent, CardHeader } from "@/shared/components/ui/card";
 
 export default async function LoginPage({
@@ -18,7 +18,7 @@ export default async function LoginPage({
     <main className="flex flex-1 items-center justify-center px-6 py-12">
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/images/logo-square.png" alt="" width={332} height={332} className="size-8" />
+          <Emblem className="size-8 text-primary" />
           <span className="text-base font-black tracking-tight text-primary">Diaphane</span>
         </Link>
         <Card className="w-full">
