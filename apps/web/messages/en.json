@@ -21,88 +21,37 @@
       "reassurance": "Your board stays the source, and nothing is published without your approval.",
       "flow": {
         "label": "How the data travels",
-        "stages": {
-          "sources": "Document sources",
-          "board": "Task manager",
-          "reference": "Reference document",
-          "ticket": "Ticket in context",
-          "rubrique": "Your section",
-          "client": "Client documentation",
-          "task": "Current task"
-        },
-        "reference": {
-          "parts": {
-            "context": "Context and goals",
-            "features": "Features",
-            "screens": "Journeys and screens",
-            "architecture": "Architecture",
-            "planning": "Schedule"
-          },
-          "open": "Open points · 3"
-        },
-        "rubrique": {
-          "name": "What changes for you",
-          "length": "Length",
-          "lengthValue": "Short",
-          "familiarity": "Technical familiarity",
-          "low": "Low",
-          "high": "High",
-          "tone": "Tone",
-          "toneValue": "Warm",
-          "docs": "Documentation",
-          "tasks": "Tasks",
-          "pedagogy": "Teaching",
-          "pedagogyValue": "Concrete examples"
-        },
-        "approved": "Approved",
-        "ticket": {
-          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "column": "In progress"
-        },
-        "group": "Diaphane = AI + your approval",
-        "windows": {
-          "reference": "reference document",
-          "ticket": "ticket #412",
-          "rubrique": "section · settings"
-        },
-        "approve": "Approve",
-        "sources": {
-          "notion": {
-            "label": "Notion",
-            "page": "Specifications",
-            "sub1": "User journeys"
-          },
-          "files": {
-            "label": "Uploaded files",
-            "pdf": "scoping-v3.pdf",
-            "docx": "kickoff.docx"
-          },
-          "image": {
-            "label": "Image",
-            "file": "mockup.png"
-          }
-        },
-        "tools": {
+        "inputs": {
+          "notion": "Notion",
+          "files": "PDF · Word",
+          "images": "Images",
           "github": "GitHub",
           "jira": "Jira",
           "linear": "Linear"
         },
-        "ticketRead": {
-          "why": "Why",
-          "impact": "Impact",
-          "estimate": "Estimate",
-          "linked": "Linked to"
+        "groups": {
+          "docs": "Your documents",
+          "tasks": "Your tasks"
         },
-        "taskState": "In progress · 2 days",
-        "task": {
-          "low": "Your order pages stay fast, even with years of history",
-          "high": "Index on orders and N+1 queries fixed: faster lists"
+        "hub": {
+          "name": "Diaphane",
+          "tagline": "AI + your approval",
+          "reference": "Reference document",
+          "familiarity": "Technical familiarity",
+          "low": "Low",
+          "high": "High",
+          "approve": "Approve",
+          "approved": "Approved"
         },
         "outputs": {
-          "rubriques": {
-            "changes": "What changes for you",
-            "progress": "Where the project stands",
-            "next": "Next steps"
+          "docs": {
+            "label": "Client documentation",
+            "title": "What changes for you"
+          },
+          "tasks": {
+            "label": "Current task",
+            "title": "What moves forward this week",
+            "state": "In progress"
           }
         }
       }

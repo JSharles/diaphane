@@ -14,6 +14,12 @@ function mockReducedMotion(reduce: boolean) {
   );
 }
 
+function advance(ms: number) {
+  act(() => {
+    vi.advanceTimersByTime(ms);
+  });
+}
+
 describe("HeroFlow", () => {
   beforeEach(() => {
     vi.useFakeTimers();
@@ -23,67 +29,57 @@ describe("HeroFlow", () => {
     vi.unstubAllGlobals();
   });
 
-  it("starts complete: two inputs, one Diaphane loop, two paper outputs", () => {
+  it("starts complete: documents and tasks, one Diaphane hub, two paper outputs", () => {
     mockReducedMotion(false);
-    render(<HeroFlow />);
+    const { container } = render(<HeroFlow />);
 
     const figure = screen.getByRole("figure", { name: "label" });
-    expect(figure).toHaveAttribute("data-step", "5");
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-kind", "docs");
     expect(figure).toHaveAttribute("data-level", "low");
-    for (const stage of ["sources", "board", "reference", "ticket", "rubrique", "client", "task"]) {
-      expect(screen.getByText(`stages.${stage}`)).toBeInTheDocument();
+
+    // Several kinds of document and several task managers.
+    for (const input of ["notion", "files", "images", "github", "jira", "linear"]) {
+      expect(container.querySelector(`[data-input="${input}"]`)).not.toBeNull();
+      expect(screen.getAllByText(`inputs.${input}`).length).toBeGreaterThan(0);
     }
-    // Several kinds of source, from several places.
-    for (const source of ["notion", "files", "image"]) {
-      expect(screen.getByText(`sources.${source}.label`)).toBeInTheDocument();
+    // The same loop for both: reference document, familiarity, approval.
+    expect(screen.getAllByText("hub.reference").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("hub.familiarity").length).toBeGreaterThan(0);
+    expect(container.querySelector('[data-approved="true"]')).not.toBeNull();
+    // Both outputs on paper, the documents one active.
+    for (const kind of ["docs", "tasks"]) {
+      expect(container.querySelector(`[data-output="${kind}"]`)).toHaveAttribute(
+        "data-theme",
+        "lait",
+      );
     }
-    expect(screen.getByText("group")).toBeInTheDocument();
-    // The reference document shows the mechanism: named parts, each
-    // marked with the sources it came from, and the open points.
-    expect(screen.getByText("reference.parts.context")).toBeInTheDocument();
-    expect(screen.getByText("reference.open")).toBeInTheDocument();
-    // Documents and tasks go through the same settings and approval.
-    expect(screen.getByText("rubrique.docs")).toBeInTheDocument();
-    expect(screen.getByText("rubrique.tasks")).toBeInTheDocument();
-    expect(screen.getByText("task.low").closest("[data-theme]")).toHaveAttribute(
-      "data-theme",
-      "lait",
-    );
-    expect(screen.getByText("ticket.source").className).toContain("font-mono");
-    expect(screen.getByText("task.low").className).toContain("font-serif");
-    expect(screen.getByText("approved").closest("[data-approved]")).toHaveAttribute(
-      "data-approved",
+    expect(container.querySelector('[data-output="docs"]')).toHaveAttribute(
+      "data-active",
       "true",
     );
-    expect(
-      screen.getByText("outputs.rubriques.changes").closest("[data-theme]"),
-    ).toHaveAttribute("data-theme", "lait");
   });
 
-  it("loops: the other familiarity level starts again from the sources, one stage at a time", () => {
+  it("loops: then the tasks go round, with the other familiarity level", () => {
     mockReducedMotion(false);
-    render(<HeroFlow />);
+    const { container } = render(<HeroFlow />);
     const figure = screen.getByRole("figure");
 
-    act(() => {
-      vi.advanceTimersByTime(3400);
-    });
+    advance(2600);
+    expect(figure).toHaveAttribute("data-kind", "tasks");
     expect(figure).toHaveAttribute("data-level", "high");
     expect(figure).toHaveAttribute("data-step", "0");
-    expect(screen.queryByText("outputs.rubriques.changes")).not.toBeInTheDocument();
-    expect(screen.getByText("approve")).toBeInTheDocument();
-    // The knob still shows the old level until the cursor drags it.
-    expect(screen.getByText("rubrique.low")).toBeInTheDocument();
+    expect(container.querySelector('[data-approved="false"]')).not.toBeNull();
+    // The knob still shows the old level until its step.
+    expect(screen.getAllByText("hub.low").length).toBeGreaterThan(0);
 
-    for (let i = 0; i < 5; i++) {
-      act(() => {
-        vi.advanceTimersByTime(1100);
-      });
-    }
-    expect(figure).toHaveAttribute("data-step", "5");
-    expect(screen.getByText("rubrique.high")).toBeInTheDocument();
-    expect(screen.getByText("task.high")).toBeInTheDocument();
-    expect(screen.getByText("outputs.rubriques.changes")).toBeInTheDocument();
+    for (let i = 0; i < 4; i++) advance(1000);
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(screen.getAllByText("hub.high").length).toBeGreaterThan(0);
+    expect(container.querySelector('[data-output="tasks"]')).toHaveAttribute(
+      "data-active",
+      "true",
+    );
   });
 
   it("stays still and complete when the visitor asks for reduced motion", () => {
@@ -91,11 +87,8 @@ describe("HeroFlow", () => {
     render(<HeroFlow />);
     const figure = screen.getByRole("figure");
 
-    act(() => {
-      vi.advanceTimersByTime(20000);
-    });
-    expect(figure).toHaveAttribute("data-step", "5");
-    expect(figure).toHaveAttribute("data-level", "low");
-    expect(document.querySelector('[data-slot="cursor"]')).toBeNull();
+    advance(20000);
+    expect(figure).toHaveAttribute("data-step", "4");
+    expect(figure).toHaveAttribute("data-kind", "docs");
   });
 });

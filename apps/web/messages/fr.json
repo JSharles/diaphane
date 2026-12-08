@@ -21,88 +21,37 @@
       "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
       "flow": {
         "label": "Le chemin de la donnée",
-        "stages": {
-          "sources": "Sources documentaires",
-          "board": "Task manager",
-          "reference": "Document de référence",
-          "ticket": "Ticket en contexte",
-          "rubrique": "Votre rubrique",
-          "client": "Documentation client",
-          "task": "Tâche en cours"
-        },
-        "reference": {
-          "parts": {
-            "context": "Contexte et objectifs",
-            "features": "Fonctionnalités",
-            "screens": "Parcours et écrans",
-            "architecture": "Architecture",
-            "planning": "Planning"
-          },
-          "open": "Points ouverts · 3"
-        },
-        "rubrique": {
-          "name": "Ce qui change pour vous",
-          "length": "Longueur",
-          "lengthValue": "Courte",
-          "familiarity": "Familiarité technique",
-          "low": "Faible",
-          "high": "Élevée",
-          "tone": "Ton",
-          "toneValue": "Chaleureux",
-          "docs": "Documentation",
-          "tasks": "Tâches",
-          "pedagogy": "Pédagogie",
-          "pedagogyValue": "Exemples concrets"
-        },
-        "approved": "Approuvé",
-        "ticket": {
-          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "column": "En cours"
-        },
-        "group": "Diaphane = IA + votre accord",
-        "windows": {
-          "reference": "document de référence",
-          "ticket": "ticket #412",
-          "rubrique": "rubrique · réglages"
-        },
-        "approve": "Approuver",
-        "sources": {
-          "notion": {
-            "label": "Notion",
-            "page": "Spécifications",
-            "sub1": "Parcours utilisateur"
-          },
-          "files": {
-            "label": "Fichiers importés",
-            "pdf": "cadrage-v3.pdf",
-            "docx": "kickoff.docx"
-          },
-          "image": {
-            "label": "Image",
-            "file": "maquette.png"
-          }
-        },
-        "tools": {
+        "inputs": {
+          "notion": "Notion",
+          "files": "PDF · Word",
+          "images": "Images",
           "github": "GitHub",
           "jira": "Jira",
           "linear": "Linear"
         },
-        "ticketRead": {
-          "why": "Pourquoi",
-          "impact": "Impact",
-          "estimate": "Estimation",
-          "linked": "Relié à"
+        "groups": {
+          "docs": "Vos documents",
+          "tasks": "Vos tâches"
         },
-        "taskState": "En cours · 2 jours",
-        "task": {
-          "low": "Vos pages de commandes restent rapides, même avec des années d’historique",
-          "high": "Index sur les commandes et requêtes N+1 corrigées : listes plus rapides"
+        "hub": {
+          "name": "Diaphane",
+          "tagline": "IA + votre accord",
+          "reference": "Document de référence",
+          "familiarity": "Familiarité technique",
+          "low": "Faible",
+          "high": "Élevée",
+          "approve": "Approuver",
+          "approved": "Approuvé"
         },
         "outputs": {
-          "rubriques": {
-            "changes": "Ce qui change pour vous",
-            "progress": "Où en est le projet",
-            "next": "Prochaines étapes"
+          "docs": {
+            "label": "Documentation client",
+            "title": "Ce qui change pour vous"
+          },
+          "tasks": {
+            "label": "Tâche en cours",
+            "title": "Ce qui avance cette semaine",
+            "state": "En cours"
           }
         }
       }
