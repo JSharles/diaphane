@@ -19,15 +19,43 @@
       "subhead": "Diaphane se place entre la tech et vos clients pour la rendre claire, accessible et moins intimidante, sans déformer la réalité du projet.",
       "primaryCta": "Créer un projet",
       "reassurance": "Votre board reste la source, et rien n’est publié sans votre accord.",
-      "preview": {
-        "label": "Un ticket, puis ce que lit votre client",
-        "sourceLabel": "Dans votre board",
-        "sourceStatus": "In progress",
-        "sourceTitle": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-        "clientLabel": "Dans Diaphane",
-        "clientStatus": "En cours",
-        "clientTitle": "Vos pages de commandes restent rapides",
-        "clientText": "Plus l’historique de commandes grandit, plus certaines pages ralentissaient. Les données sont réorganisées pour qu’elles s’affichent vite, même avec des années d’historique."
+      "flow": {
+        "label": "La boucle de vulgarisation",
+        "stages": {
+          "source": "Source",
+          "classify": "Classer",
+          "structure": "Structurer",
+          "simplify": "Vulgariser",
+          "review": "Vous relisez",
+          "client": "Vue client"
+        },
+        "approved": "Approuvé",
+        "fieldWhy": "Pourquoi",
+        "fieldState": "État",
+        "ticket": {
+          "kind": "Ticket · GitHub Projects",
+          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+          "rubrique": "Tâche en cours",
+          "why": "N+1 queries on invoice lines",
+          "impact": "p95 latency on /orders",
+          "state": "in review",
+          "title": "Vos pages de commandes restent rapides",
+          "lede": "Plus l’historique grandit, plus certaines pages ralentissaient.",
+          "clientWhy": "Certaines pages ralentissaient à mesure que l’historique grandissait.",
+          "clientState": "En validation"
+        },
+        "doc": {
+          "kind": "Document · Cahier de cadrage v3.docx",
+          "source": "§4.2 Auth : SSO via OIDC, session TTL 30 min, RBAC admin / editor / viewer",
+          "rubrique": "Ce qui change pour vous",
+          "why": "SSO via OIDC",
+          "impact": "RBAC, 3 roles",
+          "state": "specified",
+          "title": "Une seule connexion pour toute votre équipe",
+          "lede": "Chacun se connecte avec son compte d’entreprise.",
+          "clientWhy": "Vos collaborateurs utilisent le compte qu’ils ont déjà.",
+          "clientState": "Prévu pour la phase 2"
+        }
       }
     },
     "features": {

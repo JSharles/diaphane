@@ -19,20 +19,18 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the promise, one call to action, one reassurance line and the product preview", () => {
+  it("renders the promise, one call to action, one reassurance line and the plain-language loop", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
     const hero = heading.closest("section");
 
-    expect(hero?.className).toContain("lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]");
-    expect(hero?.className).toContain("items-center");
+    expect(hero?.className).toContain("max-w-6xl");
     expect(heading.textContent).toBe("titleBeforetitleHighlighttitleAfter");
     expect(within(heading).getByText("titleHighlight")).toBeInTheDocument();
     expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
     expect(screen.getByText("subhead")).toBeInTheDocument();
     expect(screen.getByText("reassurance")).toBeInTheDocument();
-    expect(screen.queryByRole("list")).not.toBeInTheDocument();
 
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(1);
@@ -41,6 +39,6 @@ describe("Hero", () => {
     expect(links[0]).toHaveAttribute("data-size", "lg");
     expect(links[0]).toHaveAttribute("data-typography", "marketing");
 
-    expect(screen.getByRole("figure")).toBeInTheDocument();
+    expect(screen.getByRole("figure", { name: "label" })).toBeInTheDocument();
   });
 });

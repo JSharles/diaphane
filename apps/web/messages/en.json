@@ -19,15 +19,43 @@
       "subhead": "Diaphane sits between technology and your clients, making it clear, accessible, and less intimidating, without distorting the reality of the project.",
       "primaryCta": "Create a project",
       "reassurance": "Your board stays the source, and nothing is published without your approval.",
-      "preview": {
-        "label": "A ticket, then what your client reads",
-        "sourceLabel": "In your board",
-        "sourceStatus": "In progress",
-        "sourceTitle": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-        "clientLabel": "In Diaphane",
-        "clientStatus": "In progress",
-        "clientTitle": "Your order pages stay fast",
-        "clientText": "The more the order history grew, the slower some pages became. The data is being reorganized so they load quickly, even with years of history."
+      "flow": {
+        "label": "The plain-language loop",
+        "stages": {
+          "source": "Source",
+          "classify": "Sort",
+          "structure": "Structure",
+          "simplify": "Simplify",
+          "review": "You review",
+          "client": "Client view"
+        },
+        "approved": "Approved",
+        "fieldWhy": "Why",
+        "fieldState": "State",
+        "ticket": {
+          "kind": "Ticket · GitHub Projects",
+          "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
+          "rubrique": "Current task",
+          "why": "N+1 queries on invoice lines",
+          "impact": "p95 latency on /orders",
+          "state": "in review",
+          "title": "Your order pages stay fast",
+          "lede": "The more the history grew, the slower some pages became.",
+          "clientWhy": "Some pages slowed down as the order history grew.",
+          "clientState": "In review"
+        },
+        "doc": {
+          "kind": "Document · Scoping brief v3.docx",
+          "source": "§4.2 Auth: SSO via OIDC, session TTL 30 min, RBAC admin / editor / viewer",
+          "rubrique": "What changes for you",
+          "why": "SSO via OIDC",
+          "impact": "RBAC, 3 roles",
+          "state": "specified",
+          "title": "One sign-in for your whole team",
+          "lede": "Everyone signs in with their company account.",
+          "clientWhy": "Your colleagues use the account they already have.",
+          "clientState": "Planned for phase 2"
+        }
       }
     },
     "features": {
