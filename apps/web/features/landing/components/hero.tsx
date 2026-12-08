@@ -10,7 +10,7 @@ export function Hero() {
   // doing it, the plain-language loop drawn as a small system across the
   // full width, so every stage has room to be read.
   return (
-    <section className="relative isolate mx-auto flex min-h-[calc(100svh-6.5rem)] w-full max-w-6xl flex-col justify-center gap-10 px-6 py-12 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:py-14">
+    <section className="relative isolate mx-auto flex min-h-[calc(100svh-6.5rem)] w-full max-w-6xl flex-col justify-center gap-9 px-6 py-10 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:py-12">
       <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
         {/* voice-display (DESIGN.md § 4): Spectral 300, the landing only. */}
         <h1 className="max-w-3xl text-balance font-serif text-[clamp(2.4rem,4.5vw,3.625rem)] leading-[1.04] font-light tracking-[-0.01em]">

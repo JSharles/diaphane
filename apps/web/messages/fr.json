@@ -22,14 +22,14 @@
       "flow": {
         "label": "Le chemin de la donnée",
         "stages": {
-          "sources": "Sources",
+          "sources": "Sources documentaires",
+          "board": "Task manager",
           "reference": "Document de référence",
+          "ticket": "Ticket en contexte",
           "rubrique": "Votre rubrique",
-          "client": "Votre client lit",
-          "board": "Board",
+          "client": "Documentation client",
           "task": "Tâche en cours"
         },
-        "storedAsIs": "Stockés tels quels",
         "reference": {
           "part": "Authentification",
           "text": "Connexion unique via le fournisseur d’identité de l’entreprise (SSO, OIDC). Sessions de 30 minutes. Trois rôles : administrateur, éditeur, lecteur.",
@@ -43,7 +43,11 @@
           "low": "Faible",
           "high": "Élevée",
           "tone": "Ton",
-          "toneValue": "Chaleureux"
+          "toneValue": "Chaleureux",
+          "docs": "Documentation",
+          "tasks": "Tâches",
+          "pedagogy": "Pédagogie",
+          "pedagogyValue": "Exemples concrets"
         },
         "approved": "Approuvé",
         "client": {
@@ -58,22 +62,20 @@
         },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "title": "Vos pages de commandes restent rapides"
+          "column": "En cours"
         },
         "group": "Diaphane = IA + votre accord",
         "windows": {
           "reference": "reference.md",
+          "ticket": "ticket #412",
           "rubrique": "rubrique · réglages"
         },
         "approve": "Approuver",
-        "published": "Publié",
-        "bypass": "Tickets · IA, sans relecture",
         "sources": {
           "notion": {
             "label": "Notion",
             "page": "Spécifications",
-            "sub1": "Parcours utilisateur",
-            "sub2": "Rôles et droits"
+            "sub1": "Parcours utilisateur"
           },
           "files": {
             "label": "Fichiers importés",
@@ -84,6 +86,24 @@
             "label": "Image",
             "file": "maquette.png"
           }
+        },
+        "tools": {
+          "github": "GitHub",
+          "jira": "Jira",
+          "linear": "Linear"
+        },
+        "ticketRead": {
+          "why": "Pourquoi",
+          "whyValue": "Pages lentes",
+          "impact": "Impact",
+          "impactValue": "Commandes",
+          "estimate": "Estimation",
+          "estimateValue": "2 jours"
+        },
+        "taskState": "En cours · 2 jours",
+        "task": {
+          "low": "Vos pages de commandes restent rapides, même avec des années d’historique",
+          "high": "Index sur les commandes et requêtes N+1 corrigées : listes plus rapides"
         }
       }
     },

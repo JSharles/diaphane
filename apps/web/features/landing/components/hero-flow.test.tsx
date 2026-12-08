@@ -23,14 +23,14 @@ describe("HeroFlow", () => {
     vi.unstubAllGlobals();
   });
 
-  it("starts complete: the Diaphane group, the approval, the client's paper view and the ticket bypass", () => {
+  it("starts complete: two inputs, one Diaphane loop, two paper outputs", () => {
     mockReducedMotion(false);
     render(<HeroFlow />);
 
     const figure = screen.getByRole("figure", { name: "label" });
     expect(figure).toHaveAttribute("data-step", "5");
     expect(figure).toHaveAttribute("data-level", "low");
-    for (const stage of ["sources", "reference", "rubrique", "client", "board", "task"]) {
+    for (const stage of ["sources", "board", "reference", "ticket", "rubrique", "client", "task"]) {
       expect(screen.getByText(`stages.${stage}`)).toBeInTheDocument();
     }
     // Several kinds of source, from several places.
@@ -38,10 +38,15 @@ describe("HeroFlow", () => {
       expect(screen.getByText(`sources.${source}.label`)).toBeInTheDocument();
     }
     expect(screen.getByText("group")).toBeInTheDocument();
-    expect(screen.getByText("bypass")).toBeInTheDocument();
-    expect(screen.getByText("published")).toBeInTheDocument();
+    // Documents and tasks go through the same settings and approval.
+    expect(screen.getByText("rubrique.docs")).toBeInTheDocument();
+    expect(screen.getByText("rubrique.tasks")).toBeInTheDocument();
+    expect(screen.getByText("task.low").closest("[data-theme]")).toHaveAttribute(
+      "data-theme",
+      "lait",
+    );
     expect(screen.getByText("ticket.source").className).toContain("font-mono");
-    expect(screen.getByText("ticket.title").className).toContain("font-serif");
+    expect(screen.getByText("task.low").className).toContain("font-serif");
     expect(screen.getByText("approved").closest("[data-approved]")).toHaveAttribute(
       "data-approved",
       "true",
@@ -73,6 +78,7 @@ describe("HeroFlow", () => {
     }
     expect(figure).toHaveAttribute("data-step", "5");
     expect(screen.getByText("rubrique.high")).toBeInTheDocument();
+    expect(screen.getByText("task.high")).toBeInTheDocument();
     expect(screen.getByText("client.high.title")).toBeInTheDocument();
   });
 

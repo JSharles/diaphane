@@ -22,14 +22,14 @@
       "flow": {
         "label": "How the data travels",
         "stages": {
-          "sources": "Sources",
+          "sources": "Document sources",
+          "board": "Task manager",
           "reference": "Reference document",
-          "rubrique": "Your rubrique",
-          "client": "Your client reads",
-          "board": "Board",
+          "ticket": "Ticket in context",
+          "rubrique": "Your section",
+          "client": "Client documentation",
           "task": "Current task"
         },
-        "storedAsIs": "Stored as they are",
         "reference": {
           "part": "Authentication",
           "text": "Single sign-on through the company’s identity provider (SSO, OIDC). 30-minute sessions. Three roles: admin, editor, viewer.",
@@ -43,7 +43,11 @@
           "low": "Low",
           "high": "High",
           "tone": "Tone",
-          "toneValue": "Warm"
+          "toneValue": "Warm",
+          "docs": "Documentation",
+          "tasks": "Tasks",
+          "pedagogy": "Teaching",
+          "pedagogyValue": "Concrete examples"
         },
         "approved": "Approved",
         "client": {
@@ -58,22 +62,20 @@
         },
         "ticket": {
           "source": "perf(db): composite index on orders(customer_id, created_at), fix N+1 on invoice lines",
-          "title": "Your order pages stay fast"
+          "column": "In progress"
         },
         "group": "Diaphane = AI + your approval",
         "windows": {
           "reference": "reference.md",
+          "ticket": "ticket #412",
           "rubrique": "section · settings"
         },
         "approve": "Approve",
-        "published": "Published",
-        "bypass": "Tickets · AI, no review",
         "sources": {
           "notion": {
             "label": "Notion",
             "page": "Specifications",
-            "sub1": "User journeys",
-            "sub2": "Roles and permissions"
+            "sub1": "User journeys"
           },
           "files": {
             "label": "Uploaded files",
@@ -84,6 +86,24 @@
             "label": "Image",
             "file": "mockup.png"
           }
+        },
+        "tools": {
+          "github": "GitHub",
+          "jira": "Jira",
+          "linear": "Linear"
+        },
+        "ticketRead": {
+          "why": "Why",
+          "whyValue": "Slow pages",
+          "impact": "Impact",
+          "impactValue": "Orders",
+          "estimate": "Estimate",
+          "estimateValue": "2 days"
+        },
+        "taskState": "In progress · 2 days",
+        "task": {
+          "low": "Your order pages stay fast, even with years of history",
+          "high": "Index on orders and N+1 queries fixed: faster lists"
         }
       }
     },
