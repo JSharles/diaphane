@@ -19,7 +19,7 @@ export default function ReferenceStepPage({
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight">
+        <h2 className="text-lg font-medium">
           {t("name_reference")}
         </h2>
         <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground">

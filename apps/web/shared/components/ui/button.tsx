@@ -6,9 +6,8 @@ import { cn } from "@/shared/lib/utils"
 
 const buttonVariants = cva(
   // DESIGN.md § 6 Bouton: rounded md, a 2px ring offset on focus, 38%
-  // opacity when disabled, and one motion duration for every state. Product
-  // controls use the machine register by default; marketing actions can opt
-  // into the clearer interface register.
+  // opacity when disabled, and one motion duration for every state. Controls
+  // are Plex Sans; the monospace is kept for what the machine produces.
   "inline-flex shrink-0 items-center justify-center gap-2 rounded-md whitespace-nowrap transition-[color,background-color,border-color,box-shadow] duration-fast ease-out-quiet outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-[0.38] disabled:shadow-none aria-invalid:border-danger [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {

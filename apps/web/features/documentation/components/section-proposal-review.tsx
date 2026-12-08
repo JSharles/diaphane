@@ -47,7 +47,7 @@ export function SectionProposalReview({
   function publishedView() {
     return (
       <div className="space-y-4">
-        <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-muted-foreground">
+        <p className="flex items-center gap-2 ui-meta text-fg-3">
           <Eye className="size-3.5" />
           {t("liveLabel")}
         </p>
@@ -113,7 +113,7 @@ export function SectionProposalReview({
     return (
       <div className="space-y-5">
         <p
-          className={`flex items-center gap-2 text-xs uppercase tracking-wide ${pending ? "text-primary" : "text-muted-foreground"}`}
+          className={`flex items-center gap-2 ui-meta ${pending ? "text-primary" : "text-fg-3"}`}
         >
           {pending ? (
             <CircleDashed className="size-3.5" />
@@ -202,7 +202,7 @@ export function SectionProposalReview({
           otherwise have to go looking for a change they were not told about. */}
       {/* A proposal is not yet what anyone reads: it is waiting on a decision,
           and saying so is what stops it being mistaken for the client's copy. */}
-      <p className="flex items-center gap-2 text-xs uppercase tracking-wide text-primary">
+      <p className="flex items-center gap-2 ui-meta text-primary">
         <CircleDashed className="size-3.5" />
         {live ? t("pendingOverLive") : t("pendingLabel")}
       </p>
@@ -218,7 +218,7 @@ export function SectionProposalReview({
               key={index}
               className="rounded-lg border border-border bg-muted p-4"
             >
-              <p className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-muted-foreground">
+              <p className="flex items-center gap-1.5 ui-meta text-fg-3">
                 <CircleHelp className="size-3.5" />
                 {t("openPointLabel")}
               </p>

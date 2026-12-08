@@ -711,7 +711,6 @@
     },
     "MeetingCard": {
       "title": "Réunions",
-      "hint": "Réunions à venir et passées, dès qu’elles seront planifiées.",
       "join": "Rejoindre la réunion"
     },
     "DocumentationNew": {

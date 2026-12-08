@@ -21,16 +21,15 @@ describe("MeetingCard", () => {
     expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
   });
 
-  it("falls back to the coming-soon placeholder when no meeting link is set", () => {
+  it("renders nothing when no meeting link is set", () => {
     mockedUseProject.mockReturnValue({
       data: { meetingUrl: null },
       isPending: false,
     } as unknown as ReturnType<typeof useProject>);
 
-    render(<MeetingCard projectId="project-1" />);
+    const { container } = render(<MeetingCard projectId="project-1" />);
 
-    expect(screen.getByText("hint")).toBeInTheDocument();
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(container).toBeEmptyDOMElement();
   });
 
   it("shows a Join meeting button linking to the saved URL when one is set", () => {

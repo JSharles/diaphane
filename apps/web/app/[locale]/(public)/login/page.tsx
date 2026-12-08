@@ -19,11 +19,11 @@ export default async function LoginPage({
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
           <Emblem className="size-8 text-primary" />
-          <span className="text-base font-black tracking-tight text-primary">Diaphane</span>
+          <span className="text-base font-medium text-primary">Diaphane</span>
         </Link>
         <Card className="w-full">
           <CardHeader>
-            <h1 className="text-2xl font-semibold">{t("title")}</h1>
+            <h1 className="font-serif text-3xl leading-[1.15] font-normal">{t("title")}</h1>
           </CardHeader>
           <CardContent>
             {/* Suspense: AuthGateway's developer path (GitHubAuthCard) reads

@@ -120,7 +120,9 @@ export function ProjectList() {
             deliberately not a heading, so there's nothing this needs to
             nest under. */}
         <h1 className="font-serif text-3xl leading-[1.15] font-normal">{t("title")}</h1>
-        {canCreateProject ? (
+        {/* Only once there is a list: on an empty page the empty state's
+            own button is the one action, not a second copy of it. */}
+        {canCreateProject && projects && projects.length > 0 ? (
           <Button onClick={() => setCreateOpen(true)}>{t("newProject")}</Button>
         ) : null}
       </div>
@@ -132,14 +134,13 @@ export function ProjectList() {
           <Skeleton className="h-40 w-full" />
         </div>
       ) : !projects || projects.length === 0 ? (
-        // An empty state is one of the two places a light source is allowed
-        // behind (DESIGN.md § 6 État vide): title, sentence, one action.
-        <div className="relative flex flex-col items-center gap-3 overflow-hidden rounded-lg border border-hairline py-16 text-center">
-          <div className="light-behind pointer-events-none absolute inset-0" aria-hidden="true" />
-          <p className="relative text-base font-medium">{t("emptyTitle")}</p>
-          <p className="relative max-w-sm text-[0.9375rem] text-fg-2">{t("emptyDescription")}</p>
+        // Title, sentence, one action (DESIGN.md § 6 État vide). No light
+        // behind it: a halo around an empty box only decorates the void.
+        <div className="flex flex-col items-center gap-3 rounded-lg border border-hairline py-16 text-center">
+          <p className="text-base font-medium">{t("emptyTitle")}</p>
+          <p className="max-w-sm text-[0.9375rem] text-fg-2">{t("emptyDescription")}</p>
           {canCreateProject ? (
-            <Button className="relative mt-2" onClick={() => setCreateOpen(true)}>
+            <Button className="mt-2" onClick={() => setCreateOpen(true)}>
               {t("emptyCta")}
             </Button>
           ) : null}

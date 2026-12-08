@@ -76,7 +76,7 @@ export default function SourceDocumentPage({
               <FileText className="size-5" />
             </div>
             <div className="min-w-0">
-              <h1 className="truncate text-xl font-semibold">{item.title}</h1>
+              <h1 className="truncate font-serif text-3xl leading-[1.15] font-normal">{item.title}</h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 {item.kind === "notion"
                   ? t("notionDocument")
@@ -90,7 +90,7 @@ export default function SourceDocumentPage({
         <div className="grid gap-8 px-6 py-6 sm:grid-cols-[1fr_auto]">
           <div className="space-y-5">
             <div>
-              <h2 className="text-sm font-semibold">{t("roleTitle")}</h2>
+              <h2 className="text-sm font-medium">{t("roleTitle")}</h2>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 {t("roleDescription")}
               </p>

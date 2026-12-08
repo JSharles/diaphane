@@ -281,7 +281,7 @@ Trois voix, trois familles, chargées via `next/font/google` et exposées en `--
 | `ui-section` | Plex Sans 500 | 17 / 1.3 | Titres de section (« Connexions », « Équipe ») |
 | `ui-title` | Plex Sans 500 | 16 / 1.3 | Titres de carte et de ligne |
 | `ui-body` | Plex Sans 400 | 15 / 1.5 | Texte courant de l'interface |
-| `ui-control` | **Plex Mono 500** | 13 / 1 | Boutons, onglets, liens de nav |
+| `ui-control` | **Plex Sans 500** | 14 / 1 | Boutons, onglets, liens de nav |
 | `marketing-action` | **Plex Sans 500** | 14 / 1 | CTA de la landing |
 | `ui-meta` | **Plex Mono 400** | 12 / 1.45 | Dates, compteurs, pourcentages, aide de champ |
 | `ui-badge` | **Plex Mono 400** | 11.5 / 1.45 | Badges de statut |
@@ -291,7 +291,7 @@ Trois voix, trois familles, chargées via `next/font/google` et exposées en `--
 
 ### Les trois registres
 
-La **mécanique** de l'interface est monospace, en casse normale et sans interlettrage : boutons de l'espace de travail, onglets, liens de nav (`ui-control`), dates, compteurs, pourcentages, aide de champ (`ui-meta`), badges (`ui-badge`), étiquettes au-dessus d'un titre (`ui-eyebrow`). Les CTA de la landing utilisent `marketing-action` : la même Plex Sans que l'interface, en 14 px medium, afin de porter une voix plus directe et commerciale. La **prose** de l'interface reste Plex Sans : `ui-section`, `ui-title`, `ui-body`, `ui-caption`, et le texte saisi dans un champ. La **voix** reste Spectral : `voice-display`, `voice-page`, `voice-doc-title`, `voice-doc-body`.
+Ce que **produit la machine** est monospace, en casse normale et sans interlettrage : dates, compteurs, pourcentages, aide de champ (`ui-meta`), badges (`ui-badge`), étiquettes au-dessus d'un titre (`ui-eyebrow`). Ce qu'on **actionne** est en Plex Sans : boutons, onglets, liens de nav (`ui-control`), et les CTA de la landing (`marketing-action`). Un bouton en mono se lit comme un déguisement technique ; le mono garde son sens s'il ne désigne que la machine. Côté client (`data-reader="client"`), le mono retombe sur Plex Sans. La **prose** de l'interface reste Plex Sans : `ui-section`, `ui-title`, `ui-body`, `ui-caption`, et le texte saisi dans un champ. La **voix** reste Spectral : `voice-display`, `voice-page`, `voice-doc-title`, `voice-doc-body`.
 
 ### Interdits typographiques
 
@@ -361,7 +361,7 @@ Toast : `surface-2`, bordure `hairline-strong`, rayon `lg`, jamais de verre. Too
 
 ### État vide
 
-Titre `ui-title`, phrase `ui-body` en `text-2`, action primaire. C'est l'un des deux endroits où une source de lumière est permise derrière.
+Titre `ui-title`, phrase `ui-body` en `text-2`, une seule action primaire (pas de doublon dans l'en-tête de la page). Pas de lumière derrière : un halo autour d'une boîte vide ne fait que décorer le vide.
 
 ## 7. Les deux patterns signature
 

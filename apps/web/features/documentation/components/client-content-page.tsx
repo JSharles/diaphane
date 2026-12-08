@@ -3,6 +3,7 @@
 import {
   AlertTriangle,
   CheckCircle2,
+  CircleDot,
   FilePlus2,
   FileWarning,
   LoaderCircle,
@@ -33,8 +34,12 @@ function StateBanner({ projectId }: { projectId: string }) {
 
   return (
     <div className="flex items-start gap-3 rounded-xl border border-border bg-card p-4">
-      {priority === "needs_attention" || priority === "needs_action" ? (
+      {/* Red is for what failed. A rubrique waiting for review is the
+          normal next step, so it gets a quiet marker, not a warning. */}
+      {priority === "needs_attention" ? (
         <AlertTriangle className="mt-0.5 size-5 text-destructive" />
+      ) : priority === "needs_action" ? (
+        <CircleDot className="mt-0.5 size-5 text-fg-2" />
       ) : priority === "processing" ? (
         <LoaderCircle className="mt-0.5 size-5 animate-spin text-primary motion-reduce:animate-none" />
       ) : (
@@ -47,6 +52,9 @@ function StateBanner({ projectId }: { projectId: string }) {
         <p className="mt-1 text-sm text-muted-foreground">
           {t(`visibility_${state?.clientVisibility ?? "nothing_published"}`)}
         </p>
+        {(state?.pendingReviewCount ?? 0) > 0 && (
+          <p className="mt-1 text-sm text-muted-foreground">{t("releaseAtomic")}</p>
+        )}
         {/* Atomic publication is the product's most reassuring property, and the
             moment it reassures most is while sections are still waiting. */}
         {release && release.expected > 0 && (
@@ -55,11 +63,6 @@ function StateBanner({ projectId }: { projectId: string }) {
               ready: release.ready,
               expected: release.expected,
             })}
-          </p>
-        )}
-        {(state?.pendingReviewCount ?? 0) > 0 && (
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t("releaseAtomic")}
           </p>
         )}
         {/* The failing write is not on this page, but the sources list it — so
@@ -94,7 +97,7 @@ export function ClientContentPage({ projectId }: { projectId: string }) {
 
   const header = (
     <div>
-      <h2 className="text-lg font-semibold tracking-tight">{t("title")}</h2>
+      <h2 className="text-lg font-medium">{t("title")}</h2>
       <p className="mt-1.5 max-w-2xl text-sm leading-6 text-muted-foreground">
         {t("description")}
       </p>

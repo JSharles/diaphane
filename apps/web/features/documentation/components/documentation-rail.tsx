@@ -2,7 +2,7 @@
 
 import {
   CheckCircle2,
-  CircleDashed,
+  Circle,
   Clock,
   HelpCircle,
   TriangleAlert,
@@ -14,9 +14,9 @@ import { cn } from "@/shared/lib/utils";
 import { useDocumentationWorkspace, useReferenceSummary } from "../hooks";
 import { STEP_KEYS, stepStates, type StepKey, type StepTone } from "../step-states";
 
-const TONE_ICON: Record<StepTone, typeof CircleDashed> = {
-  waiting: CircleDashed,
-  todo: CircleDashed,
+const TONE_ICON: Record<StepTone, typeof Circle> = {
+  waiting: Circle,
+  todo: Circle,
   working: Clock,
   attention: TriangleAlert,
   ready: CheckCircle2,

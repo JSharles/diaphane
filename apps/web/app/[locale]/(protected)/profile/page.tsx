@@ -41,12 +41,12 @@ export default function ProfilePage() {
       <div className="flex items-center gap-4">
         <Avatar className="size-16">
           <AvatarImage src={user.image ?? undefined} alt="" />
-          <AvatarFallback className="text-lg font-semibold">
+          <AvatarFallback className="text-lg font-medium">
             {initials(user.firstName, user.lastName)}
           </AvatarFallback>
         </Avatar>
         <div className="flex flex-col">
-          <h1 className="text-xl font-semibold">
+          <h1 className="text-xl font-medium">
             {user.firstName} {user.lastName}
           </h1>
           <p className="text-sm text-muted-foreground">{user.email}</p>

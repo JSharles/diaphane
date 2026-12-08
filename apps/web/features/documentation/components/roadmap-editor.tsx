@@ -268,7 +268,7 @@ export function RoadmapEditor({
                         aria-label={t("whenLabel")}
                         className={cn(
                           fieldClass,
-                          "-ml-2 text-xs uppercase tracking-wide text-muted-foreground",
+                          "-ml-2 ui-meta text-fg-3",
                         )}
                       />
                       <input
@@ -373,7 +373,7 @@ export function RoadmapEditor({
                           aria-label={t("substepWhenLabel")}
                           className={cn(
                             fieldClass,
-                            "w-28 shrink-0 text-xs uppercase tracking-wide text-muted-foreground",
+                            "w-28 shrink-0 ui-meta text-fg-3",
                           )}
                         />
                         <div className="flex shrink-0 items-center opacity-0 transition-opacity focus-within:opacity-100 group-hover/substep:opacity-100">

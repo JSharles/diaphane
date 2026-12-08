@@ -101,7 +101,7 @@ export function ProjectMembersList({ projectId, canManageMembers }: ProjectMembe
                       {member.firstName} {member.lastName}
                     </span>
                     {member.isAdmin && (
-                      <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs font-medium tracking-wide text-muted-foreground uppercase">
+                      <span className="shrink-0 ui-meta text-fg-3">
                         {t("admin")}
                       </span>
                     )}

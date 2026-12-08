@@ -207,12 +207,12 @@
   --duration-enter: 220ms;
 }
 
-/* The mechanics of the interface are monospace (DESIGN.md § 4): what is
-   operated, counted or dated is machine-set; what is read stays Spectral,
-   and the interface's prose stays Plex Sans. Normal case, no tracking. */
+/* Three registers (DESIGN.md § 4): what is read is Spectral, what is
+   operated (buttons, tabs, links) is Plex Sans, and only what the machine
+   counts, dates or produces is monospace. Normal case, no tracking. */
 @utility ui-control {
-  font-family: var(--font-machine);
-  font-size: 0.8125rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
 }
@@ -240,6 +240,13 @@
   font-weight: 400;
   line-height: 1.45;
   color: var(--machine);
+}
+
+/* What the client reads carries no machine register (DESIGN.md § 1, rule 5):
+   inside a client reading surface the monospace falls back to Plex Sans. */
+[data-reader="client"] {
+  --font-machine: var(--font-ui);
+  --font-mono: var(--font-ui);
 }
 
 /* The only glow: the primary button's hover. Never permanent. */

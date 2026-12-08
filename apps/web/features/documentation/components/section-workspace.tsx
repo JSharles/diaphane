@@ -112,7 +112,7 @@ export function SectionWorkspace({ projectId }: { projectId: string }) {
   return (
     <section aria-labelledby="sections-title">
       <div className="mb-6">
-        <h2 id="sections-title" className="text-lg font-semibold tracking-tight">
+        <h2 id="sections-title" className="text-lg font-medium">
           {t("listTitle")}
         </h2>
         {rows.length === 0 && (
@@ -169,7 +169,7 @@ export function SectionWorkspace({ projectId }: { projectId: string }) {
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-semibold tracking-tight">
+                        <h3 className="text-lg font-medium">
                           {section.name}
                         </h3>
                         <span

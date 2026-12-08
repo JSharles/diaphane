@@ -711,7 +711,6 @@
     },
     "MeetingCard": {
       "title": "Meetings",
-      "hint": "Upcoming and past meetings, once scheduled.",
       "join": "Join meeting"
     },
     "DocumentationNew": {

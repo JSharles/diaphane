@@ -139,7 +139,7 @@ function Passage({
   if (block.kind === "gap") {
     return (
       <div className="space-y-3 rounded-lg border border-border bg-muted/40 px-5 py-4">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
+        <p className="ui-meta text-fg-3">
           {t("openPoint")}
         </p>
         <p className="text-base leading-[1.75]">{block.text}</p>
@@ -347,7 +347,7 @@ export function ReferenceDocumentView({ projectId }: { projectId: string }) {
   return (
     <div className="space-y-10">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <p className="text-xs uppercase tracking-wide text-muted-foreground">
+        <p className="ui-meta text-fg-3">
           {t("writtenFrom", { count: parts.length })}
         </p>
         <div className="flex flex-wrap items-center gap-2">

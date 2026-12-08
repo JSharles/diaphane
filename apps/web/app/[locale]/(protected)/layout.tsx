@@ -46,6 +46,7 @@ export default async function ProtectedLayout({
     // with the workspace padding (24px, 48px from lg).
     <div
       data-theme={user.accountKind === "client" ? "lait" : undefined}
+      data-reader={user.accountKind === "client" ? "client" : undefined}
       className="flex h-dvh flex-col bg-background text-foreground"
     >
       <TopNav user={user} />
