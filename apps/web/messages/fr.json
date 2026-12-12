@@ -55,29 +55,6 @@
         }
       }
     },
-    "proof": {
-      "sourcesLabel": "Les sources que Diaphane lit",
-      "sources": {
-        "value": "6 sources",
-        "text": "Docs, maquettes et tickets lus tels quels"
-      },
-      "approval": {
-        "value": "1 accord",
-        "text": "Rien n’est publié sans votre validation"
-      },
-      "readings": {
-        "value": "2 lectures",
-        "text": "Documentation client et tâche en cours"
-      },
-      "languages": {
-        "value": "FR · EN",
-        "text": "Deux langues dès la bêta"
-      },
-      "jargon": {
-        "value": "0 jargon",
-        "text": "Le niveau s’ajuste à votre client"
-      }
-    },
     "features": {
       "eyebrow": "La complexité, traduite",
       "title": "Chaque ticket devient une phrase que votre client comprend",

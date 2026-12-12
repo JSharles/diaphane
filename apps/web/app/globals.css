@@ -13,8 +13,8 @@
 
   /* ── Encre, "papier de nuit" (2026-12-12): warm graphite paper ────── */
   --ground: #222224;
-  /* Big blocks are cut into the page, darker than the ground (proof slab,
-     hub, feature blocks). Near black, never pure black. */
+  /* Big blocks are cut into the page, darker than the ground (hub,
+     feature blocks, closing band). Near black, never pure black. */
   --block: #0d0d0e;
   --surface-1: #2a2a2d;
   --surface-2: #323235;

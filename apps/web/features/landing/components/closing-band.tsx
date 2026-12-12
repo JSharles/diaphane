@@ -5,8 +5,7 @@ export function ClosingBand() {
   const t = useTranslations("Landing.closing");
   const tBeta = useTranslations("Landing.beta");
 
-  // The page closes in a near-black block cut into the graphite, like the
-  // proof block under the hero: the two frame the page.
+  // The page closes in a near-black block cut into the graphite.
   return (
     <section className="px-6 py-16 text-center sm:py-20">
       <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[1.375rem] bg-block px-6 py-16 sm:py-20">

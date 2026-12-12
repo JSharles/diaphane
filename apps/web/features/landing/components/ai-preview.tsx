@@ -5,8 +5,8 @@ import { StateLabel } from "./state-label";
 const LABEL = "ui-meta text-fg-3";
 
 // One worked example: a board ticket, then what the client reads. Two panels
-// set in a near-black block cut into the page, like the proof slab; the
-// caption is the AI's work, so it takes the tech side's light, eau.
+// set in a near-black block cut into the page; the caption is the AI's work,
+// so it takes the tech side's light, eau.
 export function AiPreview() {
   const t = useTranslations("Landing.features.preview");
 

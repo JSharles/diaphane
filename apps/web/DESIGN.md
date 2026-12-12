@@ -207,7 +207,7 @@ Le client ne voit jamais l'encre. Le dev voit les deux : son espace est sombre, 
 > The source of truth is `app/globals.css`. Board: https://claude.ai/artifact/UfWLfoiLzLESJWC6PXe1Bf
 >
 > - **Ground:** warm graphite `#222224` with a paper grain (a light fibre and a black fibre, after a-mate.tech) and one soft studio light from the top of the page.
-> - **Blocks:** big blocks are cut into the page, darker than the ground: `--block` `#0D0D0E` (proof slab, hub, closing band). Surfaces `#2A2A2D` / `#323235` / `#3C3C40` stay for small UI (fields, hover).
+> - **Blocks:** big blocks are cut into the page, darker than the ground: `--block` `#0D0D0E` (hub, product previews, steps, closing band). Surfaces `#2A2A2D` / `#323235` / `#3C3C40` stay for small UI (fields, hover).
 > - **Text:** the paper is the ink: `#F0EFEB` / `#B4B2AC` / `#8C8A85`.
 > - **Two lights, from the mark:** `--eau` `#CEEFFF` for the tech side (sources, machine, links, focus) and `--pousse` `#CCF8DA` for the client side (approved, published, success). They are touches only: a dot, a band, a line. This replaces rule 2 ("no hue accent").
 > - **The diptych (blue above, green below) lives only in the mark.** Never a two-colour button, never a gradient.
