@@ -106,11 +106,11 @@
     },
     "howItWorks": {
       "eyebrow": "Mise en place",
-      "title": "Branchez votre board, relisez, partagez",
+      "title": "Branchez vos outils, relisez, partagez",
       "subhead": "Diaphane se place entre vos outils et votre client. Votre travail continue là où il est déjà.",
       "stepLabel": "Étape {number}",
       "connectTitle": "Connectez vos sources",
-      "connectDescription": "Reliez votre board et ajoutez vos PDF, documents, images ou pages Notion. La première intégration de board disponible est GitHub Projects.",
+      "connectDescription": "Reliez votre gestionnaire de tâches et vos documents : PDF, Word, images ou pages Notion. Le premier gestionnaire de tâches disponible est GitHub Projects.",
       "contextTitle": "L’IA traduit et organise, vous relisez",
       "contextDescription": "Les tâches sont reformulées en langage clair. À partir de vos documents, l’IA rédige un document de référence, puis les rubriques que vous définissez.",
       "inviteTitle": "Validez puis partagez",

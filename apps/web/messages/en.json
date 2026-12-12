@@ -106,11 +106,11 @@
     },
     "howItWorks": {
       "eyebrow": "Set up",
-      "title": "Connect your board, review, share",
+      "title": "Connect your tools, review, share",
       "subhead": "Diaphane sits between your tools and your client. Your work stays where it already happens.",
       "stepLabel": "Step {number}",
       "connectTitle": "Connect your sources",
-      "connectDescription": "Link your board and add PDFs, documents, images, or Notion pages. GitHub Projects is the first available board integration.",
+      "connectDescription": "Link your task manager and your documents: PDFs, Word files, images or Notion pages. GitHub Projects is the first task manager available.",
       "contextTitle": "The AI translates and organizes, you review",
       "contextDescription": "Tasks are rewritten in plain language. From your documents, the AI writes a reference document, then the sections you define.",
       "inviteTitle": "Review, then share",
