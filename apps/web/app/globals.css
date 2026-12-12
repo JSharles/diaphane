@@ -47,6 +47,10 @@
   --warning-bg: rgba(240, 179, 90, 0.12);
   --danger: #f07a6b;
   --danger-bg: rgba(240, 122, 107, 0.12);
+  /* The mark: two halves of clear water, blue above the ray, green below,
+     same lightness (OKLCH L 0.94). Only on a dark ground. */
+  --emblem-top: #ceefff;
+  --emblem-bottom: #ccf8da;
 }
 
 
@@ -86,6 +90,9 @@
   --danger: #b4443a;
   --danger-bg: rgba(180, 68, 58, 0.1);
   --success-foreground: #edf0f3;
+  /* The pale halves vanish on Lait: the mark turns to ink, one colour. */
+  --emblem-top: var(--text);
+  --emblem-bottom: var(--text);
   color-scheme: light;
 }
 

@@ -18,7 +18,7 @@ export default async function LoginPage({
     <main className="flex flex-1 items-center justify-center px-6 py-12">
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
         <Link href="/" className="flex items-center gap-2">
-          <Emblem className="size-8 text-primary" />
+          <Emblem className="size-8" />
           <span className="text-base font-medium text-primary">Diaphane</span>
         </Link>
         <Card className="w-full">
