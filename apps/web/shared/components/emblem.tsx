@@ -12,7 +12,7 @@ const TOP_PATH =
 const BOTTOM_PATH =
   "M0 25.2V45A3 3 0 0 0 3 48H45A3 3 0 0 0 48 45V25.2H34.94A12 12 0 0 1 23 36H13V25.2Z";
 
-export function Emblem({ className = "size-[22px]" }: { className?: string }) {
+export function Emblem({ className = "size-[1.375rem]" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 48 48"

@@ -386,6 +386,15 @@
   html {
     scroll-behavior: smooth;
   }
+  /* Large screens: the page grows with the viewport, but less than the
+     width does. Everything is sized in rem; above 1280 px the root size
+     rises from 16 px to 24 px at 2320 px, capped at 25 px, so a TV gets
+     bigger text without stretching edge to edge. */
+  @media (min-width: 1280px) {
+    html {
+      font-size: min(calc(16px + (100vw - 1280px) * 0.0077), 25px);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -182,11 +182,11 @@ const ARRIVE = "transition-[opacity,transform] duration-500 ease-out-quiet";
 function Toggle({ on }: { on: boolean }) {
   return (
     <span
-      className={`relative h-[17px] w-[30px] shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-eau-line" : "bg-surface-3"}`}
+      className={`relative h-[1.0625rem] w-[1.875rem] shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-eau-line" : "bg-surface-3"}`}
     >
       <span
-        className={`absolute top-[2px] left-[2px] size-[13px] rounded-full transition-[transform,background-color] duration-500 ${
-          on ? "translate-x-[13px] bg-eau" : "bg-fg-2"
+        className={`absolute top-[0.125rem] left-[0.125rem] size-[0.8125rem] rounded-full transition-[transform,background-color] duration-500 ${
+          on ? "translate-x-[0.8125rem] bg-eau" : "bg-fg-2"
         }`}
       />
     </span>
