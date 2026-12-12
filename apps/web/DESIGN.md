@@ -203,6 +203,20 @@ Le client ne voit jamais l'encre. Le dev voit les deux : son espace est sombre, 
 
 ## 3. Couleurs
 
+> **Palette "papier de nuit" (2026-12-12) — supersedes the Encre and Lait values below.**
+> The source of truth is `app/globals.css`. Board: https://claude.ai/artifact/UfWLfoiLzLESJWC6PXe1Bf
+>
+> - **Ground:** warm graphite `#222224` with a paper grain (a light fibre and a black fibre, after a-mate.tech) and one soft studio light from the top of the page.
+> - **Blocks:** big blocks are cut into the page, darker than the ground: `--block` `#0D0D0E` (proof slab, hub, closing band). Surfaces `#2A2A2D` / `#323235` / `#3C3C40` stay for small UI (fields, hover).
+> - **Text:** the paper is the ink: `#F0EFEB` / `#B4B2AC` / `#8C8A85`.
+> - **Two lights, from the mark:** `--eau` `#CEEFFF` for the tech side (sources, machine, links, focus) and `--pousse` `#CCF8DA` for the client side (approved, published, success). They are touches only: a dot, a band, a line. This replaces rule 2 ("no hue accent").
+> - **The diptych (blue above, green below) lives only in the mark.** Never a two-colour button, never a gradient.
+> - **Primary action:** one colour, paper `#F0EFEB` with ink `#1D1D1F`, white on hover.
+> - **Lait:** the paper `#F0EFEB` with ink `#1D1D1F`; on it the lights go deep (`#1D6A8F`, `#1E7448`). The landing's paper cards use Lait.
+> - **States (Encre):** success = pousse, warning `#F2D29B`, danger `#F2A3A0`. "To review" stays neutral.
+> - The old amber light (`rgb(255,226,196)`) and the navy ground `#09101C` are gone.
+
+
 ### Encre
 
 | Token | Valeur | Rôle | Contraste sur ground |

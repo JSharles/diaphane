@@ -55,6 +55,29 @@
         }
       }
     },
+    "proof": {
+      "sourcesLabel": "The sources Diaphane reads",
+      "sources": {
+        "value": "6 sources",
+        "text": "Docs, mock-ups and tickets read as they are"
+      },
+      "approval": {
+        "value": "1 approval",
+        "text": "Nothing is published without your sign-off"
+      },
+      "readings": {
+        "value": "2 readings",
+        "text": "Client documentation and the current task"
+      },
+      "languages": {
+        "value": "FR · EN",
+        "text": "Two languages from the beta"
+      },
+      "jargon": {
+        "value": "0 jargon",
+        "text": "The level adapts to your client"
+      }
+    },
     "features": {
       "eyebrow": "Complexity, translated",
       "title": "Every ticket becomes a sentence your client understands",

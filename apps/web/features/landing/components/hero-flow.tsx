@@ -56,15 +56,16 @@ type Input = {
   y: number;
 };
 // The inputs sit on the orbit's left half (rx 400, ry 180, every 24°).
-// Each kind keeps its own colour, the one place the diagram leaves the
-// monochrome: these come from the developer's own tools.
+// Near monochrome (papier de nuit, 2026-12-12): the tools are named, not
+// painted in their brand colours; eau lights the ones feeding the hub.
+const CHIP = "bg-surface-2 text-fg-2";
 const INPUTS: Input[] = [
-  { key: "notion", kind: "docs", icon: NotebookText, chip: "bg-[#f1f1ef] text-[#191919]", x: 300, y: 44 },
-  { key: "files", kind: "docs", icon: Upload, chip: "bg-[#f5b25b] text-[#2a1a05]", x: 176, y: 94 },
-  { key: "images", kind: "docs", icon: ImageIcon, chip: "bg-[#b18cf2] text-[#1d0f36]", x: 109, y: 163 },
-  { key: "github", kind: "tasks", icon: SquareKanban, chip: "bg-[#f0f3f6] text-[#1f2328]", x: 109, y: 237 },
-  { key: "jira", kind: "tasks", icon: SquareKanban, chip: "bg-[#2684ff] text-white", x: 176, y: 306 },
-  { key: "linear", kind: "tasks", icon: SquareKanban, chip: "bg-[#7c7ff2] text-white", x: 300, y: 356 },
+  { key: "notion", kind: "docs", icon: NotebookText, chip: CHIP, x: 300, y: 44 },
+  { key: "files", kind: "docs", icon: Upload, chip: CHIP, x: 176, y: 94 },
+  { key: "images", kind: "docs", icon: ImageIcon, chip: CHIP, x: 109, y: 163 },
+  { key: "github", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 109, y: 237 },
+  { key: "jira", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 176, y: 306 },
+  { key: "linear", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 300, y: 356 },
 ];
 const OUTPUT_Y: Record<Kind, number> = { docs: 125, tasks: 275 };
 
@@ -179,7 +180,7 @@ export function HeroFlow() {
               key={input.key}
               d={inPath(input)}
               fill="none"
-              stroke={feeding(input.kind) ? "var(--machine)" : "var(--hairline-strong)"}
+              stroke={feeding(input.kind) ? "var(--eau-line)" : "var(--hairline-strong)"}
               strokeDasharray="3 4"
               className="transition-[stroke] duration-500"
             />
@@ -189,7 +190,7 @@ export function HeroFlow() {
               key={k}
               d={outPath(OUTPUT_Y[k])}
               fill="none"
-              stroke={k === kind && shown >= 4 ? "var(--machine)" : "var(--hairline-strong)"}
+              stroke={k === kind && shown >= 4 ? "var(--pousse-line)" : "var(--hairline-strong)"}
               strokeDasharray="3 4"
               className="transition-[stroke] duration-500"
             />
@@ -205,7 +206,7 @@ export function HeroFlow() {
               ))
             : null}
           {moving ? (
-            <Packet key={`${round}-out`} d={outPath(OUTPUT_Y[kind])} run={shown === 4} delay={0} />
+            <Packet key={`${round}-out`} d={outPath(OUTPUT_Y[kind])} run={shown === 4} delay={0} fill="var(--pousse)" />
           ) : null}
         </svg>
 
@@ -222,7 +223,7 @@ export function HeroFlow() {
             </span>
             <span
               className={`flex size-8 items-center justify-center rounded-md border bg-background transition-colors duration-500 ${
-                feeding(inputKind) ? "border-machine/70" : "border-hairline-strong"
+                feeding(inputKind) ? "border-eau-line" : "border-hairline-strong"
               }`}
             >
               <span
@@ -297,7 +298,17 @@ export function HeroFlow() {
 
 // A data packet travelling once along a line (SVG animateMotion, started
 // when its step comes).
-function Packet({ d, run, delay }: { d: string; run: boolean; delay: number }) {
+function Packet({
+  d,
+  run,
+  delay,
+  fill = "var(--eau)",
+}: {
+  d: string;
+  run: boolean;
+  delay: number;
+  fill?: string;
+}) {
   const motionRef = useRef<SVGAnimateMotionElement>(null);
   const [started, setStarted] = useState(false);
   useEffect(() => {
@@ -315,7 +326,7 @@ function Packet({ d, run, delay }: { d: string; run: boolean; delay: number }) {
       x={-3.5}
       y={-3.5}
       rx={1.5}
-      fill="rgb(255 226 196)"
+      fill={fill}
       opacity={started && run ? 1 : 0}
     >
       <animateMotion
@@ -341,9 +352,9 @@ function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
     <div className="relative">
       <span
         aria-hidden="true"
-        className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-xl border border-machine/30 bg-surface-1"
+        className="absolute inset-0 translate-x-[5px] translate-y-[5px] rounded-xl border border-hairline bg-block"
       />
-      <div className="relative rounded-xl border border-machine/50 bg-surface-1 p-3.5 shadow-[0_0_48px_rgba(143,176,216,0.12)]">
+      <div className="relative rounded-xl border border-hairline-strong bg-block p-3.5">
         <p className="flex items-center gap-2">
           <Emblem className="size-5" />
           <span className="text-sm font-medium text-foreground">{t("hub.name")}</span>
@@ -355,9 +366,9 @@ function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
           <HubStep n={1} lit={step >= 1}>
             <span className="flex-1 text-fg-2">{t("hub.reference")}</span>
             <span aria-hidden="true" className="flex gap-1">
-              <span className="size-1.5 rounded-full bg-[#f1f1ef]" />
-              <span className="size-1.5 rounded-full bg-[#f5b25b]" />
-              <span className="size-1.5 rounded-full bg-[#b18cf2]" />
+              <span className="size-1.5 rounded-full bg-eau" />
+              <span className="size-1.5 rounded-full bg-eau/60" />
+              <span className="size-1.5 rounded-full bg-eau/30" />
             </span>
           </HubStep>
           <HubStep n={2} lit={step >= 2}>
@@ -410,7 +421,7 @@ function HubStep({ n, lit, children }: { n: number; lit: boolean; children: Reac
       <span
         className={`flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border font-mono text-[0.625rem] transition-colors duration-500 ${
           lit
-            ? "border-[rgb(255_226_196)]/70 text-[rgb(255_226_196)]"
+            ? "border-eau-line text-eau"
             : "border-hairline-strong text-fg-3"
         }`}
       >
@@ -431,15 +442,15 @@ function Output({ kind, level, active }: { kind: Kind; level: Level; active: boo
       data-active={active}
       className={`rounded-lg bg-background p-3 text-foreground transition-[transform,box-shadow] duration-500 ease-out-quiet ${
         active
-          ? "-translate-y-0.5 shadow-[5px_5px_0_-1px_rgb(255_226_196_/_0.55)]"
-          : "shadow-[5px_5px_0_-1px_var(--surface-3)]"
+          ? "-translate-y-0.5 shadow-[5px_5px_0_-1px_#ccf8da]"
+          : "shadow-[5px_5px_0_-1px_#0d0d0e]"
       }`}
     >
       <p className="ui-meta flex items-center justify-between gap-2 text-fg-3">
         <span>{t(`outputs.${kind}.label`)}</span>
         {kind === "tasks" ? (
           <span className="flex items-center gap-1">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#f5b25b]" />
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-eau" />
             {t("outputs.tasks.state")}
           </span>
         ) : null}

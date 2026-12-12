@@ -1,52 +1,70 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Encre / Lait (2026-09-04, apps/web/DESIGN.md). Two materials, one set of
-   names: the material tokens below are the Encre values on :root and the
-   Lait values under [data-theme="lait"], and the shadcn variables read
-   them, so a component written once renders in either material. No hue
-   accent anywhere: the only warmth is the light behind the pane. */
+/* Encre / Lait (apps/web/DESIGN.md). Two materials, one set of names: the
+   material tokens below are the Encre values on :root and the Lait values
+   under [data-theme="lait"], and the shadcn variables read them, so a
+   component written once renders in either material. Since 2026-12-12 the
+   palette is "papier de nuit": warm graphite paper with grain, near-black
+   blocks, paper-coloured text, and the mark's two lights (eau, pousse) as
+   the only hues, in small touches. */
 :root {
   --radius: 0.5rem;
 
-  /* ── Encre: the developer's workspace ─────────────────────────────── */
-  --ground: #09101c;
-  --surface-1: #121a28;
-  --surface-2: #1a2333;
-  --surface-3: #232d3e;
-  --hairline: rgba(190, 215, 245, 0.11);
-  --hairline-strong: rgba(190, 215, 245, 0.18);
-  --text: #e8edf4;
-  --text-2: #a8b4c6;
-  --text-3: #7a8699;
-  --text-disabled: rgba(232, 237, 244, 0.38);
-  /* The machine blue lives in the machine register only: small monospace
-     text. Never a title, never a ground, never a button (DESIGN.md § 2). */
-  --machine: #8fb0d8;
-  --machine-dim: #1e3450;
-  /* The pane: floating layers only (dialog, side panel, command palette,
-     the landing hero). One per screen. */
-  --pane: rgba(255, 255, 255, 0.055);
-  --pane-line: rgba(190, 215, 245, 0.17);
-  --pane-highlight: rgba(255, 255, 255, 0.18);
+  /* ── Encre, "papier de nuit" (2026-12-12): warm graphite paper ────── */
+  --ground: #222224;
+  /* Big blocks are cut into the page, darker than the ground (proof slab,
+     hub, feature blocks). Near black, never pure black. */
+  --block: #0d0d0e;
+  --surface-1: #2a2a2d;
+  --surface-2: #323235;
+  --surface-3: #3c3c40;
+  --hairline: rgba(240, 239, 235, 0.1);
+  --hairline-strong: rgba(240, 239, 235, 0.18);
+  /* Paper becomes the ink: the text is the light paper of a-mate.tech. */
+  --text: #f0efeb;
+  --text-2: #b4b2ac;
+  --text-3: #8c8a85;
+  --text-disabled: rgba(240, 239, 235, 0.38);
+  /* Two lights, taken from the mark, same lightness. Eau = what comes from
+     the tech side (sources, machine, links, focus). Pousse = what the
+     client reads (approved, published, success). Touches only: a dot, a
+     band, a line; never a two-colour fill (the diptych lives in the mark). */
+  --eau: #ceefff;
+  --pousse: #ccf8da;
+  --eau-veil: rgba(206, 239, 255, 0.08);
+  --eau-line: rgba(206, 239, 255, 0.3);
+  --pousse-veil: rgba(204, 248, 218, 0.08);
+  --pousse-line: rgba(204, 248, 218, 0.3);
+  /* The machine register: small monospace, eau dimmed. */
+  --machine: #9ec4d8;
+  --machine-dim: #2b3a42;
+  /* The pane: floating layers only. */
+  --pane: rgba(240, 239, 235, 0.05);
+  --pane-line: rgba(240, 239, 235, 0.14);
+  --pane-highlight: rgba(255, 255, 255, 0.12);
   --pane-shadow: inset 0 1px 0 var(--pane-highlight);
-  --overlay: rgba(9, 16, 28, 0.62);
-  /* The light: one static radial source per screen, always behind an
-     object. The bloom is the only glow, on the primary button's hover. */
-  --light: rgba(255, 226, 196, 0.17);
-  --bloom: 0 0 24px rgba(255, 226, 196, 0.12);
-  --ring-color: rgba(232, 237, 244, 0.6);
-  --action: #e8edf4;
-  --action-secondary: #8fb0d8;
+  --overlay: rgba(13, 13, 14, 0.66);
+  /* Studio light: one soft source falling from the top of the page. */
+  --light: rgba(240, 239, 235, 0.08);
+  --bloom: 0 0 24px rgba(240, 239, 235, 0.1);
+  --ring-color: rgba(206, 239, 255, 0.75);
+  --action: #f0efeb;
+  --action-secondary: #9ec4d8;
   --action-hover: #ffffff;
-  --action-active: #d6dde7;
-  --on-action: #09101c;
-  --success: #8bd4a5;
-  --success-bg: rgba(139, 212, 165, 0.12);
-  --warning: #f0b35a;
-  --warning-bg: rgba(240, 179, 90, 0.12);
-  --danger: #f07a6b;
-  --danger-bg: rgba(240, 122, 107, 0.12);
+  --action-active: #e2e0da;
+  --on-action: #1d1d1f;
+  --success: #ccf8da;
+  --success-bg: rgba(204, 248, 218, 0.1);
+  --warning: #f2d29b;
+  --warning-bg: rgba(242, 210, 155, 0.1);
+  --danger: #f2a3a0;
+  --danger-bg: rgba(242, 163, 160, 0.1);
+  /* Paper grain (after a-mate.tech): a light fibre and a black fibre, so
+     the texture shows without lifting the graphite to mid grey. */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --studio: radial-gradient(90% 55% at 50% -8%, rgba(240, 239, 235, 0.06), transparent 70%);
   /* The mark: two halves of clear water, blue above the ray, green below,
      same lightness (OKLCH L 0.94). Only on a dark ground. */
   --emblem-top: #ceefff;
@@ -56,40 +74,52 @@
 
 /* ── Lait: the client's reading surface ──────────────────────────────── */
 [data-theme="lait"] {
-  --ground: #edf0f3;
-  --surface-1: #f5f7f9;
+  /* The paper itself (a-mate.tech #F0EFEB), ink on it. */
+  --ground: #f0efeb;
+  --block: #e6e4df;
+  --surface-1: #f7f6f3;
   --surface-2: #ffffff;
   --surface-3: #ffffff;
-  --hairline: rgba(18, 32, 47, 0.08);
-  --hairline-strong: rgba(18, 32, 47, 0.14);
-  --text: #12202f;
-  --text-2: #45526a;
-  --text-3: #5f6d7c;
-  --text-disabled: rgba(18, 32, 47, 0.38);
+  --hairline: rgba(29, 29, 31, 0.08);
+  --hairline-strong: rgba(29, 29, 31, 0.14);
+  --text: #1d1d1f;
+  --text-2: #4e4c48;
+  --text-3: #65635e;
+  --text-disabled: rgba(29, 29, 31, 0.38);
+  /* On paper the two lights go deep to stay readable. */
+  --eau: #1d6a8f;
+  --pousse: #1e7448;
+  --eau-veil: rgba(29, 106, 143, 0.08);
+  --eau-line: rgba(29, 106, 143, 0.3);
+  --pousse-veil: rgba(30, 116, 72, 0.08);
+  --pousse-line: rgba(30, 116, 72, 0.3);
   /* No machine in Lait: the client never sees the source. Kept readable
      so a stray monospace fails visibly rather than vanishing. */
-  --machine: #45526a;
-  --machine-dim: #b9c1d0;
+  --machine: #4e4c48;
+  --machine-dim: #c9c6bf;
   --pane: rgba(255, 255, 255, 0.64);
   --pane-line: rgba(255, 255, 255, 0.95);
   --pane-highlight: rgba(255, 255, 255, 0.95);
-  --pane-shadow: 0 0 0 1px rgba(18, 32, 47, 0.07), 0 28px 70px rgba(18, 32, 47, 0.1);
-  --overlay: rgba(237, 240, 243, 0.7);
+  --pane-shadow: 0 0 0 1px rgba(29, 29, 31, 0.07), 0 28px 70px rgba(29, 29, 31, 0.1);
+  --overlay: rgba(240, 239, 235, 0.7);
   --light: rgba(255, 255, 255, 0.85);
   --bloom: none;
-  --ring-color: rgba(18, 32, 47, 0.45);
-  --action: #12202f;
-  --action-secondary: #45526a;
-  --action-hover: #1b2c40;
-  --action-active: #0b1520;
-  --on-action: #edf0f3;
-  --success: #1f7a4d;
-  --success-bg: rgba(31, 122, 77, 0.1);
+  --ring-color: rgba(29, 106, 143, 0.6);
+  --action: #1d1d1f;
+  --action-secondary: #4e4c48;
+  --action-hover: #000000;
+  --action-active: #2a2a2d;
+  --on-action: #f0efeb;
+  --success: #1e7448;
+  --success-bg: rgba(30, 116, 72, 0.1);
   --warning: #8a5e0e;
   --warning-bg: rgba(138, 94, 14, 0.1);
   --danger: #b4443a;
   --danger-bg: rgba(180, 68, 58, 0.1);
-  --success-foreground: #edf0f3;
+  --success-foreground: #f0efeb;
+  --grain-light: none;
+  --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --studio: none;
   /* The pale halves vanish on Lait: the mark turns to ink, one colour. */
   --emblem-top: var(--text);
   --emblem-bottom: var(--text);
@@ -144,6 +174,13 @@
   --radius-pane: 1rem;
   /* Material tokens, usable directly: bg-surface-2, text-fg-3, border-hairline… */
   --color-ground: var(--ground);
+  --color-block: var(--block);
+  --color-eau: var(--eau);
+  --color-pousse: var(--pousse);
+  --color-eau-veil: var(--eau-veil);
+  --color-eau-line: var(--eau-line);
+  --color-pousse-veil: var(--pousse-veil);
+  --color-pousse-line: var(--pousse-line);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -283,6 +320,10 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* The paper: two fibres and the studio light, on the ground colour. */
+    background-image: var(--grain-light), var(--grain-deep), var(--studio);
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 220px, 220px, 100% 900px;
   }
   html {
     scroll-behavior: smooth;

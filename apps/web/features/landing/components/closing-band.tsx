@@ -4,12 +4,12 @@ import { BetaSignupForm } from "./beta-signup-form";
 export function ClosingBand() {
   const t = useTranslations("Landing.closing");
 
-  // The page closes on the same ground it opened on: no bright band, no
-  // glow on the headline. A hairline separates it from the FAQ.
+  // The page closes in a near-black block cut into the graphite, like the
+  // proof block under the hero: the two frame the page.
   return (
-    <section className="border-t px-6 py-20 text-center">
-      <div className="mx-auto flex max-w-2xl flex-col items-center">
-        <h2 className="text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
+    <section className="px-6 py-16 text-center sm:py-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[1.375rem] bg-block px-6 py-16 sm:py-20">
+        <h2 className="max-w-2xl text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
           {t("title")}
         </h2>
         <p className="mt-5 max-w-xl leading-relaxed text-fg-2">
