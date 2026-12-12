@@ -20,18 +20,6 @@
       "reassurance": "Free during the beta. Nothing is published without your approval.",
       "flow": {
         "label": "How the data travels",
-        "inputs": {
-          "notion": "Notion",
-          "files": "PDF · Word",
-          "images": "Images",
-          "github": "GitHub",
-          "jira": "Jira",
-          "linear": "Linear"
-        },
-        "groups": {
-          "docs": "Your documents",
-          "tasks": "Your tasks"
-        },
         "hub": {
           "name": "Diaphane",
           "tagline": "AI + your approval",
@@ -61,6 +49,44 @@
           "ticketMeta": "GitHub #142",
           "ticketTitle": "Refactor auth middleware and session invalidation",
           "why": "Some revoked access stayed valid for too long. It will now be cut off immediately."
+        },
+        "left": {
+          "group_docs": "Your documents",
+          "group_tasks": "Your tasks",
+          "connectTool": "Connect a tool",
+          "dropFiles": "Or drop files",
+          "dropHint": "PDF, Word, images",
+          "notion": "Notion",
+          "connected": "Connected",
+          "notConnected": "Not connected",
+          "soon": "Soon",
+          "page1": "Requirements",
+          "page2": "Meeting notes",
+          "file1": "Scope v3.docx",
+          "file2": "Quote.pdf",
+          "file3": "Mockup.png",
+          "connectTasks": "Connect your task manager",
+          "github": "GitHub Projects",
+          "jira": "Jira",
+          "linear": "Linear",
+          "ticketId": "#142",
+          "ticketState": "In progress",
+          "ticketTitle": "Refactor auth middleware and session invalidation"
+        },
+        "right": {
+          "reader": "What your client reads",
+          "docLabel": "Documentation",
+          "projectTitle": "Brochure website redesign",
+          "tabProject": "The project",
+          "tabAudit": "Audit and scoping",
+          "tabRoadmap": "Roadmap",
+          "taskLabel": "Current task",
+          "previousTitle": "Key page mock-ups",
+          "previousState": "Done",
+          "previousWhy": "The mock-ups of the main pages are approved.",
+          "taskTitle": "Securing sign-ins",
+          "taskState": "In progress",
+          "taskWhy": "Some revoked access stayed valid for too long. It will now be cut off immediately."
         }
       }
     },

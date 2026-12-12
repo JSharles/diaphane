@@ -20,18 +20,6 @@
       "reassurance": "Gratuit pendant la bêta. Rien n’est publié sans votre accord.",
       "flow": {
         "label": "Le chemin de la donnée",
-        "inputs": {
-          "notion": "Notion",
-          "files": "PDF · Word",
-          "images": "Images",
-          "github": "GitHub",
-          "jira": "Jira",
-          "linear": "Linear"
-        },
-        "groups": {
-          "docs": "Vos documents",
-          "tasks": "Vos tâches"
-        },
         "hub": {
           "name": "Diaphane",
           "tagline": "IA + votre accord",
@@ -61,6 +49,44 @@
           "ticketMeta": "GitHub #142",
           "ticketTitle": "Refactor auth middleware and session invalidation",
           "why": "Certains accès supprimés restaient valides trop longtemps. Ils seront coupés immédiatement."
+        },
+        "left": {
+          "group_docs": "Vos documents",
+          "group_tasks": "Vos tâches",
+          "connectTool": "Connecter un outil",
+          "dropFiles": "Ou déposer des fichiers",
+          "dropHint": "PDF, Word, images",
+          "notion": "Notion",
+          "connected": "Connecté",
+          "notConnected": "Non connecté",
+          "soon": "Bientôt",
+          "page1": "Cahier des charges",
+          "page2": "Notes de réunion",
+          "file1": "Cadrage v3.docx",
+          "file2": "Devis.pdf",
+          "file3": "Maquette.png",
+          "connectTasks": "Connecter votre gestionnaire de tâches",
+          "github": "GitHub Projects",
+          "jira": "Jira",
+          "linear": "Linear",
+          "ticketId": "#142",
+          "ticketState": "In progress",
+          "ticketTitle": "Refactor auth middleware and session invalidation"
+        },
+        "right": {
+          "reader": "Ce que lit votre client",
+          "docLabel": "Documentation",
+          "projectTitle": "Refonte du site vitrine",
+          "tabProject": "Le projet",
+          "tabAudit": "Audit et cadrage",
+          "tabRoadmap": "Roadmap",
+          "taskLabel": "Tâche en cours",
+          "previousTitle": "Maquettes des pages clés",
+          "previousState": "Terminée",
+          "previousWhy": "Les maquettes des pages principales sont validées.",
+          "taskTitle": "Sécurisation des connexions",
+          "taskState": "En cours",
+          "taskWhy": "Certains accès supprimés restaient valides trop longtemps. Ils seront coupés immédiatement."
         }
       }
     },

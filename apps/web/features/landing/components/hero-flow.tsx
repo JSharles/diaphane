@@ -13,72 +13,48 @@ import {
 } from "lucide-react";
 import { Emblem } from "@/shared/components/emblem";
 
-// The hero's one moment: the product's mechanism, drawn as a hub with a lot
-// of air around it (after infinite.net), not as an example.
+// The hero's one moment: the product's mechanism, in three columns that
+// change together with the round (Jean-Charles, 2026-12-12).
 //
-// Inputs on the left: the documents (Notion, uploaded files, pictures) and
-// the task manager (GitHub, Jira, Linear). They all go into the same
-// Diaphane loop: the AI writes the reference document, the developer sets
-// the technical familiarity and approves. Outputs on the right, on paper:
-// the client's documentation and the current task.
+// Documents round: on the left the developer connects a tool (Notion, its
+// pages appear) or drops files (Word, PDF, a picture). In the hub the
+// sources fold into the reference document, a rubrique is written from it,
+// set to the client's technical familiarity and approved. On the right the
+// client's documentation gains that rubrique.
 //
-// The loop alternates: documents go round once, then tasks, each time with
-// the other familiarity level. Tasks going through the approval is where
-// the product is heading (Jean-Charles, 2026-12-08); docs/PRODUCT.md still
-// publishes the current task without review.
+// Tasks round: on the left the developer connects the task manager (GitHub
+// Projects today; Jira and Linear are marked as coming) and a ticket is
+// picked. In the hub the ticket is read with the reference document and
+// told plainly, then approved. On the right the client's current task
+// changes. Tasks going through the approval is where the product is
+// heading (Jean-Charles, 2026-12-08); docs/PRODUCT.md still publishes the
+// current task without review.
 //
 // Motion explains here, within DESIGN.md: one easing curve, opacity,
-// transform and colour only, and data packets moving along the lines. With
-// reduced motion the diagram is complete and still.
+// transform and colour only, and a data packet along each wire. With
+// reduced motion the diagram is complete and still (end of the documents
+// round).
 
 const LEVELS = ["low", "high"] as const;
 type Level = (typeof LEVELS)[number];
 const KINDS = ["docs", "tasks"] as const;
 type Kind = (typeof KINDS)[number];
 
-// Steps of one round: 0 inputs to the hub, 1 reference document,
-// 2 familiarity, 3 approval, 4 out to the output.
-const STEP_COUNT = 5;
-const STEP_MS = 1300;
-const HOLD_MS = 2600;
+// Steps of one round: 0 the left column as it was, 1 connected and the
+// content arrives, 2 sent to the hub, 3 reference document, 4 familiarity,
+// 5 approval, 6 out to the client's view.
+const STEP_COUNT = 7;
+const STEP_MS = 1200;
+const HOLD_MS = 2800;
+// The hub counts its own steps from the moment the content reaches it.
+const HUB_OFFSET = 2;
 
-// The drawing's own coordinates (viewBox 1000 × 400); the HTML nodes are
-// placed on the same grid in percentages.
-const HUB = { left: 345, right: 700, y: 200 };
-const OUT_X = 770;
-
-type Input = {
-  key: string;
-  kind: Kind;
-  icon: LucideIcon;
-  chip: string;
-  x: number;
-  y: number;
-};
-// The inputs sit on the orbit's left half (rx 400, ry 180, every 24°).
-// Near monochrome (papier de nuit, 2026-12-12): the tools are named, not
-// painted in their brand colours; eau lights the ones feeding the hub.
-const CHIP = "bg-surface-2 text-fg-2";
-const INPUTS: Input[] = [
-  { key: "notion", kind: "docs", icon: NotebookText, chip: CHIP, x: 300, y: 44 },
-  { key: "files", kind: "docs", icon: Upload, chip: CHIP, x: 176, y: 94 },
-  { key: "images", kind: "docs", icon: ImageIcon, chip: CHIP, x: 109, y: 163 },
-  { key: "github", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 109, y: 237 },
-  { key: "jira", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 176, y: 306 },
-  { key: "linear", kind: "tasks", icon: SquareKanban, chip: CHIP, x: 300, y: 356 },
+type Source = { key: string; icon: LucideIcon };
+const DOC_SOURCES: Source[] = [
+  { key: "notion", icon: NotebookText },
+  { key: "files", icon: Upload },
+  { key: "images", icon: ImageIcon },
 ];
-const OUTPUT_Y: Record<Kind, number> = { docs: 125, tasks: 275 };
-
-const inPath = ({ x, y }: { x: number; y: number }) => {
-  const mid = (x + 16 + HUB.left) / 2;
-  return `M ${x + 16} ${y} C ${mid} ${y}, ${mid} ${HUB.y}, ${HUB.left} ${HUB.y}`;
-};
-const outPath = (y: number) => {
-  const mid = (HUB.right + OUT_X) / 2;
-  return `M ${HUB.right} ${HUB.y} C ${mid} ${HUB.y}, ${mid} ${y}, ${OUT_X} ${y}`;
-};
-
-const pct = (value: number, of: number) => `${(value / of) * 100}%`;
 
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -111,8 +87,8 @@ export function HeroFlow() {
     return () => observer.disconnect();
   }, []);
 
-  // The loop: one step at a time, a hold on the output, then the other
-  // kind of input, with the other familiarity level.
+  // The loop: one step at a time, a hold on the client's view, then the
+  // other kind of input, with the other familiarity level.
   useEffect(() => {
     if (reduced || !visible) return;
     const last = step >= STEP_COUNT - 1;
@@ -134,14 +110,13 @@ export function HeroFlow() {
   const kind: Kind = KINDS[round % 2];
   const level: Level = LEVELS[round % 2];
   const previous: Level = LEVELS[(round + 1) % 2];
-  const knobLevel: Level = shown >= 2 ? level : previous;
+  const hubStep = shown - HUB_OFFSET;
+  const knobLevel: Level = hubStep >= 2 ? level : previous;
   const moving = !reduced;
-  const feeding = (inputKind: Kind) => inputKind === kind && shown <= 1;
 
-  const hub = <Hub step={shown} knobLevel={knobLevel} kind={kind} />;
-  const outputs = KINDS.map((k) => (
-    <Output key={k} kind={k} level={level} active={k === kind && shown >= 4} />
-  ));
+  const left = <LeftPanel key={`left-${kind}`} kind={kind} step={shown} />;
+  const hub = <Hub step={hubStep} knobLevel={knobLevel} kind={kind} />;
+  const right = <RightPanel key={`right-${kind}`} kind={kind} published={shown >= STEP_COUNT - 1} />;
 
   return (
     <figure
@@ -154,193 +129,241 @@ export function HeroFlow() {
     >
       <figcaption className="sr-only">{t("label")}</figcaption>
 
-      {/* Large screens: the hub drawing. */}
-      <div className="relative hidden aspect-[1000/400] w-full lg:block">
-        <svg
-          viewBox="0 0 1000 400"
-          aria-hidden="true"
-          className="absolute inset-0 size-full overflow-visible"
-        >
-          {/* One orbit; the inputs sit on it. */}
-          {[[400, 180]].map(([rx, ry]) => (
-            <ellipse
-              key={rx}
-              cx={500}
-              cy={HUB.y}
-              rx={rx}
-              ry={ry}
-              fill="none"
-              stroke="var(--hairline-strong)"
-              strokeDasharray="1 5"
-              strokeLinecap="round"
-            />
-          ))}
-          {INPUTS.map((input) => (
-            <path
-              key={input.key}
-              d={inPath(input)}
-              fill="none"
-              stroke={feeding(input.kind) ? "var(--eau-line)" : "var(--hairline-strong)"}
-              strokeDasharray="3 4"
-              className="transition-[stroke] duration-500"
-            />
-          ))}
-          {KINDS.map((k) => (
-            <path
-              key={k}
-              d={outPath(OUTPUT_Y[k])}
-              fill="none"
-              stroke={k === kind && shown >= 4 ? "var(--pousse-line)" : "var(--hairline-strong)"}
-              strokeDasharray="3 4"
-              className="transition-[stroke] duration-500"
-            />
-          ))}
-          {moving
-            ? INPUTS.filter((input) => input.kind === kind).map((input, i) => (
-                <Packet
-                  key={`${round}-${input.key}`}
-                  d={inPath(input)}
-                  run={shown === 0}
-                  delay={i * 140}
-                />
-              ))
-            : null}
-          {moving ? (
-            <Packet key={`${round}-out`} d={outPath(OUTPUT_Y[kind])} run={shown === 4} delay={0} fill="var(--pousse)" />
-          ) : null}
-        </svg>
-
-        {/* Inputs: a small box, its colour, its name. */}
-        {INPUTS.map(({ key, kind: inputKind, icon: Icon, chip, x, y }) => (
-          <div
-            key={key}
-            data-input={key}
-            className="absolute flex -translate-x-full -translate-y-1/2 items-center gap-3"
-            style={{ left: pct(x + 16, 1000), top: pct(y, 400) }}
-          >
-            <span className="ui-meta whitespace-nowrap text-fg-2">
-              {t(`inputs.${key}`)}
-            </span>
-            <span
-              className={`flex size-8 items-center justify-center rounded-md border bg-background transition-colors duration-500 ${
-                feeding(inputKind) ? "border-eau-line" : "border-hairline-strong"
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`flex size-5 items-center justify-center rounded-[5px] ${chip}`}
-              >
-                <Icon className="size-3" strokeWidth={2.25} />
-              </span>
-            </span>
-          </div>
-        ))}
-        {KINDS.map((k) => (
-          <p
-            key={k}
-            className="absolute left-0 -translate-y-1/2 ui-meta text-fg-3"
-            style={{ top: pct(k === "docs" ? 12 : 392, 400) }}
-          >
-            {t(`groups.${k}`)}
-          </p>
-        ))}
-
-        {/* The hub. */}
-        <div
-          className="absolute -translate-y-1/2"
-          style={{
-            left: pct(HUB.left, 1000),
-            width: pct(HUB.right - HUB.left, 1000),
-            top: pct(HUB.y, 400),
-          }}
-        >
-          {hub}
+      {/* Large screens: three columns joined by two wires. */}
+      <div className="hidden items-center gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div className="relative">
+          {left}
+          <Wire lit={shown >= 2 && shown < 3} run={moving && shown === 2} tone="eau" />
         </div>
-
-        {/* Outputs, on paper. */}
-        {KINDS.map((k, i) => (
-          <div
-            key={k}
-            className="absolute right-0 -translate-y-1/2"
-            style={{ left: pct(OUT_X, 1000), top: pct(OUTPUT_Y[k], 400) }}
-          >
-            {outputs[i]}
-          </div>
-        ))}
+        <div className="relative">
+          {hub}
+          <Wire lit={shown >= STEP_COUNT - 1} run={moving && shown === STEP_COUNT - 1} tone="pousse" />
+        </div>
+        <div>{right}</div>
       </div>
 
       {/* Small screens: the same story, stacked. */}
       <div className="flex flex-col items-center gap-3 lg:hidden">
-        <ul className="flex flex-wrap justify-center gap-2">
-          {INPUTS.map(({ key, icon: Icon, chip }) => (
-            <li
-              key={key}
-              className="flex items-center gap-1.5 ui-meta rounded-md border border-hairline-strong px-2 py-1 text-fg-2"
-            >
-              <span
-                aria-hidden="true"
-                className={`flex size-4 items-center justify-center rounded-[4px] ${chip}`}
-              >
-                <Icon className="size-2.5" strokeWidth={2.25} />
-              </span>
-              {t(`inputs.${key}`)}
-            </li>
-          ))}
-        </ul>
+        <div className="w-full max-w-md">{left}</div>
         <ChevronDown className="size-4 text-fg-3" aria-hidden="true" />
         <div className="w-full max-w-md">{hub}</div>
         <ChevronDown className="size-4 text-fg-3" aria-hidden="true" />
-        <div className="flex w-full max-w-xs flex-col gap-3">{outputs}</div>
+        <div className="w-full max-w-md">{right}</div>
       </div>
     </figure>
   );
 }
 
-// A data packet travelling once along a line (SVG animateMotion, started
-// when its step comes).
-function Packet({
-  d,
-  run,
-  delay,
-  fill = "var(--eau)",
-}: {
-  d: string;
-  run: boolean;
-  delay: number;
-  fill?: string;
-}) {
-  const motionRef = useRef<SVGAnimateMotionElement>(null);
-  const [started, setStarted] = useState(false);
-  useEffect(() => {
-    if (!run) return;
-    const timer = window.setTimeout(() => {
-      setStarted(true);
-      motionRef.current?.beginElement?.();
-    }, delay);
-    return () => window.clearTimeout(timer);
-  }, [run, delay]);
+// A dashed wire across the gap to the next column, with one packet that
+// crosses it when its step comes.
+function Wire({ lit, run, tone }: { lit: boolean; run: boolean; tone: "eau" | "pousse" }) {
   return (
-    <rect
-      width={7}
-      height={7}
-      x={-3.5}
-      y={-3.5}
-      rx={1.5}
-      fill={fill}
-      opacity={started && run ? 1 : 0}
-    >
-      <animateMotion
-        ref={motionRef}
-        dur="0.9s"
-        begin="indefinite"
-        fill="freeze"
-        path={d}
-        keyPoints="0;1"
-        keyTimes="0;1"
-        calcMode="spline"
-        keySplines="0.25 0.1 0.25 1"
+    <span aria-hidden="true" className="absolute top-1/2 left-full h-0 w-14">
+      <span
+        className={`absolute inset-x-0 top-0 border-t border-dashed transition-colors duration-500 ${
+          lit ? (tone === "eau" ? "border-eau-line" : "border-pousse-line") : "border-hairline-strong"
+        }`}
       />
-    </rect>
+      <span
+        data-slot="packet"
+        className={`absolute -top-[3.5px] size-[7px] rounded-[1.5px] ${tone === "eau" ? "bg-eau" : "bg-pousse"} ${
+          run ? "left-[calc(100%-7px)] opacity-100 transition-[left] duration-700 ease-out-quiet" : "left-0 opacity-0"
+        }`}
+      />
+    </span>
+  );
+}
+
+// Left: where the content comes from. Connected at step 1; what it brings
+// arrives one item after the other.
+const LEFT_CARD = "rounded-xl border border-hairline-strong bg-block p-3";
+const ARRIVE = "transition-[opacity,transform] duration-500 ease-out-quiet";
+
+function Toggle({ on }: { on: boolean }) {
+  return (
+    <span
+      className={`relative h-[17px] w-[30px] shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-eau-line" : "bg-surface-3"}`}
+    >
+      <span
+        className={`absolute top-[2px] left-[2px] size-[13px] rounded-full transition-[transform,background-color] duration-500 ${
+          on ? "translate-x-[13px] bg-eau" : "bg-fg-2"
+        }`}
+      />
+    </span>
+  );
+}
+
+function ToolRow({
+  icon: Icon,
+  name,
+  status,
+  on,
+  soon = false,
+}: {
+  icon: LucideIcon;
+  name: string;
+  status: string;
+  on: boolean;
+  soon?: boolean;
+}) {
+  return (
+    <div className={`flex items-center gap-2.5 py-1 text-[0.8125rem] ${soon ? "opacity-50" : ""}`}>
+      <Icon className="size-3.5 shrink-0 text-fg-2" strokeWidth={2.25} />
+      <span className="flex-1 truncate text-foreground">{name}</span>
+      <span className={`ui-meta text-[0.6875rem] ${on ? "text-eau" : "text-fg-3"}`}>{status}</span>
+      <Toggle on={on} />
+    </div>
+  );
+}
+
+function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
+  const t = useTranslations("Landing.hero.flow.left");
+  const connected = step >= 1;
+  const arrive = (on: boolean) => (on ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0");
+  return (
+    <div data-left={kind} className="flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
+      <p className="ui-meta text-fg-3">{t(`group_${kind}`)}</p>
+      {kind === "docs" ? (
+        <>
+          <div className={LEFT_CARD}>
+            <p className="mb-1.5 text-xs text-fg-2">{t("connectTool")}</p>
+            <ToolRow
+              icon={NotebookText}
+              name={t("notion")}
+              status={connected ? t("connected") : t("notConnected")}
+              on={connected}
+            />
+            <div className="ml-6 flex flex-col gap-1">
+              {(["page1", "page2"] as const).map((page, i) => (
+                <span
+                  key={page}
+                  className={`flex items-center gap-1.5 text-xs text-fg-2 ${ARRIVE} ${arrive(connected)}`}
+                  style={{ transitionDelay: connected ? `${300 + i * 200}ms` : "0ms" }}
+                >
+                  <NotebookText className="size-3 shrink-0 text-eau" strokeWidth={2.25} />
+                  {t(page)}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className={LEFT_CARD}>
+            <p className="mb-1.5 text-xs text-fg-2">{t("dropFiles")}</p>
+            <div
+              className={`flex flex-col gap-1.5 rounded-lg border border-dashed p-2 transition-colors duration-500 ${
+                connected ? "border-eau-line" : "border-hairline-strong"
+              }`}
+            >
+              <span className="flex items-center gap-1.5 text-xs text-fg-3">
+                <Upload className="size-3 shrink-0" strokeWidth={2.25} />
+                {t("dropHint")}
+              </span>
+              {(
+                [
+                  ["file1", NotebookText],
+                  ["file2", NotebookText],
+                  ["file3", ImageIcon],
+                ] as const
+              ).map(([file, Icon], i) => (
+                <span
+                  key={file}
+                  className={`flex items-center gap-1.5 rounded-md bg-surface-1 px-2 py-1 text-xs text-foreground ${ARRIVE} ${
+                    connected ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
+                  }`}
+                  style={{ transitionDelay: connected ? `${600 + i * 200}ms` : "0ms" }}
+                >
+                  <Icon className="size-3 shrink-0 text-eau" strokeWidth={2.25} />
+                  {t(file)}
+                </span>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div className={LEFT_CARD}>
+          <p className="mb-1.5 text-xs text-fg-2">{t("connectTasks")}</p>
+          <ToolRow
+            icon={SquareKanban}
+            name={t("github")}
+            status={connected ? t("connected") : t("notConnected")}
+            on={connected}
+          />
+          <ToolRow icon={SquareKanban} name={t("jira")} status={t("soon")} on={false} soon />
+          <ToolRow icon={SquareKanban} name={t("linear")} status={t("soon")} on={false} soon />
+          <div
+            className={`mt-2 rounded-lg border bg-surface-1 px-2.5 py-2 ${ARRIVE} ${arrive(connected)} ${
+              step >= 2 ? "border-eau-line" : "border-hairline"
+            }`}
+            style={{ transitionDelay: connected && step < 2 ? "400ms" : "0ms" }}
+          >
+            <span className="ui-meta flex justify-between text-[0.6875rem] text-fg-3">
+              <span>{t("ticketId")}</span>
+              <span>{t("ticketState")}</span>
+            </span>
+            <span className="mt-0.5 block font-mono text-xs leading-snug text-foreground">
+              {t("ticketTitle")}
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Right: what the client reads, on paper (Lait). It changes when the
+// approved content arrives.
+function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
+  const t = useTranslations("Landing.hero.flow.right");
+  return (
+    <div className="flex flex-col gap-3 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
+      <p className="ui-meta text-fg-3">{t("reader")}</p>
+      <div
+        data-theme="lait"
+        data-output={kind}
+        data-active={published}
+        className={`rounded-xl bg-background p-4 text-foreground transition-[box-shadow] duration-500 ease-out-quiet ${
+          published ? "shadow-[5px_5px_0_-1px_#ccf8da]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
+        }`}
+      >
+        {kind === "docs" ? (
+          <>
+            <p className="ui-meta text-fg-3">{t("docLabel")}</p>
+            <p className="mt-0.5 font-serif text-base leading-snug">{t("projectTitle")}</p>
+            <div className="mt-3 flex gap-4 border-b border-hairline text-xs text-fg-3">
+              <span className={`border-b-2 pb-1.5 transition-colors duration-500 ${published ? "border-transparent" : "border-eau text-foreground"}`}>
+                {t("tabProject")}
+              </span>
+              <span
+                className={`overflow-hidden border-b-2 pb-1.5 whitespace-nowrap transition-[max-width,opacity] duration-700 ease-out-quiet ${
+                  published ? "max-w-40 border-eau text-foreground opacity-100" : "max-w-0 border-transparent opacity-0"
+                }`}
+              >
+                {t("tabAudit")}
+              </span>
+              <span className="border-b-2 border-transparent pb-1.5">{t("tabRoadmap")}</span>
+            </div>
+            {[92, 78, 86].map((w) => (
+              <span key={w} className="mt-2 block h-1 rounded-full bg-fg-3/30" style={{ width: `${w}%` }} />
+            ))}
+          </>
+        ) : (
+          <>
+            <p className="ui-meta text-fg-3">{t("taskLabel")}</p>
+            <div key={String(published)} className="motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
+              <p className="mt-0.5 font-serif text-base leading-snug">
+                {published ? t("taskTitle") : t("previousTitle")}
+              </p>
+              <p className="ui-meta mt-1 flex items-center gap-1.5 text-[0.6875rem] text-eau">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-eau" />
+                {published ? t("taskState") : t("previousState")}
+              </p>
+              <p className="mt-2 font-serif text-[0.8125rem] leading-snug text-fg-2">
+                {published ? t("taskWhy") : t("previousWhy")}
+              </p>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -382,7 +405,7 @@ function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: 
               </span>
               <span aria-hidden="true" className="flex gap-1.5 text-eau">
                 {kind === "docs" ? (
-                  INPUTS.filter((input) => input.kind === "docs").map(({ key, icon: Icon }) => (
+                  DOC_SOURCES.map(({ key, icon: Icon }) => (
                     <Icon key={key} className="size-3" strokeWidth={2.25} />
                   ))
                 ) : (
@@ -439,7 +462,6 @@ function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: 
 // fold into the reference document, then a rubrique is written from it, on
 // paper. Tasks: the ticket, in its own jargon, with the reference document
 // as context, then the same task told plainly. Same steps as the list below.
-const DOC_SOURCES = INPUTS.filter((input) => input.kind === "docs");
 const CARD = "absolute rounded-md border border-hairline-strong bg-surface-1 transition-[opacity,transform] duration-700 ease-out-quiet";
 const LINE = "block h-[3px] rounded-full bg-surface-3";
 
@@ -493,7 +515,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
       ) : (
         <>
           {/* The ticket as the board has it, with the reference document as context. */}
-          <div className={`${CARD} top-[10%] left-[4%] flex h-[80%] w-[44%] flex-col p-2 ${fade(true)}`}>
+          <div className={`${CARD} top-[10%] left-[4%] flex h-[80%] w-[44%] flex-col p-2 ${fade(step >= 0)}`}>
             <span className="ui-meta flex items-center gap-1 text-[0.625rem] text-eau">
               <SquareKanban className="size-2.5" strokeWidth={2.25} />
               {t("stage.ticketMeta")}
@@ -564,38 +586,3 @@ function HubStep({ n, lit, children }: { n: number; lit: boolean; children: Reac
   );
 }
 
-// An output, on paper (Lait): what the client reads.
-function Output({ kind, level, active }: { kind: Kind; level: Level; active: boolean }) {
-  const t = useTranslations("Landing.hero.flow");
-  return (
-    <div
-      data-theme="lait"
-      data-output={kind}
-      data-active={active}
-      className={`rounded-lg bg-background p-3 text-foreground transition-[transform,box-shadow] duration-500 ease-out-quiet ${
-        active
-          ? "-translate-y-0.5 shadow-[5px_5px_0_-1px_#ccf8da]"
-          : "shadow-[5px_5px_0_-1px_#0d0d0e]"
-      }`}
-    >
-      <p className="ui-meta flex items-center justify-between gap-2 text-fg-3">
-        <span>{t(`outputs.${kind}.label`)}</span>
-        {kind === "tasks" ? (
-          <span className="flex items-center gap-1">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-eau" />
-            {t("outputs.tasks.state")}
-          </span>
-        ) : null}
-      </p>
-      <p className="mt-1 font-serif text-[0.9375rem] leading-snug">{t(`outputs.${kind}.title`)}</p>
-      {/* The text itself is the client's: drawn as a line, longer when the
-          reader is less familiar with the tech. */}
-      <span
-        aria-hidden="true"
-        className={`mt-1.5 block h-1 rounded-full bg-fg-3/30 transition-[width] duration-500 ease-out-quiet ${
-          level === "low" ? "w-full" : "w-3/5"
-        }`}
-      />
-    </div>
-  );
-}
