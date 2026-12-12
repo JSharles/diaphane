@@ -6,7 +6,10 @@ import { StateLabel } from "./state-label";
 // numbered in the copy, no icon tile per step.
 const OPERATIONS = ["store", "reference", "rubrique"] as const;
 
-const CATEGORIES = ["project", "how", "roadmap"] as const;
+// Three of the starting points the app really offers when a section is
+// created (documentation/components/section-suggestions.ts), so the preview
+// never shows a rubrique the product cannot make.
+const CATEGORIES = ["project", "audit", "roadmap"] as const;
 
 export function DocumentPreview() {
   const t = useTranslations("Landing.features.documentPreview");

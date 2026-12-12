@@ -12,7 +12,7 @@ describe("DocumentPreview", () => {
     expect(screen.getByText("referenceTitle")).toBeInTheDocument();
     expect(screen.getByText("rubriqueTitle")).toBeInTheDocument();
     expect(screen.getByText("projectCategory")).toBeInTheDocument();
-    expect(screen.getByText("howCategory")).toBeInTheDocument();
+    expect(screen.getByText("auditCategory")).toBeInTheDocument();
     expect(screen.getByText("roadmapCategory")).toBeInTheDocument();
     expect(screen.getByText("controlText")).toBeInTheDocument();
   });

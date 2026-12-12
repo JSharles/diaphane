@@ -53,9 +53,11 @@ export function ClientViewPreview() {
       <div data-theme="lait" className="rounded-lg bg-background p-5 text-foreground sm:p-6">
         <p className="text-base font-medium">{t("projectTitle")}</p>
         {/* The client's tab strip, shown, not operable: a list with the open
-            tab marked, so assistive tech is never told there are tabs to work. */}
+            tab marked, so assistive tech is never told there are tabs to work.
+            Same order as the real view: the current task first, then the
+            rubriques in the developer's order. */}
         <ul className="mt-4 flex gap-5 border-b border-hairline text-[0.9375rem]">
-          {(["tabProject", "tabRoadmap", "tabTask"] as const).map((key) => {
+          {(["tabTask", "tabProject", "tabRoadmap"] as const).map((key) => {
             const open = key === "tabRoadmap";
             return (
               <li

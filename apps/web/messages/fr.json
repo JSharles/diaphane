@@ -45,11 +45,11 @@
         "outputs": {
           "docs": {
             "label": "Documentation client",
-            "title": "Ce qui change pour vous"
+            "title": "Audit et cadrage"
           },
           "tasks": {
             "label": "Tâche en cours",
-            "title": "Ce qui avance cette semaine",
+            "title": "Sécurisation des connexions",
             "state": "En cours"
           }
         }
@@ -72,7 +72,7 @@
         "why": "Certains accès supprimés peuvent rester valides trop longtemps. Cette évolution les rend révocables immédiatement.",
         "impactLabel": "Impact pour vous",
         "impact": "Aucun changement visible dans l’utilisation quotidienne. Le travail concerne surtout la sécurité.",
-        "stateLabel": "État actuel",
+        "stateLabel": "État",
         "state": "Une première version a été développée et se trouve maintenant en validation."
       },
       "sourceTitle": "Votre board reste la source",
@@ -88,11 +88,11 @@
         "sourceExcerpt": "Objectifs, règles métier, parcours utilisateur et prochaines étapes sont mélangés dans un même document de travail.",
         "clientLabel": "Dans Diaphane",
         "reviewStatus": "À valider",
-        "projectCategory": "Le site",
-        "howCategory": "Ce qui change pour vous",
+        "projectCategory": "Le projet",
+        "auditCategory": "Audit et cadrage",
         "roadmapCategory": "Roadmap",
-        "sectionTitle": "Un espace unique pour suivre le projet",
-        "sectionText": "Le client retrouve l’avancement, les décisions et le contexte utile dans une vue organisée, sans parcourir les documents de travail.",
+        "sectionTitle": "Un site qui apporte des demandes de devis",
+        "sectionText": "Vous souhaitez remplacer le site actuel par un site plus clair, qui présente vos services et permet de demander un devis en ligne. La première version couvre les pages principales et le formulaire de contact, pour une mise en ligne en juin.",
         "controlLabel": "Avant publication :",
         "controlText": "vous relisez et approuvez chaque rubrique proposée.",
         "rubriquesLabel": "Vos rubriques",

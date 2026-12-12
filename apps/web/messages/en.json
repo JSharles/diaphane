@@ -45,11 +45,11 @@
         "outputs": {
           "docs": {
             "label": "Client documentation",
-            "title": "What changes for you"
+            "title": "Audit and scoping"
           },
           "tasks": {
             "label": "Current task",
-            "title": "What moves forward this week",
+            "title": "Securing access",
             "state": "In progress"
           }
         }
@@ -68,11 +68,11 @@
         "clientLabel": "In Diaphane",
         "clientStatus": "In progress",
         "clientTitle": "Securing access",
-        "whyLabel": "Why it matters",
+        "whyLabel": "Why it's necessary",
         "why": "Some removed accounts can retain access for too long. This change makes that access immediately revocable.",
         "impactLabel": "Impact for you",
         "impact": "No visible change to day-to-day use. The work mainly improves security.",
-        "stateLabel": "Current state",
+        "stateLabel": "Status",
         "state": "A first version has been built and is now being reviewed."
       },
       "sourceTitle": "Your board stays the source",
@@ -88,11 +88,11 @@
         "sourceExcerpt": "Goals, business rules, user journeys, and next steps are mixed together in one working document.",
         "clientLabel": "In Diaphane",
         "reviewStatus": "Needs review",
-        "projectCategory": "The site",
-        "howCategory": "What changes for you",
+        "projectCategory": "The project",
+        "auditCategory": "Audit and scoping",
         "roadmapCategory": "Roadmap",
-        "sectionTitle": "One place to follow the project",
-        "sectionText": "Clients find progress, decisions, and useful context in an organized view without digging through working documents.",
+        "sectionTitle": "A site that brings in quote requests",
+        "sectionText": "You want to replace the current site with a clearer one that presents your services and lets visitors request a quote online. The first version covers the main pages and the contact form, going live in June.",
         "controlLabel": "Before publishing:",
         "controlText": "you review and approve every proposed rubrique.",
         "rubriquesLabel": "Your rubriques",
