@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown } from "lucide-react";
 
 const GROUPS = [
-  { labelKey: "groupHowItWorks", questionNumbers: [1, 2, 3, 4] },
+  { labelKey: "groupHowItWorks", questionNumbers: [1, 8, 2, 3, 4] },
   { labelKey: "groupTrustPricing", questionNumbers: [5, 6, 7] },
 ] as const;
 

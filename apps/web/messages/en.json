@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Diaphane: technology, made understandable",
-    "description": "Diaphane translates technical complexity into a clear, reassuring client experience without distorting the reality of the project."
+    "title": "Diaphane: your clients understand your tech projects",
+    "description": "For freelance developers and studios: Diaphane turns your tasks and documents into clear explanations for your clients. You review before anything is published."
   },
   "Landing": {
     "signUp": "Join the beta",
@@ -16,7 +16,7 @@
       "titleBefore": "Let clients understand ",
       "titleHighlight": "what you're building",
       "titleAfter": "",
-      "subhead": "Diaphane sits between technology and your clients, making it clear, accessible, and less intimidating, without distorting the reality of the project.",
+      "subhead": "Diaphane turns your tasks and documents into explanations your client understands: what is moving, why, and what comes next. You review before anything is published.",
       "reassurance": "Free during the beta. Nothing is published without your approval.",
       "flow": {
         "label": "How the data travels",
@@ -57,11 +57,11 @@
     },
     "features": {
       "eyebrow": "Complexity, translated",
-      "title": "Every ticket becomes a sentence your client understands",
-      "subhead": "Diaphane removes jargon and opacity, not substance. Every piece of information stays true to the real work and becomes understandable to your client.",
+      "title": "Every task becomes an explanation: what is being done, and why",
+      "subhead": "A weekly email or board access says where things stand. Diaphane explains why, with the impact for your client, without removing the substance.",
       "preview": {
         "badge": "Rewritten by the AI from the source ticket",
-        "sourceLabel": "In your board",
+        "sourceLabel": "In your task manager",
         "sourceStatus": "In progress",
         "sourceTitle": "Refactor auth middleware and session invalidation",
         "sourceDescription": "Replace token-based auth. Revoked access can remain valid until the token expires.",
@@ -75,8 +75,8 @@
         "stateLabel": "Status",
         "state": "A first version has been built and is now being reviewed."
       },
-      "sourceTitle": "Your board stays the source",
-      "sourceDescription": "The current task and its progress come directly from the connected board.",
+      "sourceTitle": "Your tools stay the source",
+      "sourceDescription": "The current task and its progress come directly from your connected task manager.",
       "controlTitle": "Your rubriques go through you",
       "controlDescription": "You review and approve every rubrique before it reaches your client.",
       "accessTitle": "Clients view; they do not edit",
@@ -119,18 +119,18 @@
     "developers": {
       "eyebrow": "For developers",
       "title": "Your client gets answers without writing to you",
-      "subhead": "Make the project understandable without building and maintaining a parallel status report.",
+      "subhead": "“Where does my project stand?”, “Why is it taking so long?”, “Was that really necessary?”: your client finds the answer in Diaphane, without you writing one more status report.",
       "card1Title": "Reduce status requests",
       "card1Description": "Clients can check the current task, why it matters, and its state without waiting for your next message.",
       "card2Title": "Keep working in your project tracker",
-      "card2Description": "Your board remains your workspace. Diaphane creates a client-friendly view from it.",
-      "card3Title": "Transform existing documentation",
+      "card2Description": "Your tools remain your workspace. Diaphane creates a client-friendly view from them.",
+      "card3Title": "Make the most of the documentation you already have",
       "card3Description": "The AI draws a reference document from it, then writes your sections; you approve each one before it is published."
     },
     "clients": {
       "eyebrow": "For clients",
-      "title": "Your client follows the project without learning your tools",
-      "subhead": "Clients get the context they need to understand and participate, without the complexity of your technical environment.",
+      "title": "Your client gets a project lead’s view, without the jargon",
+      "subhead": "What is being built, what is done, what was decided, what comes next: in one place, in language they understand.",
       "card1Title": "Understand what is happening now",
       "card1Description": "The current task is presented with its purpose, impact, and state in plain language.",
       "card2Title": "Explore structured documentation",
@@ -164,7 +164,7 @@
       "groupHowItWorks": "How it works",
       "groupTrustPricing": "Trust and pricing",
       "q1": "Does Diaphane replace my project tracker?",
-      "a1": "No. Your board remains where you manage the project. Diaphane reads a GitHub Projects board; it is the only tracker integration for now.",
+      "a1": "No. Your tools remain where you manage the project. For tasks, Diaphane reads GitHub Projects today; other task managers will follow.",
       "q2": "What does Diaphane do with my documents?",
       "a2": "They are kept as they are. The AI uses them to write a reference document for the project, then the sections you define, at the language level you choose. You review and approve each section before it is published.",
       "q3": "What exactly can my client see?",
@@ -177,11 +177,13 @@
       "a6": "Every session is authenticated and tied to one user. Clients can only access projects they have been invited to.",
       "q7": "How much does Diaphane cost?",
       "a7": "Diaphane is in private beta and free during this period. Pricing will be shared before the beta ends.",
+      "q8": "How is it different from a weekly email or a status page?",
+      "a8": "They say where the project stands. Diaphane also explains why, with the impact for your client, from your tools and without you writing anything: you only review.",
       "title": "Frequently asked questions"
     },
     "closing": {
-      "title": "Be among the first to try Diaphane",
-      "subhead": "We’re opening the beta to small groups of developers and studios. Leave your email and we’ll write when your access is ready."
+      "title": "Less uncertainty, more trust",
+      "subhead": "Your client understands where the project stands and why. You get interrupted less, and the relationship is built to last. The beta opens to small groups of freelance developers and studios: leave your email and we’ll write when your access is ready."
     },
     "footer": {
       "statement": "Technical complexity, made understandable for your clients.",
@@ -192,7 +194,7 @@
     "beta": {
       "badge": "Private beta",
       "label": "Your email address",
-      "placeholder": "you@studio.com",
+      "placeholder": "you@example.com",
       "cta": "Join the beta",
       "submitting": "Joining…",
       "success": "You’re on the list. We’ll write as soon as your access is ready.",
