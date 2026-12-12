@@ -83,10 +83,11 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
         />
         <Button
           type="submit"
+          variant="brand"
           size="lg"
           typography="marketing"
           disabled={status === "submitting"}
-          className="h-11 shrink-0"
+          className="shrink-0"
         >
           {status === "submitting" ? t("submitting") : t("cta")}
         </Button>

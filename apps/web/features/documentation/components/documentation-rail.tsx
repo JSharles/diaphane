@@ -79,7 +79,7 @@ export function DocumentationRail({ projectId }: { projectId: string }) {
                 className={cn(
                   "relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-medium",
                   active
-                    ? "bg-action text-on-action"
+                    ? "bg-eau text-ground"
                     : state.tone === "ready"
                       ? "bg-success-bg text-success"
                       : "bg-surface-2 text-fg-3",

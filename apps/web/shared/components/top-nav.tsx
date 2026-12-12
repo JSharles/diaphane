@@ -24,7 +24,7 @@ export function TopNav({ user }: { user: User }) {
   return (
     // DESIGN.md § 6 Navigation: transparent on the ground, a hairline
     // below, the emblem in the text colour, no diffusion on the wordmark.
-    <header className="flex h-14 items-center justify-between border-b border-hairline px-4 sm:px-6">
+    <header className="flex h-14 items-center justify-between border-b border-hairline bg-block/90 px-4 backdrop-blur-sm sm:px-6">
       <Link href="/home" className="flex items-center gap-2 text-foreground">
         <Emblem />
         <span className="text-base font-medium">Diaphane</span>

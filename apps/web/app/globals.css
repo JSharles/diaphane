@@ -12,7 +12,7 @@
   --radius: 0.5rem;
 
   /* ── Encre, "papier de nuit" (2026-12-12): warm graphite paper ────── */
-  --ground: #222224;
+  --ground: #161617;
   /* Big blocks are cut into the page, darker than the ground (hub,
      feature blocks, closing band). Near black, never pure black. */
   --block: #0d0d0e;
@@ -30,12 +30,12 @@
      the tech side (sources, machine, links, focus). Pousse = what the
      client reads (approved, published, success). Touches only: a dot, a
      band, a line; never a two-colour fill (the diptych lives in the mark). */
-  --eau: #ceefff;
-  --pousse: #ccf8da;
-  --eau-veil: rgba(206, 239, 255, 0.08);
-  --eau-line: rgba(206, 239, 255, 0.3);
-  --pousse-veil: rgba(204, 248, 218, 0.08);
-  --pousse-line: rgba(204, 248, 218, 0.3);
+  --eau: #aaeeff;
+  --pousse: #aff9c2;
+  --eau-veil: rgba(170, 238, 255, 0.08);
+  --eau-line: rgba(170, 238, 255, 0.3);
+  --pousse-veil: rgba(175, 249, 194, 0.08);
+  --pousse-line: rgba(175, 249, 194, 0.3);
   /* The machine register: small monospace, eau dimmed. */
   --machine: #9ec4d8;
   --machine-dim: #2b3a42;
@@ -48,14 +48,14 @@
   /* Studio light: one soft source falling from the top of the page. */
   --light: rgba(240, 239, 235, 0.08);
   --bloom: 0 0 24px rgba(240, 239, 235, 0.1);
-  --ring-color: rgba(206, 239, 255, 0.75);
+  --ring-color: rgba(170, 238, 255, 0.75);
   --action: #f0efeb;
   --action-secondary: #9ec4d8;
   --action-hover: #ffffff;
   --action-active: #e2e0da;
   --on-action: #1d1d1f;
-  --success: #ccf8da;
-  --success-bg: rgba(204, 248, 218, 0.1);
+  --success: #aff9c2;
+  --success-bg: rgba(175, 249, 194, 0.1);
   --warning: #f2d29b;
   --warning-bg: rgba(242, 210, 155, 0.1);
   --danger: #f2a3a0;
@@ -67,8 +67,10 @@
   --studio: radial-gradient(90% 55% at 50% -8%, rgba(240, 239, 235, 0.06), transparent 70%);
   /* The mark: two halves of clear water, blue above the ray, green below,
      same lightness (OKLCH L 0.94). Only on a dark ground. */
-  --emblem-top: #ceefff;
-  --emblem-bottom: #ccf8da;
+  /* Cards are near-black blocks, darker than the ground. */
+  --card-surface: var(--block);
+  --emblem-top: #aaeeff;
+  --emblem-bottom: #aff9c2;
 }
 
 
@@ -121,6 +123,8 @@
   --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --studio: none;
   /* The pale halves vanish on Lait: the mark turns to ink, one colour. */
+  /* On paper, cards stay light sheets. */
+  --card-surface: var(--surface-1);
   --emblem-top: var(--text);
   --emblem-bottom: var(--text);
   color-scheme: light;
@@ -134,7 +138,7 @@
 [data-theme="lait"] {
   --background: var(--ground);
   --foreground: var(--text);
-  --card: var(--surface-1);
+  --card: var(--card-surface);
   --card-foreground: var(--text);
   --popover: var(--surface-2);
   --popover-foreground: var(--text);
@@ -300,6 +304,60 @@
 
 /* The pane: the frosted wall between the source and what is readable.
    Floating layers and the landing hero only, one per screen. */
+/* The paper ground: the theme's ground colour with its grain and studio light.
+   Used where a wrapper paints its own background (app shell, client mirror). */
+@utility paper-ground {
+  background-color: var(--ground);
+  background-image: var(--grain-light), var(--grain-deep), var(--studio);
+  background-repeat: repeat, repeat, no-repeat;
+  background-size: 220px, 220px, 100% 900px;
+}
+
+/* The brand edge: a near-black button whose 1px border is a conic gradient
+   of the logo's two lights, turning. The whole ring stays lit at a low,
+   even level; eau and pousse alternate with small differences, so it reads
+   as a faint shimmer rather than a light running round a dark ring. Still at
+   rest; it turns and the whole ring brightens only on hover or focus. Static under reduced motion. */
+@property --brand-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --brand-a {
+  syntax: "<number>";
+  initial-value: 1;
+  inherits: false;
+}
+@keyframes brand-turn {
+  to { --brand-angle: 360deg; }
+}
+@utility brand-border {
+  --brand-fill: #101214;
+  --brand-a: 1;
+  border-color: transparent;
+  background:
+    linear-gradient(var(--brand-fill), var(--brand-fill)) padding-box,
+    conic-gradient(
+      from var(--brand-angle),
+      rgb(170 238 255 / calc(var(--brand-a) * 0.3)),
+      rgb(175 249 194 / calc(var(--brand-a) * 0.2)) 17%,
+      rgb(170 238 255 / calc(var(--brand-a) * 0.24)) 33%,
+      rgb(175 249 194 / calc(var(--brand-a) * 0.3)) 50%,
+      rgb(170 238 255 / calc(var(--brand-a) * 0.2)) 67%,
+      rgb(175 249 194 / calc(var(--brand-a) * 0.25)) 83%,
+      rgb(170 238 255 / calc(var(--brand-a) * 0.3))
+    ) border-box;
+  animation: brand-turn 3s linear infinite paused;
+  transition: --brand-a 300ms ease-out;
+  &:hover,
+  &:focus-visible {
+    animation-play-state: running;
+    --brand-fill: #15171a;
+    --brand-a: 2.6;
+  }
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+
 @utility pane {
   background-color: var(--pane);
   border: 1px solid var(--pane-line);

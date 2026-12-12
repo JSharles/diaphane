@@ -58,15 +58,16 @@ export function NavBar() {
                 in for someone new. */}
             <Link
               href="/login"
-              className="hidden rounded-md px-3 py-2 text-[0.9375rem] text-fg-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:inline-flex"
+              className="hidden rounded-[3px] px-3 py-2 text-[0.9375rem] text-fg-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:inline-flex"
             >
               {t("logIn")}
             </Link>
             <Button
               asChild
+              variant="brand"
               size="lg"
               typography="marketing"
-              className="hidden md:inline-flex"
+              className="hidden rounded-sm md:inline-flex"
             >
               <Link href="#beta">{t("signUp")}</Link>
             </Button>
@@ -74,7 +75,7 @@ export function NavBar() {
             <Sheet>
               <SheetTrigger
                 aria-label={t("openMenu")}
-                className="rounded-md p-3 text-foreground transition-colors hover:bg-accent md:hidden"
+                className="rounded-sm p-3 text-foreground transition-colors hover:bg-accent md:hidden"
               >
                 <Menu className="size-5" />
               </SheetTrigger>
@@ -131,6 +132,7 @@ export function NavBar() {
                   <SheetClose asChild>
                     <Button
                       asChild
+                      variant="brand"
                       size="lg"
                       typography="marketing"
                       className="w-full"

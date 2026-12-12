@@ -47,7 +47,7 @@ export default async function ProtectedLayout({
     <div
       data-theme={user.accountKind === "client" ? "lait" : undefined}
       data-reader={user.accountKind === "client" ? "client" : undefined}
-      className="flex h-dvh flex-col bg-background text-foreground"
+      className="flex h-dvh flex-col paper-ground text-foreground"
     >
       <TopNav user={user} />
       <div className="flex flex-1 flex-col overflow-y-auto">

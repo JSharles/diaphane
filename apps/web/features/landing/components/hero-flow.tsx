@@ -249,7 +249,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
           <div className={LEFT_CARD}>
             <p className="mb-1.5 text-xs text-fg-2">{t("dropFiles")}</p>
             <div
-              className={`flex flex-col gap-1.5 rounded-lg border border-dashed p-2 transition-colors duration-500 ${
+              className={`flex flex-col gap-1.5 rounded-[5px] border border-dashed p-2 transition-colors duration-500 ${
                 connected ? "border-eau-line" : "border-hairline-strong"
               }`}
             >
@@ -266,7 +266,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
               ).map(([file, Icon], i) => (
                 <span
                   key={file}
-                  className={`flex items-center gap-1.5 rounded-md bg-surface-1 px-2 py-1 text-xs text-foreground ${ARRIVE} ${
+                  className={`flex items-center gap-1.5 rounded-[3px] bg-surface-1 px-2 py-1 text-xs text-foreground ${ARRIVE} ${
                     connected ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0"
                   }`}
                   style={{ transitionDelay: connected ? `${600 + i * 200}ms` : "0ms" }}
@@ -290,7 +290,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
           <ToolRow icon={SquareKanban} name={t("jira")} status={t("soon")} on={false} soon />
           <ToolRow icon={SquareKanban} name={t("linear")} status={t("soon")} on={false} soon />
           <div
-            className={`mt-2 rounded-lg border bg-surface-1 px-2.5 py-2 ${ARRIVE} ${arrive(connected)} ${
+            className={`mt-2 rounded-[5px] border bg-surface-1 px-2.5 py-2 ${ARRIVE} ${arrive(connected)} ${
               step >= 2 ? "border-eau-line" : "border-hairline"
             }`}
             style={{ transitionDelay: connected && step < 2 ? "400ms" : "0ms" }}
@@ -321,7 +321,7 @@ function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
         data-output={kind}
         data-active={published}
         className={`rounded-xl bg-background p-4 text-foreground transition-[box-shadow] duration-500 ease-out-quiet ${
-          published ? "shadow-[5px_5px_0_-1px_#ccf8da]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
+          published ? "shadow-[5px_5px_0_-1px_#aff9c2]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
         }`}
       >
         {kind === "docs" ? (
@@ -462,7 +462,7 @@ function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: 
 // fold into the reference document, then a rubrique is written from it, on
 // paper. Tasks: the ticket, in its own jargon, with the reference document
 // as context, then the same task told plainly. Same steps as the list below.
-const CARD = "absolute rounded-md border border-hairline-strong bg-surface-1 transition-[opacity,transform] duration-700 ease-out-quiet";
+const CARD = "absolute rounded-[3px] border border-hairline-strong bg-surface-1 transition-[opacity,transform] duration-700 ease-out-quiet";
 const LINE = "block h-[3px] rounded-full bg-surface-3";
 
 function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel: Level }) {
@@ -474,7 +474,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
     <div
       aria-hidden="true"
       data-slot="hub-stage"
-      className="relative mt-3 h-[8.75rem] overflow-hidden rounded-lg border border-hairline bg-black/25"
+      className="relative mt-3 h-[8.75rem] overflow-hidden rounded-[5px] border border-hairline bg-black/25"
     >
       {kind === "docs" ? (
         <>
@@ -524,7 +524,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
               {t("stage.ticketTitle")}
             </span>
             <span
-              className={`mt-auto flex items-center gap-1 rounded-sm border border-dashed border-eau-line px-1.5 py-0.5 text-[0.625rem] text-fg-2 transition-opacity duration-700 ${fade(step >= 1)}`}
+              className={`mt-auto flex items-center gap-1 rounded-[2px] border border-dashed border-eau-line px-1.5 py-0.5 text-[0.625rem] text-fg-2 transition-opacity duration-700 ${fade(step >= 1)}`}
             >
               <NotebookText className="size-2.5 shrink-0 text-eau" strokeWidth={2.25} />
               <span className="truncate">{t("hub.reference")}</span>
@@ -558,9 +558,9 @@ function Sheet({
   return (
     <div
       data-theme="lait"
-      className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-md bg-background p-2 text-foreground transition-[opacity,transform,box-shadow] duration-700 ease-out-quiet ${
+      className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-[3px] bg-background p-2 text-foreground transition-[opacity,transform,box-shadow] duration-700 ease-out-quiet ${
         show ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0"
-      } ${approved ? "shadow-[3px_3px_0_0_#ccf8da]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
+      } ${approved ? "shadow-[3px_3px_0_0_#aff9c2]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
     >
       <span className="ui-meta block truncate text-[0.625rem] text-fg-3">{label}</span>
       <span className="line-clamp-2 block font-serif text-[0.8125rem] leading-tight">{title}</span>

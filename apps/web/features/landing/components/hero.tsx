@@ -12,13 +12,13 @@ export function Hero() {
   return (
     <section className="relative isolate mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 pt-6 pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:pt-8 sm:pb-8">
       {/* The promise, centred and given room; the mechanism below it. */}
-      <div className="flex max-w-4xl flex-col items-center text-center">
+      <div className="flex max-w-5xl flex-col items-center text-center">
         <p className="ui-meta mb-3 flex items-center gap-2 text-fg-2">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-pousse" />
           {tBeta("badge")}
         </p>
         {/* voice-display (DESIGN.md § 4): Spectral 300, the landing only. */}
-        <h1 className="text-balance font-serif text-[clamp(2.25rem,4.2vw,3.5rem)] leading-[1.04] font-light tracking-[-0.01em]">
+        <h1 className="text-balance font-serif text-[clamp(2.75rem,5.6vw,4.75rem)] leading-[1.04] font-light tracking-[-0.01em]">
           {tHero("titleBefore")}
           <span>{tHero("titleHighlight")}</span>
           {tHero("titleAfter")}

@@ -206,10 +206,10 @@ Le client ne voit jamais l'encre. Le dev voit les deux : son espace est sombre, 
 > **Palette "papier de nuit" (2026-12-12) — supersedes the Encre and Lait values below.**
 > The source of truth is `app/globals.css`. Board: https://claude.ai/artifact/UfWLfoiLzLESJWC6PXe1Bf
 >
-> - **Ground:** warm graphite `#222224` with a paper grain (a light fibre and a black fibre, after a-mate.tech) and one soft studio light from the top of the page.
+> - **Ground:** warm graphite `#161617` (was `#222224`, darkened 2026-12-12) with a paper grain (a light fibre and a black fibre, after a-mate.tech) and one soft studio light from the top of the page.
 > - **Blocks:** big blocks are cut into the page, darker than the ground: `--block` `#0D0D0E` (hub, product previews, steps, closing band). Surfaces `#2A2A2D` / `#323235` / `#3C3C40` stay for small UI (fields, hover).
 > - **Text:** the paper is the ink: `#F0EFEB` / `#B4B2AC` / `#8C8A85`.
-> - **Two lights, from the mark:** `--eau` `#CEEFFF` for the tech side (sources, machine, links, focus) and `--pousse` `#CCF8DA` for the client side (approved, published, success). They are touches only: a dot, a band, a line. This replaces rule 2 ("no hue accent").
+> - **Two lights, from the mark:** (marked split 2026-12-12: same lightness OKLCH 0.92, more chroma, was `#CEEFFF` / `#CCF8DA`) `--eau` `#AAEEFF` for the tech side (sources, machine, links, focus) and `--pousse` `#AFF9C2` for the client side (approved, published, success). They are touches only: a dot, a band, a line. This replaces rule 2 ("no hue accent").
 > - **The diptych (blue above, green below) lives only in the mark.** Never a two-colour button, never a gradient.
 > - **Primary action:** one colour, paper `#F0EFEB` with ink `#1D1D1F`, white on hover.
 > - **Lait:** the paper `#F0EFEB` with ink `#1D1D1F`; on it the lights go deep (`#1D6A8F`, `#1E7448`). The landing's paper cards use Lait.
@@ -315,6 +315,8 @@ Pas de capitales en label (« BRANCHEMENTS » devient « Connexions » en `ui-se
 
 **Rayons.** `sm` 6 px pour badges et tooltips, `md` 8 px pour contrôles et champs, `lg` 10 px pour cartes et toasts, `pane` 16 px pour la paroi. `full` uniquement pour les avatars et les points de statut.
 
+**Concentric radii (rule, 2026-12-12, after Ariakit, @ariakitjs).** When a rounded element sits inside a rounded container, its radius follows the container's: `inner = outer − padding − border`. Examples: a 12 px card with 4 px padding holds an 8 px child; a 12 px container with a 1 px border and 9 px padding holds a 2 px child. Exception for large gaps: when that subtraction reaches 0 or less, the inner radius does not drop to 0, it takes about half the container's radius. When the edges are far apart (gap of at least twice the container's radius), the child keeps its own radius from the scale above. Applied to: menu items in dropdowns and selects (8 − 1 − 4 = 3 px), and the hero mechanism (stage, tiles, drop zone and chips at 5 px, 3 px and 2 px).
+
 **Élévation.** Par paliers de surface (ground → 1 → 2 → 3) et par hairline, jamais par ombre dans Encre. Une carte cliquable au survol : `surface-2` et `hairline-strong`, rien d'autre. Dans Lait, l'ombre existe une seule fois, sous la paroi (`lait-pane-shadow`).
 
 **La paroi.** `encre-pane` + `encre-pane-line` + reflet `inset 0 1px 0 encre-pane-highlight` + `backdrop-filter: blur(22px) saturate(1.1)` (préfixe `-webkit-` inclus) + rayon `pane` (16 px). Autorisée sur : dialogue, panneau latéral, palette de commandes, et **la barre de navigation de la landing**, qui flotte au-dessus du hero plutôt que de s'y poser (révision 2026-09-04). Une par écran. Interdite sur cartes, champs, toasts, et sur la nav de l'espace de travail, qui reste posée sur le sol avec une hairline.
@@ -340,6 +342,10 @@ Le stack est shadcn sur Tailwind ; les composants ci-dessous sont des surcharges
 | Destructif | transparent, bordure `hairline`, `danger` | `danger-bg` | `danger-bg` | idem | idem |
 
 Tailles : `sm` 32 px, `md` 36 px, `lg` 44 px (landing). Rayon `md`. Police `ui-control` dans l'espace de travail et `marketing-action` pour les CTA de la landing. Chargement : spinner dans la couleur du texte, libellé conservé. Une seule action primaire par vue.
+
+**Brand button (2026-12-12).** Variant `brand`, kept for the few actions that matter most (join the beta): near-black `#101214`, `eau` text, and a 1 px border drawn as a conic gradient where `eau` and `pousse` alternate at low, close opacities (20 to 30 %), still at rest; on hover or keyboard focus it turns every 3 s and the whole ring brightens (opacity × 2.6) (`brand-border` utility in globals.css). The whole ring stays faintly lit, so the motion reads as a light shimmer, never a bright spot on a dark ring. Static under reduced motion. No glow: a glow spills out of the nav bar.
+
+**Padding follows the text (rule, 2026-12-12, after Ariakit, @ariakitjs).** Every text button sets only its vertical padding, in em, per size (`--py`: xs 0.3125em, sm 0.5625em, md 0.6875em, lg 1em), so padding scales with the font size. The sides are derived, never set by hand: `--px: calc(var(--py) + (1lh - 1cap) / 2)`, so the side space equals the optical space above the capitals. A leading or trailing icon sits in a `1lh` square (`aspect-ratio: 1`) with `margin-inline-start` (or `-end`) `calc(var(--py) - var(--px))`, so the gap between the icon and the edge equals `--py`. A transparent border keeps all variants the same height. Icon-only buttons stay fixed squares with no padding. Do not pass `h-*` or `px-*` to a button to resize it: change its size.
 
 ### Champ
 
