@@ -1,7 +1,7 @@
 {
   "Metadata": {
-    "title": "Diaphane : vos clients comprennent vos projets tech",
-    "description": "Pour les développeurs freelances et les agences : Diaphane transforme vos tâches et vos documents en explications claires pour vos clients. Vous relisez avant chaque publication."
+    "title": "Diaphane : vos clients comprennent vos projets tech",
+    "description": "Pour les développeurs freelances et les agences : Diaphane transforme vos tâches et vos documents en explications claires pour vos clients. Vous relisez avant chaque publication."
   },
   "Landing": {
     "signUp": "Rejoindre la bêta",
@@ -16,7 +16,7 @@
       "titleBefore": "Vos clients comprennent enfin ",
       "titleHighlight": "ce que vous construisez",
       "titleAfter": "",
-      "subhead": "Diaphane transforme vos tâches et vos documents en explications que votre client comprend : ce qui avance, pourquoi, et ce qui vient ensuite. Vous relisez avant chaque publication.",
+      "subhead": "Diaphane transforme vos tâches et vos documents en explications que votre client comprend : ce qui avance, pourquoi, et ce qui vient ensuite. Vous relisez avant chaque publication.",
       "reassurance": "Gratuit pendant la bêta. Rien n’est publié sans votre accord.",
       "flow": {
         "label": "Le chemin de la donnée",
@@ -36,6 +36,7 @@
           "name": "Diaphane",
           "tagline": "IA + votre accord",
           "reference": "Document de référence",
+          "taskWithReference": "Tâche + document de référence",
           "familiarity": "Familiarité technique",
           "low": "Faible",
           "high": "Élevée",
@@ -52,12 +53,20 @@
             "title": "Sécurisation des connexions",
             "state": "En cours"
           }
+        },
+        "stage": {
+          "phase_docs": "Documents",
+          "phase_tasks": "Tâche en cours",
+          "rubrique": "Rubrique",
+          "ticketMeta": "GitHub #142",
+          "ticketTitle": "Refactor auth middleware and session invalidation",
+          "why": "Certains accès supprimés restaient valides trop longtemps. Ils seront coupés immédiatement."
         }
       }
     },
     "features": {
       "eyebrow": "La complexité, traduite",
-      "title": "Chaque tâche devient une explication : ce qui se fait, et pourquoi",
+      "title": "Chaque tâche devient une explication : ce qui se fait, et pourquoi",
       "subhead": "Un e-mail hebdo ou un accès au board dit où on en est. Diaphane explique pourquoi, avec l’impact pour votre client, sans retirer la substance.",
       "preview": {
         "badge": "Reformulé par l’IA depuis le ticket source",
@@ -80,7 +89,7 @@
       "controlTitle": "Vos rubriques passent par vous",
       "controlDescription": "Vous relisez et approuvez chaque rubrique avant qu’elle atteigne votre client.",
       "accessTitle": "Votre client consulte, il ne modifie pas",
-      "accessDescription": "Sa vue est en lecture seule ; votre organisation de travail reste dans vos outils.",
+      "accessDescription": "Sa vue est en lecture seule ; votre organisation de travail reste dans vos outils.",
       "documentPreview": {
         "documentBadge": "Un document, rédigé en rubriques par l’IA",
         "sourceLabel": "Document source",
@@ -93,7 +102,7 @@
         "roadmapCategory": "Roadmap",
         "sectionTitle": "Un site qui apporte des demandes de devis",
         "sectionText": "Vous souhaitez remplacer le site actuel par un site plus clair, qui présente vos services et permet de demander un devis en ligne. La première version couvre les pages principales et le formulaire de contact, pour une mise en ligne en juin.",
-        "controlLabel": "Avant publication :",
+        "controlLabel": "Avant publication :",
         "controlText": "vous relisez et approuvez chaque rubrique proposée.",
         "rubriquesLabel": "Vos rubriques",
         "storeTitle": "1. Gardé tel quel",
@@ -110,7 +119,7 @@
       "subhead": "Diaphane se place entre vos outils et votre client. Votre travail continue là où il est déjà.",
       "stepLabel": "Étape {number}",
       "connectTitle": "Connectez vos sources",
-      "connectDescription": "Reliez votre gestionnaire de tâches et vos documents : PDF, Word, images ou pages Notion. Le premier gestionnaire de tâches disponible est GitHub Projects.",
+      "connectDescription": "Reliez votre gestionnaire de tâches et vos documents : PDF, Word, images ou pages Notion. Le premier gestionnaire de tâches disponible est GitHub Projects.",
       "contextTitle": "L’IA traduit et organise, vous relisez",
       "contextDescription": "Les tâches sont reformulées en langage clair. À partir de vos documents, l’IA rédige un document de référence, puis les rubriques que vous définissez.",
       "inviteTitle": "Validez puis partagez",
@@ -119,18 +128,18 @@
     "developers": {
       "eyebrow": "Pour le développeur",
       "title": "Votre client a ses réponses sans vous écrire",
-      "subhead": "« Où en est mon projet ? », « Pourquoi ça prend autant de temps ? », « Était-ce vraiment nécessaire ? » : votre client trouve la réponse dans Diaphane, sans que vous écriviez un compte-rendu de plus.",
+      "subhead": "« Où en est mon projet ? », « Pourquoi ça prend autant de temps ? », « Était-ce vraiment nécessaire ? » : votre client trouve la réponse dans Diaphane, sans que vous écriviez un compte-rendu de plus.",
       "card1Title": "Réduisez les demandes de statut",
       "card1Description": "Votre client peut consulter la tâche en cours, sa raison et son état sans attendre votre prochain message.",
       "card2Title": "Continuez dans votre outil de suivi",
       "card2Description": "Vos outils restent votre espace de travail. Diaphane en produit une lecture adaptée au client.",
       "card3Title": "Valorisez la documentation que vous avez déjà",
-      "card3Description": "L’IA en tire un document de référence puis rédige vos rubriques ; vous approuvez chacune avant publication."
+      "card3Description": "L’IA en tire un document de référence puis rédige vos rubriques ; vous approuvez chacune avant publication."
     },
     "clients": {
       "eyebrow": "Pour le client",
       "title": "Votre client a la vue d’un chef de projet, sans le jargon",
-      "subhead": "Ce qui se construit, ce qui est fait, ce qui a été décidé, ce qui vient : au même endroit, dans un langage qu’il comprend.",
+      "subhead": "Ce qui se construit, ce qui est fait, ce qui a été décidé, ce qui vient : au même endroit, dans un langage qu’il comprend.",
       "card1Title": "Comprendre ce qui se passe maintenant",
       "card1Description": "La tâche en cours est présentée avec sa raison, son impact et son état en langage clair.",
       "card2Title": "Explorer une documentation structurée",
@@ -163,32 +172,32 @@
       "navLabel": "FAQ",
       "groupHowItWorks": "Fonctionnement",
       "groupTrustPricing": "Confiance et tarifs",
-      "q1": "Diaphane remplace-t-il mon outil de suivi ?",
-      "a1": "Non. Vos outils restent l’espace où vous pilotez le projet. Pour les tâches, Diaphane lit aujourd’hui GitHub Projects ; d’autres gestionnaires suivront.",
-      "q2": "Que fait Diaphane de mes documents ?",
+      "q1": "Diaphane remplace-t-il mon outil de suivi ?",
+      "a1": "Non. Vos outils restent l’espace où vous pilotez le projet. Pour les tâches, Diaphane lit aujourd’hui GitHub Projects ; d’autres gestionnaires suivront.",
+      "q2": "Que fait Diaphane de mes documents ?",
       "a2": "Ils sont conservés tels quels. L’IA s’en sert pour rédiger un document de référence du projet, puis les rubriques que vous définissez, au niveau de langage choisi. Vous relisez et approuvez chaque rubrique avant publication.",
-      "q3": "Que voit exactement mon client ?",
-      "a3": "Une vue en lecture seule de son projet : tâche en cours, progression, équipe, documentation approuvée et informations de réunion lorsqu’elles sont renseignées.",
-      "q4": "Comment inviter mon client ?",
+      "q3": "Que voit exactement mon client ?",
+      "a3": "Une vue en lecture seule de son projet : tâche en cours, progression, équipe, documentation approuvée et informations de réunion lorsqu’elles sont renseignées.",
+      "q4": "Comment inviter mon client ?",
       "a4": "Vous créez une invitation dans le projet, puis vous partagez le lien sécurisé généré par Diaphane. Le client l’utilise pour créer ou rejoindre son compte.",
-      "q5": "L’IA peut-elle inventer des informations ?",
-      "a5": "Diaphane demande à l’IA de travailler uniquement à partir des sources disponibles. Vous gardez le contrôle : une rubrique n’est jamais publiée sans votre approbation.",
-      "q6": "Comment les accès sont-ils protégés ?",
+      "q5": "L’IA peut-elle inventer des informations ?",
+      "a5": "Diaphane demande à l’IA de travailler uniquement à partir des sources disponibles. Vous gardez le contrôle : une rubrique n’est jamais publiée sans votre approbation.",
+      "q6": "Comment les accès sont-ils protégés ?",
       "a6": "Chaque session est authentifiée et rattachée à un utilisateur. Votre client accède uniquement aux projets auxquels il a été invité.",
-      "q7": "Combien coûte Diaphane ?",
+      "q7": "Combien coûte Diaphane ?",
       "a7": "Diaphane est en bêta privée et gratuit pendant cette période. La tarification sera communiquée avant la fin de la bêta.",
-      "q8": "En quoi est-ce différent d’un e-mail hebdo ou d’une page de statut ?",
-      "a8": "Ils disent où en est le projet. Diaphane explique aussi pourquoi, avec l’impact pour votre client, à partir de vos outils et sans rédaction de votre part : vous relisez seulement.",
+      "q8": "En quoi est-ce différent d’un e-mail hebdo ou d’une page de statut ?",
+      "a8": "Ils disent où en est le projet. Diaphane explique aussi pourquoi, avec l’impact pour votre client, à partir de vos outils et sans rédaction de votre part : vous relisez seulement.",
       "title": "Questions fréquentes"
     },
     "closing": {
       "title": "Moins d’incertitude, plus de confiance",
-      "subhead": "Votre client comprend où en est son projet et pourquoi. Vous êtes moins interrompu, et la relation se construit dans la durée. La bêta ouvre par petits groupes de développeurs freelances et d’agences : laissez votre e-mail, on vous écrit quand votre accès est prêt."
+      "subhead": "Votre client comprend où en est son projet et pourquoi. Vous êtes moins interrompu, et la relation se construit dans la durée. La bêta ouvre par petits groupes de développeurs freelances et d’agences : laissez votre e-mail, on vous écrit quand votre accès est prêt."
     },
     "footer": {
       "statement": "La complexité technique, rendue compréhensible pour vos clients.",
       "status": "Produit en phase de lancement",
-      "invitedHint": "Vous avez reçu une invitation ? Suivez le lien de l’email, ou",
+      "invitedHint": "Vous avez reçu une invitation ? Suivez le lien de l’email, ou",
       "invitedLogin": "connectez-vous"
     },
     "beta": {

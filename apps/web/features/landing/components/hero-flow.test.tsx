@@ -70,10 +70,13 @@ describe("HeroFlow", () => {
     expect(figure).toHaveAttribute("data-level", "high");
     expect(figure).toHaveAttribute("data-step", "0");
     expect(container.querySelector('[data-approved="false"]')).not.toBeNull();
+    // The stage switches to the ticket, read with the reference document.
+    expect(screen.getAllByText("stage.ticketTitle").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("stage.phase_tasks").length).toBeGreaterThan(0);
     // The knob still shows the old level until its step.
     expect(screen.getAllByText("hub.low").length).toBeGreaterThan(0);
 
-    for (let i = 0; i < 4; i++) advance(1000);
+    for (let i = 0; i < 4; i++) advance(1300);
     expect(figure).toHaveAttribute("data-step", "4");
     expect(screen.getAllByText("hub.high").length).toBeGreaterThan(0);
     expect(container.querySelector('[data-output="tasks"]')).toHaveAttribute(

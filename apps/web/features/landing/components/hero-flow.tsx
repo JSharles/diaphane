@@ -39,12 +39,12 @@ type Kind = (typeof KINDS)[number];
 // Steps of one round: 0 inputs to the hub, 1 reference document,
 // 2 familiarity, 3 approval, 4 out to the output.
 const STEP_COUNT = 5;
-const STEP_MS = 1000;
+const STEP_MS = 1300;
 const HOLD_MS = 2600;
 
 // The drawing's own coordinates (viewBox 1000 × 400); the HTML nodes are
 // placed on the same grid in percentages.
-const HUB = { left: 380, right: 620, y: 200 };
+const HUB = { left: 345, right: 700, y: 200 };
 const OUT_X = 770;
 
 type Input = {
@@ -138,7 +138,7 @@ export function HeroFlow() {
   const moving = !reduced;
   const feeding = (inputKind: Kind) => inputKind === kind && shown <= 1;
 
-  const hub = <Hub step={shown} knobLevel={knobLevel} />;
+  const hub = <Hub step={shown} knobLevel={knobLevel} kind={kind} />;
   const outputs = KINDS.map((k) => (
     <Output key={k} kind={k} level={level} active={k === kind && shown >= 4} />
   ));
@@ -288,7 +288,7 @@ export function HeroFlow() {
           ))}
         </ul>
         <ChevronDown className="size-4 text-fg-3" aria-hidden="true" />
-        <div className="w-full max-w-xs">{hub}</div>
+        <div className="w-full max-w-md">{hub}</div>
         <ChevronDown className="size-4 text-fg-3" aria-hidden="true" />
         <div className="flex w-full max-w-xs flex-col gap-3">{outputs}</div>
       </div>
@@ -345,7 +345,7 @@ function Packet({
 }
 
 // Diaphane: the reference document, the developer's setting, the approval.
-function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
+function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: Kind }) {
   const t = useTranslations("Landing.hero.flow");
   const approved = step >= 3;
   return (
@@ -358,17 +358,37 @@ function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
         <p className="flex items-center gap-2">
           <Emblem className="size-5" />
           <span className="text-sm font-medium text-foreground">{t("hub.name")}</span>
-          <span className="ui-meta ml-auto text-fg-3">
+          <span
+            key={kind}
+            className="ui-meta whitespace-nowrap rounded-full border border-hairline px-2 py-px text-eau motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+          >
+            {t(`stage.phase_${kind}`)}
+          </span>
+          <span className="ui-meta ml-auto whitespace-nowrap text-fg-3">
             {t("hub.tagline")}
           </span>
         </p>
+        <Stage kind={kind} step={step} knobLevel={knobLevel} />
         <ol className="mt-3 flex flex-col gap-2.5 text-[0.8125rem]">
           <HubStep n={1} lit={step >= 1}>
-            <span className="flex-1 text-fg-2">{t("hub.reference")}</span>
-            <span aria-hidden="true" className="flex gap-1">
-              <span className="size-1.5 rounded-full bg-eau" />
-              <span className="size-1.5 rounded-full bg-eau/60" />
-              <span className="size-1.5 rounded-full bg-eau/30" />
+            {/* Step 1 follows the round: documents build the reference
+                document; a task is explained with that document as context. */}
+            <span
+              key={kind}
+              className="flex flex-1 items-center gap-2 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+            >
+              <span className="flex-1 text-fg-2">
+                {t(kind === "docs" ? "hub.reference" : "hub.taskWithReference")}
+              </span>
+              <span aria-hidden="true" className="flex gap-1.5 text-eau">
+                {kind === "docs" ? (
+                  INPUTS.filter((input) => input.kind === "docs").map(({ key, icon: Icon }) => (
+                    <Icon key={key} className="size-3" strokeWidth={2.25} />
+                  ))
+                ) : (
+                  <SquareKanban className="size-3" strokeWidth={2.25} />
+                )}
+              </span>
             </span>
           </HubStep>
           <HubStep n={2} lit={step >= 2}>
@@ -411,6 +431,118 @@ function Hub({ step, knobLevel }: { step: number; knobLevel: Level }) {
           </HubStep>
         </ol>
       </div>
+    </div>
+  );
+}
+
+// The hub's stage: what happens in the loop, drawn. Documents: the sources
+// fold into the reference document, then a rubrique is written from it, on
+// paper. Tasks: the ticket, in its own jargon, with the reference document
+// as context, then the same task told plainly. Same steps as the list below.
+const DOC_SOURCES = INPUTS.filter((input) => input.kind === "docs");
+const CARD = "absolute rounded-md border border-hairline-strong bg-surface-1 transition-[opacity,transform] duration-700 ease-out-quiet";
+const LINE = "block h-[3px] rounded-full bg-surface-3";
+
+function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel: Level }) {
+  const t = useTranslations("Landing.hero.flow");
+  const written = step >= 2;
+  const approved = step >= 3;
+  const fade = (on: boolean) => (on ? "opacity-100" : "pointer-events-none opacity-0");
+  return (
+    <div
+      aria-hidden="true"
+      data-slot="hub-stage"
+      className="relative mt-3 h-[8.75rem] overflow-hidden rounded-lg border border-hairline bg-black/25"
+    >
+      {kind === "docs" ? (
+        <>
+          {/* The sources, then folded into the reference document. */}
+          {DOC_SOURCES.map(({ key, icon: Icon }, i) => (
+            <div
+              key={key}
+              className={`${CARD} top-[14%] flex h-[72%] w-[22%] flex-col gap-1.5 p-2 ${
+                step === 0 ? "opacity-100" : "scale-75 opacity-0"
+              }`}
+              style={{ left: `${4 + i * 25}%`, transform: step === 0 ? undefined : `translateX(${-i * 110}%) scale(0.75)` }}
+            >
+              <Icon className="size-3 text-eau" strokeWidth={2.25} />
+              <span className={`${LINE} w-[90%]`} />
+              <span className={`${LINE} w-[70%]`} />
+              <span className={`${LINE} w-[80%]`} />
+            </div>
+          ))}
+          <div className={`${CARD} top-[10%] left-[4%] flex h-[80%] w-[44%] flex-col gap-[7px] p-2 ${fade(step >= 1)}`}>
+            <span className="ui-meta truncate text-[0.625rem] text-fg-2">{t("hub.reference")}</span>
+            {[...DOC_SOURCES, DOC_SOURCES[0]].map(({ key, icon: Icon }, i) => (
+              <span key={`${key}-${i}`} className="flex items-center gap-1.5">
+                <Icon className="size-2.5 shrink-0 text-eau" strokeWidth={2.25} />
+                <span className={LINE} style={{ width: `${[80, 64, 90, 52][i]}%` }} />
+              </span>
+            ))}
+          </div>
+          <Sheet show={written} approved={approved} label={t("stage.rubrique")} title={t("outputs.docs.title")}>
+            {(knobLevel === "low" ? [96, 88, 92, 70] : [100, 98, 95, 99]).map((w, i) => (
+              <span
+                key={i}
+                className="mt-1.5 block h-[3px] rounded-full bg-fg-3/30 transition-[width] duration-500 ease-out-quiet"
+                style={{ width: `${w}%` }}
+              />
+            ))}
+          </Sheet>
+        </>
+      ) : (
+        <>
+          {/* The ticket as the board has it, with the reference document as context. */}
+          <div className={`${CARD} top-[10%] left-[4%] flex h-[80%] w-[44%] flex-col p-2 ${fade(true)}`}>
+            <span className="ui-meta flex items-center gap-1 text-[0.625rem] text-eau">
+              <SquareKanban className="size-2.5" strokeWidth={2.25} />
+              {t("stage.ticketMeta")}
+            </span>
+            <span className="mt-1 line-clamp-2 font-mono text-[0.6875rem] leading-snug text-foreground">
+              {t("stage.ticketTitle")}
+            </span>
+            <span
+              className={`mt-auto flex items-center gap-1 rounded-sm border border-dashed border-eau-line px-1.5 py-0.5 text-[0.625rem] text-fg-2 transition-opacity duration-700 ${fade(step >= 1)}`}
+            >
+              <NotebookText className="size-2.5 shrink-0 text-eau" strokeWidth={2.25} />
+              <span className="truncate">{t("hub.reference")}</span>
+            </span>
+          </div>
+          <Sheet show={written} approved={approved} label={t("outputs.tasks.label")} title={t("outputs.tasks.title")}>
+            <span className="mt-1 line-clamp-3 font-serif text-[0.6875rem] leading-snug text-fg-2">
+              {t("stage.why")}
+            </span>
+          </Sheet>
+        </>
+      )}
+    </div>
+  );
+}
+
+// What the client will read, on paper; the approval rings it in pousse.
+function Sheet({
+  show,
+  approved,
+  label,
+  title,
+  children,
+}: {
+  show: boolean;
+  approved: boolean;
+  label: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      data-theme="lait"
+      className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-md bg-background p-2 text-foreground transition-[opacity,transform,box-shadow] duration-700 ease-out-quiet ${
+        show ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0"
+      } ${approved ? "shadow-[3px_3px_0_0_#ccf8da]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
+    >
+      <span className="ui-meta block truncate text-[0.625rem] text-fg-3">{label}</span>
+      <span className="line-clamp-2 block font-serif text-[0.8125rem] leading-tight">{title}</span>
+      {children}
     </div>
   );
 }

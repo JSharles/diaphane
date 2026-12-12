@@ -36,6 +36,7 @@
           "name": "Diaphane",
           "tagline": "AI + your approval",
           "reference": "Reference document",
+          "taskWithReference": "Task + reference document",
           "familiarity": "Technical familiarity",
           "low": "Low",
           "high": "High",
@@ -52,6 +53,14 @@
             "title": "Securing access",
             "state": "In progress"
           }
+        },
+        "stage": {
+          "phase_docs": "Documents",
+          "phase_tasks": "Current task",
+          "rubrique": "Section",
+          "ticketMeta": "GitHub #142",
+          "ticketTitle": "Refactor auth middleware and session invalidation",
+          "why": "Some revoked access stayed valid for too long. It will now be cut off immediately."
         }
       }
     },
