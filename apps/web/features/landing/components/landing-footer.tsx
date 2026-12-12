@@ -18,13 +18,14 @@ export function LandingFooter() {
           <p>{t("statement")}</p>
           <p>
             {t("invitedHint")}{" "}
-            <Link href="/login" className="font-medium text-foreground underline underline-offset-4 hover:decoration-2">
+            <Link href="/login" className="font-medium text-foreground underline decoration-eau-line underline-offset-4 transition-colors hover:text-eau hover:decoration-2">
               {t("invitedLogin")}
             </Link>
             .
           </p>
         </div>
-        <p className="text-xs text-fg-3">
+        <p className="flex items-center gap-2 text-xs text-fg-3">
+          <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-pousse" />
           {t("status")}
         </p>
       </div>

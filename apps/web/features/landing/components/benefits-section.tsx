@@ -3,12 +3,18 @@ import { ClientViewPreview } from "./client-view-preview";
 
 // Two audiences, two forms. The developer reads a list of what changes for
 // them; the client's track shows the thing itself, the roadmap their client
-// reads, with the three benefits as captions under it.
+// reads, with the three benefits as captions under it. Each track carries
+// its side's light in small touches: eau for developers, pousse for clients.
+const LIGHT = { developers: "bg-eau", clients: "bg-pousse" } as const;
 function TrackHeading({ namespace }: { namespace: "clients" | "developers" }) {
   const t = useTranslations(`Landing.${namespace}`);
   return (
     <div>
-      <p className="text-[0.9375rem] font-medium text-fg-3">
+      <p className="flex items-center gap-2.5 text-[0.9375rem] font-medium text-fg-3">
+        <span
+          aria-hidden="true"
+          className={`size-1.5 shrink-0 rounded-full ${LIGHT[namespace]}`}
+        />
         {t("eyebrow")}
       </p>
       <h2 className="mt-4 max-w-xl text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">
@@ -33,6 +39,10 @@ function BenefitList({
     <div className={compact ? "grid gap-6 sm:grid-cols-3" : "divide-y divide-hairline"}>
       {([1, 2, 3] as const).map((n) => (
         <div key={n} className={compact ? undefined : "py-6 first:pt-0 last:pb-0"}>
+          <span
+            aria-hidden="true"
+            className={`mb-3 block h-0.5 w-4 rounded-full ${LIGHT[namespace]}`}
+          />
           <h3 className="text-base font-medium">
             {t(`card${n}Title`)}
           </h3>

@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight, Check, FileText } from "lucide-react";
-import { Badge } from "@/shared/components/ui/badge";
+import { StateLabel } from "./state-label";
 
 // The three operations are a pipeline, so their order is the information:
 // numbered in the copy, no icon tile per step.
@@ -12,8 +12,8 @@ export function DocumentPreview() {
   const t = useTranslations("Landing.features.documentPreview");
 
   return (
-    <div className="mt-12 flex flex-col gap-6">
-      <span className="ui-meta w-fit text-fg-3">
+    <div className="mt-6 flex flex-col gap-6 rounded-[1.375rem] bg-block p-5 sm:p-8">
+      <span className="ui-meta w-fit text-eau">
         {t("documentBadge")}
       </span>
 
@@ -55,7 +55,7 @@ export function DocumentPreview() {
             <p className="ui-meta text-fg-3">
               {t("clientLabel")}
             </p>
-            <Badge tone="warning">{t("reviewStatus")}</Badge>
+            <StateLabel tone="review">{t("reviewStatus")}</StateLabel>
           </div>
           <p className="ui-meta mt-5 text-fg-3">{t("rubriquesLabel")}</p>
           <div className="mt-2 flex flex-wrap gap-2">

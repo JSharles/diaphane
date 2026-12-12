@@ -63,7 +63,7 @@ export function ClientViewPreview() {
                 aria-current={open ? "true" : undefined}
                 className={
                   open
-                    ? "-mb-px border-b border-foreground pb-2 font-medium text-foreground"
+                    ? "-mb-px border-b border-eau pb-2 font-medium text-foreground"
                     : "pb-2 text-fg-3"
                 }
               >
@@ -72,7 +72,9 @@ export function ClientViewPreview() {
             );
           })}
         </ul>
-        <div className="mt-6">
+        {/* Where the project stands is what the client reads: the marker takes
+            pousse here (deep green on the paper) instead of the ink. */}
+        <div className="mt-6 [--primary:var(--pousse)]">
           <ClientTimeline milestones={milestones} currentMilestoneId={CURRENT_ID} />
         </div>
         <p className="mt-6 border-t border-hairline pt-4 text-xs text-fg-3">
