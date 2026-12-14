@@ -15,7 +15,7 @@ export function DocumentPreview() {
   const t = useTranslations("Landing.features.documentPreview");
 
   return (
-    <div className="mt-6 flex flex-col gap-6 rounded-[1.375rem] bg-block p-5 sm:p-8">
+    <div data-theme="graphite" className="mt-6 flex flex-col gap-6 rounded-[1.375rem] bg-block text-foreground p-5 sm:p-8">
       <span className="ui-meta w-fit text-tech">
         {t("documentBadge")}
       </span>

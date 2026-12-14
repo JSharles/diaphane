@@ -5,10 +5,10 @@ export function ClosingBand() {
   const t = useTranslations("Landing.closing");
   const tBeta = useTranslations("Landing.beta");
 
-  // The page closes in a near-black block cut into the graphite.
+  // The page closes on Cobalt, answering the hero.
   return (
     <section className="px-6 py-16 text-center sm:py-20">
-      <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[1.375rem] bg-block px-6 py-16 sm:py-20">
+      <div data-theme="cobalt" className="mx-auto flex max-w-6xl flex-col items-center rounded-[1.375rem] bg-background px-6 py-16 text-foreground sm:py-20">
         {/* The same badge line as the hero: the page opens and closes on it. */}
         <p className="ui-meta mb-6 flex items-center gap-2 text-fg-2">
           <span aria-hidden="true" className="size-1.5 rounded-full bg-client" />

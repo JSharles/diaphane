@@ -19,13 +19,13 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the beta badge, the promise, the beta signup, one reassurance line and the loop", () => {
+  it("renders the beta badge, the promise, the beta signup and one reassurance line on Cobalt", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
-    const hero = heading.closest("section");
+    const block = heading.closest('[data-theme="cobalt"]');
 
-    expect(hero?.className).toContain("max-w-6xl");
+    expect(block?.className).toContain("max-w-6xl");
     expect(heading.textContent).toBe("titleBeforetitleHighlighttitleAfter");
     expect(within(heading).getByText("titleHighlight")).toBeInTheDocument();
     expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
@@ -40,6 +40,8 @@ describe("Hero", () => {
     expect(form?.tagName).toBe("FORM");
     expect(within(form as HTMLElement).getByRole("button", { name: "cta" })).toBeInTheDocument();
 
-    expect(screen.getByRole("figure", { name: "label" })).toBeInTheDocument();
+    // The mechanism moved below the hero (FlowSection); the hero is Cobalt.
+    expect(screen.queryByRole("figure")).not.toBeInTheDocument();
+    expect(heading.closest('[data-theme="cobalt"]')).not.toBeNull();
   });
 });

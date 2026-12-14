@@ -11,7 +11,7 @@ export function AiPreview() {
   const t = useTranslations("Landing.features.preview");
 
   return (
-    <div className="flex flex-col gap-4 rounded-[1.375rem] bg-block p-5 sm:p-8">
+    <div data-theme="graphite" className="flex flex-col gap-4 rounded-[1.375rem] bg-block text-foreground p-5 sm:p-8">
       <span className="ui-meta w-fit text-tech">
         {t("badge")}
       </span>

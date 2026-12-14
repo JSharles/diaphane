@@ -23,6 +23,13 @@
 
 :root {
   --radius: 0.5rem;
+}
+
+/* Graphite is the default (:root); data-theme="graphite" brings it back
+   inside a Lait page (the landing's nav and its product previews). */
+:root,
+[data-theme="graphite"] {
+  color-scheme: dark;
 
   /* ── Encre, "papier de nuit" (2026-12-12): warm graphite paper ────── */
   --ground: #161617;
@@ -86,6 +93,43 @@
   --emblem-bottom: #f0efeb;
 }
 
+
+/* ── Cobalt: the brand ground (landing hero and closing band only) ───── */
+/* Lait text and a Lait mark on Cobalt (rule 1), Brume for the quieter text
+   (5.06:1). The primary button turns Lait with a Cobalt label, so it still
+   reads on the Cobalt ground. */
+[data-theme="cobalt"] {
+  --ground: #1944f4;
+  --block: #1236c8;
+  --hairline: rgba(240, 239, 235, 0.22);
+  --hairline-strong: rgba(240, 239, 235, 0.4);
+  --text: #f0efeb;
+  --text-2: #d7e1fb;
+  --text-3: #d7e1fb;
+  --tech: #d7e1fb;
+  --client: #f0efeb;
+  --machine: #d7e1fb;
+  --ring-color: rgba(240, 239, 235, 0.8);
+  --action: #f0efeb;
+  --action-hover: #ffffff;
+  --action-active: #e2e0da;
+  --on-action: #1944f4;
+  --danger: #f0efeb;
+  --emblem-top: #f0efeb;
+  --emblem-bottom: #f0efeb;
+  --grain-light: none;
+  --grain-deep: none;
+  --studio: none;
+}
+/* The field on Cobalt is a Lait sheet with ink text. */
+[data-theme="cobalt"] [data-slot="input"] {
+  background-color: #f0efeb;
+  border-color: transparent;
+  color: #1d1d1f;
+  &::placeholder {
+    color: #65635e;
+  }
+}
 
 /* ── Lait: the client's reading surface ──────────────────────────────── */
 [data-theme="lait"] {
@@ -151,7 +195,9 @@
    on :root would carry the Encre values into a Lait subtree. Declaring them
    for both materials lets each var() resolve against the tokens in scope. */
 :root,
-[data-theme="lait"] {
+[data-theme="graphite"],
+[data-theme="lait"],
+[data-theme="cobalt"] {
   --background: var(--ground);
   --foreground: var(--text);
   --card: var(--card-surface);
