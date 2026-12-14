@@ -164,4 +164,4 @@ Ce qui compte, en mots ; le schéma Prisma fait foi pour les colonnes.
 
 ## Identité visuelle
 
-Un seul thème sombre, éditorial : noir, blanc, et une lumière signature (`#C8EBFD`) rare, jamais en aplat. Le détail des tokens vit dans `apps/web/DESIGN.md`. Aucun contenu marketing ne doit inventer de clients, de chiffres ou de témoignages tant qu'il n'y en a pas.
+Deux matières, qui sont les deux publics. L'**Encre**, sombre et bleu nuit, pour l'espace de travail du développeur. Le **Lait**, clair et d'un blanc froid, pour ce que lit le client. Entre les deux, une **paroi** de verre dépoli, rare (une par écran, sur les couches flottantes et la barre de la landing). Le client ne voit jamais l'encre. Le développeur voit les deux : ce que lit son client apparaît dans son espace comme la seule carte Lait. Pas de couleur de marque ; la seule chaleur est une lumière localisée, derrière un objet, jamais globale. Les tokens, la typographie et les composants vivent dans [`apps/web/DESIGN.md`](../apps/web/DESIGN.md), qui fait foi. Aucun contenu marketing ne doit inventer de clients, de chiffres ou de témoignages tant qu'il n'y en a pas.
