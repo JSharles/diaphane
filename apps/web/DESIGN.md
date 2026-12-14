@@ -363,7 +363,7 @@ sentence ("Updated from 14 changes this week").
 The landing is on **Lait** paper (`data-theme="lait"` on `<main>`, flat, no grain), ink text.
 Three grounds sit on it:
 - **The hero** is a **Cobalt band from edge to edge** (`data-theme="cobalt"`), running up under
-  the floating nav, like the brand banner (no light ground shows above or beside it): the promise
+  the floating nav and filling the whole first screen (`min-h-svh`), like the brand banner (no light ground shows above or beside it): the promise
   on the left in Lait (Spectral display), the subhead in Brume, the beta badge and reassurance in
   mono Brume, a Lait field and a Lait button with a Cobalt label. On the right, from `lg`, the band
   motif in Cobalt 2 and a large Brume d cut by the edge (`aria-hidden`); never behind the text.
