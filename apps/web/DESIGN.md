@@ -370,7 +370,7 @@ Three grounds sit on it:
 - **The product's mechanism** (`HeroFlow`) sits just under the hero, in a rounded **Graphite** block
   (`data-theme="graphite"`), seen after the first scroll. The nav and the product previews
   (`ai-preview`, `document-preview`) are Graphite too: they show the developer's side.
-- **The closing band** is a rounded Cobalt block, answering the hero.
+- **The closing band** is a Cobalt band from edge to edge, content centred, answering the hero.
 
 The landing nav is an opaque `block` (no transparency over the Cobalt, which would tint it navy).
 
