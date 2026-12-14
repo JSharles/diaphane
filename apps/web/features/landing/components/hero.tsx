@@ -11,32 +11,33 @@ export function Hero() {
   const tHero = useTranslations("Landing.hero");
   const tBeta = useTranslations("Landing.beta");
 
-  // A Cobalt block, like the brand banner (Jean-Charles, 2026-12-14): the
-  // promise on the left in Lait, the band motif and a large Brume d on the
-  // right, cut by the edge. The motif never sits behind the text.
+  // A Cobalt band from edge to edge, like the brand banner, running up
+  // under the floating nav (Jean-Charles, 2026-12-14): the promise on the
+  // left in Lait, the band motif and a large Brume d on the right, cut by
+  // the edge. The motif never sits behind the text.
   return (
-    <section className="relative isolate w-full px-4 pt-4 sm:px-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500">
-      <div
-        data-theme="cobalt"
-        className="relative mx-auto max-w-6xl overflow-hidden rounded-[1.375rem] bg-background px-6 py-14 text-foreground sm:px-12 sm:py-20"
-      >
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[40%] lg:block">
-          <svg
-            viewBox="0 0 800 440"
-            preserveAspectRatio="xMinYMid slice"
-            className="absolute inset-0 size-full"
-          >
-            <path d={BANDS} fill="var(--brand-cobalt-2)" />
-          </svg>
-          <DiaphaneMark
-            top="var(--brand-brume)"
-            bottom="var(--brand-brume)"
-            title=""
-            className="absolute top-1/2 -right-[18%] h-[108%] w-auto -translate-y-1/2"
-          />
-        </div>
+    <section
+      data-theme="cobalt"
+      className="relative isolate -mt-20 w-full overflow-hidden bg-background text-foreground"
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[40%] lg:block">
+        <svg
+          viewBox="0 0 800 440"
+          preserveAspectRatio="xMinYMid slice"
+          className="absolute inset-0 size-full"
+        >
+          <path d={BANDS} fill="var(--brand-cobalt-2)" />
+        </svg>
+        <DiaphaneMark
+          top="var(--brand-brume)"
+          bottom="var(--brand-brume)"
+          title=""
+          className="absolute top-[56%] -right-[12%] h-[96%] w-auto -translate-y-1/2"
+        />
+      </div>
 
-        <div className="relative flex flex-col items-start lg:max-w-[60%]">
+      <div className="relative mx-auto max-w-6xl px-6 pt-36 pb-20 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:px-10 sm:pt-40 sm:pb-24">
+        <div className="flex flex-col items-start lg:max-w-[58%]">
           <p className="ui-meta mb-4 flex items-center gap-2 text-fg-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-client" />
             {tBeta("badge")}

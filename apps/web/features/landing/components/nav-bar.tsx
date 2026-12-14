@@ -22,7 +22,7 @@ export function NavBar() {
     // emblem left, the anchors centred, the two ways in on the right. Plain,
     // not refracting glass: the glass doubled the text scrolling under it.
     <header data-theme="graphite" className="sticky top-0 z-40 w-full px-4 pt-4 sm:px-6">
-      <div className="mx-auto flex h-16 max-w-6xl items-center rounded-2xl border border-hairline bg-block/90 p-2 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-6xl items-center rounded-2xl border border-hairline bg-block p-2">
         <div className="flex w-full items-center justify-between gap-6 px-4">
           <Link href="/" className="flex items-center gap-2 text-foreground">
             <DiaphaneLogo format="compact" className="h-5 w-auto" />

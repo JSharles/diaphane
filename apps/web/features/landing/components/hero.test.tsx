@@ -23,9 +23,10 @@ describe("Hero", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
-    const block = heading.closest('[data-theme="cobalt"]');
-
-    expect(block?.className).toContain("max-w-6xl");
+    // A Cobalt band from edge to edge; the text keeps the page's column.
+    const band = heading.closest("section");
+    expect(band).toHaveAttribute("data-theme", "cobalt");
+    expect(heading.closest(".max-w-6xl")).not.toBeNull();
     expect(heading.textContent).toBe("titleBeforetitleHighlighttitleAfter");
     expect(within(heading).getByText("titleHighlight")).toBeInTheDocument();
     expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();

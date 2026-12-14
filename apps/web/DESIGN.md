@@ -361,15 +361,18 @@ sentence ("Updated from 14 changes this week").
 ### The landing (2026-12-14)
 
 The landing is on **Lait** paper (`data-theme="lait"` on `<main>`, flat, no grain), ink text.
-Three grounds sit on it, all as rounded blocks the width of the nav:
-- **The hero** is a **Cobalt** block (`data-theme="cobalt"`), like the brand banner: the promise
+Three grounds sit on it:
+- **The hero** is a **Cobalt band from edge to edge** (`data-theme="cobalt"`), running up under
+  the floating nav, like the brand banner (no light ground shows above or beside it): the promise
   on the left in Lait (Spectral display), the subhead in Brume, the beta badge and reassurance in
   mono Brume, a Lait field and a Lait button with a Cobalt label. On the right, from `lg`, the band
   motif in Cobalt 2 and a large Brume d cut by the edge (`aria-hidden`); never behind the text.
-- **The product's mechanism** (`HeroFlow`) sits just under the hero, in a **Graphite** block
+- **The product's mechanism** (`HeroFlow`) sits just under the hero, in a rounded **Graphite** block
   (`data-theme="graphite"`), seen after the first scroll. The nav and the product previews
   (`ai-preview`, `document-preview`) are Graphite too: they show the developer's side.
-- **The closing band** is Cobalt, answering the hero.
+- **The closing band** is a rounded Cobalt block, answering the hero.
+
+The landing nav is an opaque `block` (no transparency over the Cobalt, which would tint it navy).
 
 The `cobalt` theme exists for these two marketing blocks only; the app ground stays Graphite.
 
