@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Emblem } from "@/shared/components/emblem";
+import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 import type { User } from "schemas";
 import { useLogout } from "@/features/auth/hooks";
 import { Link } from "@/i18n/navigation";
@@ -23,11 +23,10 @@ export function TopNav({ user }: { user: User }) {
 
   return (
     // DESIGN.md § 6 Navigation: transparent on the ground, a hairline
-    // below, the emblem in the text colour, no diffusion on the wordmark.
+    // below, the compact logo, one colour on dark (Lait), two on paper.
     <header className="flex h-14 items-center justify-between border-b border-hairline bg-block/90 px-4 backdrop-blur-sm sm:px-6">
       <Link href="/home" className="flex items-center gap-2 text-foreground">
-        <Emblem />
-        <span className="text-base font-medium">Diaphane</span>
+        <DiaphaneLogo format="compact" className="h-5 w-auto" />
       </Link>
 
       <DropdownMenu>

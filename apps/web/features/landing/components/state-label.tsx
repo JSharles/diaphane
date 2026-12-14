@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 
 // A state in the product previews: a 6px dot and the word, no tinted pill.
-// The dot carries the side: eau for the developer's board, pousse for what
+// The dot carries the side: tech for the developer's board, client for what
 // the client reads, the warning colour for what waits on the developer.
 const DOT = {
-  board: "bg-eau",
-  client: "bg-pousse",
+  board: "bg-tech",
+  client: "bg-client",
   review: "bg-warning",
 } as const;
 

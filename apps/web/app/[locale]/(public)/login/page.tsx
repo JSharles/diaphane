@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
 import { AuthGateway } from "@/features/auth/components/auth-gateway";
 import { Link } from "@/i18n/navigation";
-import { Emblem } from "@/shared/components/emblem";
+import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 import { Card, CardContent, CardHeader } from "@/shared/components/ui/card";
 
 export default async function LoginPage({
@@ -17,9 +17,8 @@ export default async function LoginPage({
   return (
     <main className="flex flex-1 items-center justify-center px-6 py-12">
       <div className="flex w-full max-w-sm flex-col items-center gap-6">
-        <Link href="/" className="flex items-center gap-2">
-          <Emblem className="size-8" />
-          <span className="text-base font-medium text-primary">Diaphane</span>
+        <Link href="/" className="flex items-center">
+          <DiaphaneLogo className="h-8 w-auto" />
         </Link>
         <Card className="w-full">
           <CardHeader>

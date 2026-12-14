@@ -4,8 +4,8 @@ import { ClientViewPreview } from "./client-view-preview";
 // Two audiences, two forms. The developer reads a list of what changes for
 // them; the client's track shows the thing itself, the roadmap their client
 // reads, with the three benefits as captions under it. Each track carries
-// its side's light in small touches: eau for developers, pousse for clients.
-const LIGHT = { developers: "bg-eau", clients: "bg-pousse" } as const;
+// its side's light in small touches: tech for developers, client for clients.
+const LIGHT = { developers: "bg-tech", clients: "bg-client" } as const;
 function TrackHeading({ namespace }: { namespace: "clients" | "developers" }) {
   const t = useTranslations(`Landing.${namespace}`);
   return (

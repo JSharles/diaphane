@@ -46,7 +46,7 @@ describe("NavBar", () => {
 
     const signup = screen.getByRole("link", { name: "signUp" });
     expect(signup).toHaveAttribute("href", "#beta");
-    expect(signup).toHaveAttribute("data-variant", "brand");
+    expect(signup).toHaveAttribute("data-variant", "default");
     expect(signup).toHaveAttribute("data-size", "lg");
     expect(signup).toHaveAttribute("data-typography", "marketing");
   });
@@ -66,7 +66,7 @@ describe("NavBar", () => {
     expect(login?.className).toContain("text-action-secondary");
 
     const signup = screen.getAllByRole("link", { name: "signUp" }).at(-1);
-    expect(signup).toHaveAttribute("data-variant", "brand");
+    expect(signup).toHaveAttribute("data-variant", "default");
     expect(signup).toHaveAttribute("data-size", "lg");
     expect(signup).toHaveAttribute("data-typography", "marketing");
   });

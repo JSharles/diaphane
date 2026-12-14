@@ -18,7 +18,7 @@ describe("LandingFooter", () => {
   it("renders the brand statement, the launch status, and a door for an invited client", () => {
     render(<LandingFooter />);
 
-    expect(screen.getByText("Diaphane")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Diaphane" })).toBeInTheDocument();
     expect(screen.getByText("statement")).toBeInTheDocument();
     expect(screen.getByText("status")).toBeInTheDocument();
     expect(screen.getByText(/invitedHint/)).toBeInTheDocument();

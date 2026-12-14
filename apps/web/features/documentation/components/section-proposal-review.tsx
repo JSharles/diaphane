@@ -113,7 +113,7 @@ export function SectionProposalReview({
     return (
       <div className="space-y-5">
         <p
-          className={`flex items-center gap-2 ui-meta ${pending ? "text-primary" : "text-fg-3"}`}
+          className={`flex items-center gap-2 ui-meta ${pending ? "text-tech" : "text-fg-3"}`}
         >
           {pending ? (
             <CircleDashed className="size-3.5" />
@@ -202,7 +202,7 @@ export function SectionProposalReview({
           otherwise have to go looking for a change they were not told about. */}
       {/* A proposal is not yet what anyone reads: it is waiting on a decision,
           and saying so is what stops it being mistaken for the client's copy. */}
-      <p className="flex items-center gap-2 ui-meta text-primary">
+      <p className="flex items-center gap-2 ui-meta text-tech">
         <CircleDashed className="size-3.5" />
         {live ? t("pendingOverLive") : t("pendingLabel")}
       </p>

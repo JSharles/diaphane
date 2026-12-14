@@ -246,7 +246,7 @@ export function RoadmapEditor({
                       state={state}
                       className={cn(
                         "static block transition-colors",
-                        !isCurrent && "hover:border-primary",
+                        !isCurrent && "hover:border-tech",
                       )}
                     />
                     <span className="sr-only">
@@ -331,8 +331,8 @@ export function RoadmapEditor({
                               className={cn(
                                 "block size-1.5 rounded-full transition-colors",
                                 substep.id === section.currentMilestoneId
-                                  ? "bg-primary ring-2 ring-primary/20"
-                                  : "bg-muted-foreground/60 hover:bg-primary",
+                                  ? "bg-tech ring-2 ring-tech/20"
+                                  : "bg-muted-foreground/60 hover:bg-tech",
                               )}
                             />
                             <span className="sr-only">

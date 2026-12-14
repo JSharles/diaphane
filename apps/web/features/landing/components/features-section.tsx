@@ -2,12 +2,12 @@ import { useTranslations } from "next-intl";
 import { AiPreview } from "./ai-preview";
 import { DocumentPreview } from "./document-preview";
 
-// The first two principles are about the developer's material (eau), the
-// third about the client's access (pousse): a dot says which side.
+// The first two principles are about the developer's material (tech), the
+// third about the client's access (client): a dot says which side.
 const PRINCIPLES = [
-  { key: "source", dot: "bg-eau" },
-  { key: "control", dot: "bg-eau" },
-  { key: "access", dot: "bg-pousse" },
+  { key: "source", dot: "bg-tech" },
+  { key: "control", dot: "bg-tech" },
+  { key: "access", dot: "bg-client" },
 ] as const;
 
 export function FeaturesSection() {

@@ -11,7 +11,7 @@ import {
   Upload,
   type LucideIcon,
 } from "lucide-react";
-import { Emblem } from "@/shared/components/emblem";
+import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 
 // The hero's one moment: the product's mechanism, in three columns that
 // change together with the round (Jean-Charles, 2026-12-12).
@@ -133,11 +133,11 @@ export function HeroFlow() {
       <div className="hidden items-center gap-14 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="relative">
           {left}
-          <Wire lit={shown >= 2 && shown < 3} run={moving && shown === 2} tone="eau" />
+          <Wire lit={shown >= 2 && shown < 3} run={moving && shown === 2} tone="tech" />
         </div>
         <div className="relative">
           {hub}
-          <Wire lit={shown >= STEP_COUNT - 1} run={moving && shown === STEP_COUNT - 1} tone="pousse" />
+          <Wire lit={shown >= STEP_COUNT - 1} run={moving && shown === STEP_COUNT - 1} tone="client" />
         </div>
         <div>{right}</div>
       </div>
@@ -156,17 +156,17 @@ export function HeroFlow() {
 
 // A dashed wire across the gap to the next column, with one packet that
 // crosses it when its step comes.
-function Wire({ lit, run, tone }: { lit: boolean; run: boolean; tone: "eau" | "pousse" }) {
+function Wire({ lit, run, tone }: { lit: boolean; run: boolean; tone: "tech" | "client" }) {
   return (
     <span aria-hidden="true" className="absolute top-1/2 left-full h-0 w-14">
       <span
         className={`absolute inset-x-0 top-0 border-t border-dashed transition-colors duration-500 ${
-          lit ? (tone === "eau" ? "border-eau-line" : "border-pousse-line") : "border-hairline-strong"
+          lit ? (tone === "tech" ? "border-tech-line" : "border-client/30") : "border-hairline-strong"
         }`}
       />
       <span
         data-slot="packet"
-        className={`absolute -top-[3.5px] size-[7px] rounded-[1.5px] ${tone === "eau" ? "bg-eau" : "bg-pousse"} ${
+        className={`absolute -top-[3.5px] size-[7px] rounded-[1.5px] ${tone === "tech" ? "bg-tech" : "bg-client"} ${
           run ? "left-[calc(100%-7px)] opacity-100 transition-[left] duration-700 ease-out-quiet" : "left-0 opacity-0"
         }`}
       />
@@ -182,11 +182,11 @@ const ARRIVE = "transition-[opacity,transform] duration-500 ease-out-quiet";
 function Toggle({ on }: { on: boolean }) {
   return (
     <span
-      className={`relative h-[1.0625rem] w-[1.875rem] shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-eau-line" : "bg-surface-3"}`}
+      className={`relative h-[1.0625rem] w-[1.875rem] shrink-0 rounded-full transition-colors duration-500 ${on ? "bg-tech-line" : "bg-surface-3"}`}
     >
       <span
         className={`absolute top-[0.125rem] left-[0.125rem] size-[0.8125rem] rounded-full transition-[transform,background-color] duration-500 ${
-          on ? "translate-x-[0.8125rem] bg-eau" : "bg-fg-2"
+          on ? "translate-x-[0.8125rem] bg-tech" : "bg-fg-2"
         }`}
       />
     </span>
@@ -210,7 +210,7 @@ function ToolRow({
     <div className={`flex items-center gap-2.5 py-1 text-[0.8125rem] ${soon ? "opacity-50" : ""}`}>
       <Icon className="size-3.5 shrink-0 text-fg-2" strokeWidth={2.25} />
       <span className="flex-1 truncate text-foreground">{name}</span>
-      <span className={`ui-meta text-[0.6875rem] ${on ? "text-eau" : "text-fg-3"}`}>{status}</span>
+      <span className={`ui-meta text-[0.6875rem] ${on ? "text-tech" : "text-fg-3"}`}>{status}</span>
       <Toggle on={on} />
     </div>
   );
@@ -240,7 +240,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
                   className={`flex items-center gap-1.5 text-xs text-fg-2 ${ARRIVE} ${arrive(connected)}`}
                   style={{ transitionDelay: connected ? `${300 + i * 200}ms` : "0ms" }}
                 >
-                  <NotebookText className="size-3 shrink-0 text-eau" strokeWidth={2.25} />
+                  <NotebookText className="size-3 shrink-0 text-tech" strokeWidth={2.25} />
                   {t(page)}
                 </span>
               ))}
@@ -250,7 +250,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
             <p className="mb-1.5 text-xs text-fg-2">{t("dropFiles")}</p>
             <div
               className={`flex flex-col gap-1.5 rounded-[5px] border border-dashed p-2 transition-colors duration-500 ${
-                connected ? "border-eau-line" : "border-hairline-strong"
+                connected ? "border-tech-line" : "border-hairline-strong"
               }`}
             >
               <span className="flex items-center gap-1.5 text-xs text-fg-3">
@@ -271,7 +271,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
                   }`}
                   style={{ transitionDelay: connected ? `${600 + i * 200}ms` : "0ms" }}
                 >
-                  <Icon className="size-3 shrink-0 text-eau" strokeWidth={2.25} />
+                  <Icon className="size-3 shrink-0 text-tech" strokeWidth={2.25} />
                   {t(file)}
                 </span>
               ))}
@@ -291,7 +291,7 @@ function LeftPanel({ kind, step }: { kind: Kind; step: number }) {
           <ToolRow icon={SquareKanban} name={t("linear")} status={t("soon")} on={false} soon />
           <div
             className={`mt-2 rounded-[5px] border bg-surface-1 px-2.5 py-2 ${ARRIVE} ${arrive(connected)} ${
-              step >= 2 ? "border-eau-line" : "border-hairline"
+              step >= 2 ? "border-tech-line" : "border-hairline"
             }`}
             style={{ transitionDelay: connected && step < 2 ? "400ms" : "0ms" }}
           >
@@ -321,7 +321,7 @@ function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
         data-output={kind}
         data-active={published}
         className={`rounded-xl bg-background p-4 text-foreground transition-[box-shadow] duration-500 ease-out-quiet ${
-          published ? "shadow-[5px_5px_0_-1px_#aff9c2]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
+          published ? "shadow-[5px_5px_0_-1px_var(--brand-cobalt)]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
         }`}
       >
         {kind === "docs" ? (
@@ -329,12 +329,12 @@ function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
             <p className="ui-meta text-fg-3">{t("docLabel")}</p>
             <p className="mt-0.5 font-serif text-base leading-snug">{t("projectTitle")}</p>
             <div className="mt-3 flex gap-4 border-b border-hairline text-xs text-fg-3">
-              <span className={`border-b-2 pb-1.5 transition-colors duration-500 ${published ? "border-transparent" : "border-eau text-foreground"}`}>
+              <span className={`border-b-2 pb-1.5 transition-colors duration-500 ${published ? "border-transparent" : "border-tech text-foreground"}`}>
                 {t("tabProject")}
               </span>
               <span
                 className={`overflow-hidden border-b-2 pb-1.5 whitespace-nowrap transition-[max-width,opacity] duration-700 ease-out-quiet ${
-                  published ? "max-w-40 border-eau text-foreground opacity-100" : "max-w-0 border-transparent opacity-0"
+                  published ? "max-w-40 border-tech text-foreground opacity-100" : "max-w-0 border-transparent opacity-0"
                 }`}
               >
                 {t("tabAudit")}
@@ -352,8 +352,8 @@ function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
               <p className="mt-0.5 font-serif text-base leading-snug">
                 {published ? t("taskTitle") : t("previousTitle")}
               </p>
-              <p className="ui-meta mt-1 flex items-center gap-1.5 text-[0.6875rem] text-eau">
-                <span aria-hidden="true" className="size-1.5 rounded-full bg-eau" />
+              <p className="ui-meta mt-1 flex items-center gap-1.5 text-[0.6875rem] text-tech">
+                <span aria-hidden="true" className="size-1.5 rounded-full bg-tech" />
                 {published ? t("taskState") : t("previousState")}
               </p>
               <p className="mt-2 font-serif text-[0.8125rem] leading-snug text-fg-2">
@@ -379,11 +379,10 @@ function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: 
       />
       <div className="relative rounded-xl border border-hairline-strong bg-block p-3.5">
         <p className="flex items-center gap-2">
-          <Emblem className="size-5" />
-          <span className="text-sm font-medium text-foreground">{t("hub.name")}</span>
+          <DiaphaneLogo format="compact" title={t("hub.name")} className="h-[1.0625rem] w-auto" />
           <span
             key={kind}
-            className="ui-meta whitespace-nowrap rounded-full border border-hairline px-2 py-px text-eau motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
+            className="ui-meta whitespace-nowrap rounded-full border border-hairline px-2 py-px text-tech motion-safe:animate-in motion-safe:fade-in motion-safe:duration-300"
           >
             {t(`stage.phase_${kind}`)}
           </span>
@@ -403,7 +402,7 @@ function Hub({ step, knobLevel, kind }: { step: number; knobLevel: Level; kind: 
               <span className="flex-1 text-fg-2">
                 {t(kind === "docs" ? "hub.reference" : "hub.taskWithReference")}
               </span>
-              <span aria-hidden="true" className="flex gap-1.5 text-eau">
+              <span aria-hidden="true" className="flex gap-1.5 text-tech">
                 {kind === "docs" ? (
                   DOC_SOURCES.map(({ key, icon: Icon }) => (
                     <Icon key={key} className="size-3" strokeWidth={2.25} />
@@ -487,7 +486,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
               }`}
               style={{ left: `${4 + i * 25}%`, transform: step === 0 ? undefined : `translateX(${-i * 110}%) scale(0.75)` }}
             >
-              <Icon className="size-3 text-eau" strokeWidth={2.25} />
+              <Icon className="size-3 text-tech" strokeWidth={2.25} />
               <span className={`${LINE} w-[90%]`} />
               <span className={`${LINE} w-[70%]`} />
               <span className={`${LINE} w-[80%]`} />
@@ -497,7 +496,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
             <span className="ui-meta truncate text-[0.625rem] text-fg-2">{t("hub.reference")}</span>
             {[...DOC_SOURCES, DOC_SOURCES[0]].map(({ key, icon: Icon }, i) => (
               <span key={`${key}-${i}`} className="flex items-center gap-1.5">
-                <Icon className="size-2.5 shrink-0 text-eau" strokeWidth={2.25} />
+                <Icon className="size-2.5 shrink-0 text-tech" strokeWidth={2.25} />
                 <span className={LINE} style={{ width: `${[80, 64, 90, 52][i]}%` }} />
               </span>
             ))}
@@ -516,7 +515,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
         <>
           {/* The ticket as the board has it, with the reference document as context. */}
           <div className={`${CARD} top-[10%] left-[4%] flex h-[80%] w-[44%] flex-col p-2 ${fade(step >= 0)}`}>
-            <span className="ui-meta flex items-center gap-1 text-[0.625rem] text-eau">
+            <span className="ui-meta flex items-center gap-1 text-[0.625rem] text-tech">
               <SquareKanban className="size-2.5" strokeWidth={2.25} />
               {t("stage.ticketMeta")}
             </span>
@@ -524,9 +523,9 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
               {t("stage.ticketTitle")}
             </span>
             <span
-              className={`mt-auto flex items-center gap-1 rounded-[2px] border border-dashed border-eau-line px-1.5 py-0.5 text-[0.625rem] text-fg-2 transition-opacity duration-700 ${fade(step >= 1)}`}
+              className={`mt-auto flex items-center gap-1 rounded-[2px] border border-dashed border-tech-line px-1.5 py-0.5 text-[0.625rem] text-fg-2 transition-opacity duration-700 ${fade(step >= 1)}`}
             >
-              <NotebookText className="size-2.5 shrink-0 text-eau" strokeWidth={2.25} />
+              <NotebookText className="size-2.5 shrink-0 text-tech" strokeWidth={2.25} />
               <span className="truncate">{t("hub.reference")}</span>
             </span>
           </div>
@@ -541,7 +540,7 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
   );
 }
 
-// What the client will read, on paper; the approval rings it in pousse.
+// What the client will read, on paper; the approval sets a Cobalt block behind it.
 function Sheet({
   show,
   approved,
@@ -560,7 +559,7 @@ function Sheet({
       data-theme="lait"
       className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-[3px] bg-background p-2 text-foreground transition-[opacity,transform,box-shadow] duration-700 ease-out-quiet ${
         show ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0"
-      } ${approved ? "shadow-[3px_3px_0_0_#aff9c2]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
+      } ${approved ? "shadow-[3px_3px_0_0_var(--brand-cobalt)]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
     >
       <span className="ui-meta block truncate text-[0.625rem] text-fg-3">{label}</span>
       <span className="line-clamp-2 block font-serif text-[0.8125rem] leading-tight">{title}</span>
@@ -575,7 +574,7 @@ function HubStep({ n, lit, children }: { n: number; lit: boolean; children: Reac
       <span
         className={`flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border font-mono text-[0.625rem] transition-colors duration-500 ${
           lit
-            ? "border-eau-line text-eau"
+            ? "border-tech-line text-tech"
             : "border-hairline-strong text-fg-3"
         }`}
       >

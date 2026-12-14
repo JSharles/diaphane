@@ -14,7 +14,7 @@ export function Hero() {
       {/* The promise, centred and given room; the mechanism below it. */}
       <div className="flex max-w-5xl flex-col items-center text-center">
         <p className="ui-meta mb-3 flex items-center gap-2 text-fg-2">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-pousse" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-client" />
           {tBeta("badge")}
         </p>
         {/* voice-display (DESIGN.md § 4): Spectral 300, the landing only. */}

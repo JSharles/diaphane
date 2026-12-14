@@ -6,8 +6,21 @@
    under [data-theme="lait"], and the shadcn variables read them, so a
    component written once renders in either material. Since 2026-12-12 the
    palette is "papier de nuit": warm graphite paper with grain, near-black
-   blocks, paper-coloured text, and the mark's two lights (eau, pousse) as
-   the only hues, in small touches. */
+   blocks, paper-coloured text. Since 2026-12-14 the brand colour is Cobalt,
+   with a pale Brume (the "d à bandes" mark, DESIGN.md § 1): Cobalt is a
+   fill on dark grounds, never a text, a line or an icon there. */
+
+/* Brand constants: identical in both themes. */
+:root {
+  --brand-cobalt: #1944f4;
+  --brand-cobalt-2: #2a52f5;
+  --brand-brume: #d7e1fb;
+  --brand-anthracite: #161617;
+  --brand-lait: #f0efeb;
+  --brand-bloc: #0d0d0e;
+  --brand-surface: #2a2a2d;
+}
+
 :root {
   --radius: 0.5rem;
 
@@ -26,19 +39,16 @@
   --text-2: #b4b2ac;
   --text-3: #8c8a85;
   --text-disabled: rgba(240, 239, 235, 0.38);
-  /* Two lights, taken from the mark, same lightness. Eau = what comes from
-     the tech side (sources, machine, links, focus). Pousse = what the
-     client reads (approved, published, success). Touches only: a dot, a
-     band, a line; never a two-colour fill (the diptych lives in the mark). */
-  --eau: #aaeeff;
-  --pousse: #aff9c2;
-  --eau-veil: rgba(170, 238, 255, 0.08);
-  --eau-line: rgba(170, 238, 255, 0.3);
-  --pousse-veil: rgba(175, 249, 194, 0.08);
-  --pousse-line: rgba(175, 249, 194, 0.3);
-  /* The machine register: small monospace, eau dimmed. */
-  --machine: #9ec4d8;
-  --machine-dim: #2b3a42;
+  /* The technical side: links, focus, step labels, technical text. Brume
+     on dark (Cobalt would die on Anthracite, 2.7:1). */
+  --tech: #d7e1fb;
+  --tech-veil: rgba(215, 225, 251, 0.08);
+  --tech-line: rgba(215, 225, 251, 0.3);
+  /* The client side on dark: Lait (a Cobalt dot on Anthracite breaks rule 2). */
+  --client: #f0efeb;
+  /* The machine register: small monospace, Brume. */
+  --machine: #d7e1fb;
+  --machine-dim: #3d3f45;
   /* The pane: floating layers only. */
   --pane: rgba(240, 239, 235, 0.05);
   --pane-line: rgba(240, 239, 235, 0.14);
@@ -47,13 +57,17 @@
   --overlay: rgba(13, 13, 14, 0.66);
   /* Studio light: one soft source falling from the top of the page. */
   --light: rgba(240, 239, 235, 0.08);
-  --bloom: 0 0 24px rgba(240, 239, 235, 0.1);
-  --ring-color: rgba(170, 238, 255, 0.75);
-  --action: #f0efeb;
-  --action-secondary: #9ec4d8;
-  --action-hover: #ffffff;
-  --action-active: #e2e0da;
-  --on-action: #1d1d1f;
+  --ring-color: rgba(215, 225, 251, 0.75);
+  /* Primary action: a Cobalt fill with a Lait label, in both themes. */
+  --action: #1944f4;
+  --action-secondary: #d7e1fb;
+  --action-hover: #3358f6;
+  --action-active: #1236c8;
+  --on-action: #f0efeb;
+  /* Selection / current item on dark: Brume veil, Brume 3px mark, Lait text. */
+  --selection-bg: rgba(215, 225, 251, 0.1);
+  --selection-fg: #f0efeb;
+  --selection-mark: #d7e1fb;
   --success: #aff9c2;
   --success-bg: rgba(175, 249, 194, 0.1);
   --warning: #f2d29b;
@@ -65,12 +79,11 @@
   --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --studio: radial-gradient(90% 55% at 50% -8%, rgba(240, 239, 235, 0.06), transparent 70%);
-  /* The mark: two halves of clear water, blue above the ray, green below,
-     same lightness (OKLCH L 0.94). Only on a dark ground. */
   /* Cards are near-black blocks, darker than the ground. */
   --card-surface: var(--block);
-  --emblem-top: #aaeeff;
-  --emblem-bottom: #aff9c2;
+  /* The mark on a dark ground: one colour, Lait (rule 1). */
+  --emblem-top: #f0efeb;
+  --emblem-bottom: #f0efeb;
 }
 
 
@@ -88,13 +101,12 @@
   --text-2: #4e4c48;
   --text-3: #65635e;
   --text-disabled: rgba(29, 29, 31, 0.38);
-  /* On paper the two lights go deep to stay readable. */
-  --eau: #1d6a8f;
-  --pousse: #1e7448;
-  --eau-veil: rgba(29, 106, 143, 0.08);
-  --eau-line: rgba(29, 106, 143, 0.3);
-  --pousse-veil: rgba(30, 116, 72, 0.08);
-  --pousse-line: rgba(30, 116, 72, 0.3);
+  /* On paper the technical side is Cobalt (5.75:1), and so is the client
+     side's dot. */
+  --tech: #1944f4;
+  --tech-veil: rgba(25, 68, 244, 0.06);
+  --tech-line: rgba(25, 68, 244, 0.3);
+  --client: #1944f4;
   /* No machine in Lait: the client never sees the source. Kept readable
      so a stray monospace fails visibly rather than vanishing. */
   --machine: #4e4c48;
@@ -105,13 +117,16 @@
   --pane-shadow: 0 0 0 1px rgba(29, 29, 31, 0.07), 0 28px 70px rgba(29, 29, 31, 0.1);
   --overlay: rgba(240, 239, 235, 0.7);
   --light: rgba(255, 255, 255, 0.85);
-  --bloom: none;
-  --ring-color: rgba(29, 106, 143, 0.6);
-  --action: #1d1d1f;
-  --action-secondary: #4e4c48;
-  --action-hover: #000000;
-  --action-active: #2a2a2d;
+  --ring-color: rgba(25, 68, 244, 0.6);
+  --action: #1944f4;
+  --action-secondary: #1944f4;
+  --action-hover: #3358f6;
+  --action-active: #1236c8;
   --on-action: #f0efeb;
+  /* Selection on paper: Brume with a Cobalt cue, never Brume alone (rule 3). */
+  --selection-bg: #d7e1fb;
+  --selection-fg: #1944f4;
+  --selection-mark: #1944f4;
   --success: #1e7448;
   --success-bg: rgba(30, 116, 72, 0.1);
   --warning: #8a5e0e;
@@ -122,11 +137,12 @@
   --grain-light: none;
   --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --studio: none;
-  /* The pale halves vanish on Lait: the mark turns to ink, one colour. */
   /* On paper, cards stay light sheets. */
   --card-surface: var(--surface-1);
-  --emblem-top: var(--text);
-  --emblem-bottom: var(--text);
+  /* The mark on paper: two colours, Cobalt above (the technique),
+     Anthracite below (what the client reads). */
+  --emblem-top: #1944f4;
+  --emblem-bottom: #161617;
   color-scheme: light;
 }
 
@@ -179,12 +195,18 @@
   /* Material tokens, usable directly: bg-surface-2, text-fg-3, border-hairline… */
   --color-ground: var(--ground);
   --color-block: var(--block);
-  --color-eau: var(--eau);
-  --color-pousse: var(--pousse);
-  --color-eau-veil: var(--eau-veil);
-  --color-eau-line: var(--eau-line);
-  --color-pousse-veil: var(--pousse-veil);
-  --color-pousse-line: var(--pousse-line);
+  --color-cobalt: var(--brand-cobalt);
+  --color-cobalt-2: var(--brand-cobalt-2);
+  --color-brume: var(--brand-brume);
+  --color-anthracite: var(--brand-anthracite);
+  --color-lait: var(--brand-lait);
+  --color-tech: var(--tech);
+  --color-tech-veil: var(--tech-veil);
+  --color-tech-line: var(--tech-line);
+  --color-client: var(--client);
+  --color-selection: var(--selection-bg);
+  --color-selection-fg: var(--selection-fg);
+  --color-selection-mark: var(--selection-mark);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -290,16 +312,11 @@
   color: var(--machine);
 }
 
-/* What the client reads carries no machine register (DESIGN.md § 1, rule 5):
+/* What the client reads carries no machine register (DESIGN.md § 2, rule 7):
    inside a client reading surface the monospace falls back to Plex Sans. */
 [data-reader="client"] {
   --font-machine: var(--font-ui);
   --font-mono: var(--font-ui);
-}
-
-/* The only glow: the primary button's hover. Never permanent. */
-@utility bloom {
-  box-shadow: var(--bloom);
 }
 
 /* The pane: the frosted wall between the source and what is readable.
@@ -311,51 +328,6 @@
   background-image: var(--grain-light), var(--grain-deep), var(--studio);
   background-repeat: repeat, repeat, no-repeat;
   background-size: 220px, 220px, 100% 900px;
-}
-
-/* The brand edge: a near-black button whose 1px border is a conic gradient
-   of the logo's two lights, turning. The whole ring stays lit at a low,
-   even level; eau and pousse alternate with small differences, so it reads
-   as a faint shimmer rather than a light running round a dark ring. Still at
-   rest; it turns and the whole ring brightens only on hover or focus. Static under reduced motion. */
-@property --brand-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@property --brand-a {
-  syntax: "<number>";
-  initial-value: 1;
-  inherits: false;
-}
-@keyframes brand-turn {
-  to { --brand-angle: 360deg; }
-}
-@utility brand-border {
-  --brand-fill: #101214;
-  --brand-a: 1;
-  border-color: transparent;
-  background:
-    linear-gradient(var(--brand-fill), var(--brand-fill)) padding-box,
-    conic-gradient(
-      from var(--brand-angle),
-      rgb(170 238 255 / calc(var(--brand-a) * 0.3)),
-      rgb(175 249 194 / calc(var(--brand-a) * 0.2)) 17%,
-      rgb(170 238 255 / calc(var(--brand-a) * 0.24)) 33%,
-      rgb(175 249 194 / calc(var(--brand-a) * 0.3)) 50%,
-      rgb(170 238 255 / calc(var(--brand-a) * 0.2)) 67%,
-      rgb(175 249 194 / calc(var(--brand-a) * 0.25)) 83%,
-      rgb(170 238 255 / calc(var(--brand-a) * 0.3))
-    ) border-box;
-  animation: brand-turn 3s linear infinite paused;
-  transition: --brand-a 300ms ease-out;
-  &:hover,
-  &:focus-visible {
-    animation-play-state: running;
-    --brand-fill: #15171a;
-    --brand-a: 2.6;
-  }
-  @media (prefers-reduced-motion: reduce) { animation: none; }
 }
 
 @utility pane {

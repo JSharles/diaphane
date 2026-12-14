@@ -41,9 +41,9 @@ function StateBanner({ projectId }: { projectId: string }) {
       ) : priority === "needs_action" ? (
         <CircleDot className="mt-0.5 size-5 text-fg-2" />
       ) : priority === "processing" ? (
-        <LoaderCircle className="mt-0.5 size-5 animate-spin text-primary motion-reduce:animate-none" />
+        <LoaderCircle className="mt-0.5 size-5 animate-spin text-tech motion-reduce:animate-none" />
       ) : (
-        <CheckCircle2 className="mt-0.5 size-5 text-primary" />
+        <CheckCircle2 className="mt-0.5 size-5 text-tech" />
       )}
       <div>
         <p aria-live="polite" className="font-medium">
@@ -72,7 +72,7 @@ function StateBanner({ projectId }: { projectId: string }) {
           <p className="mt-2 text-sm">
             <Link
               href={`/projects/${projectId}/documentation/sources`}
-              className="inline-flex items-center gap-1.5 rounded-md text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1.5 rounded-md text-tech underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <FileWarning className="size-4" />
               {t("failedAction")}

@@ -72,7 +72,7 @@ export default function SourceDocumentPage({
       <article className="overflow-hidden rounded-xl border border-border bg-card">
         <header className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex min-w-0 gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-tech-veil text-tech">
               <FileText className="size-5" />
             </div>
             <div className="min-w-0">

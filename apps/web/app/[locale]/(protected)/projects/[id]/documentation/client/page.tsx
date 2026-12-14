@@ -38,7 +38,7 @@ export default function ClientStepPage({
         <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {published ? (
             <>
-              <CheckCircle2 className="size-4 shrink-0 text-primary" />
+              <CheckCircle2 className="size-4 shrink-0 text-tech" />
               {current?.publishedAt
                 ? t("liveSince", {
                     date: format.dateTime(new Date(current.publishedAt), {

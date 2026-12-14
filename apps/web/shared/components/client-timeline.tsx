@@ -88,7 +88,7 @@ export function ClientTimeline({
           state={state}
           className={cn(
             "static block transition-colors",
-            !isCurrent && "hover:border-primary",
+            !isCurrent && "hover:border-tech",
           )}
         />
         <span className="sr-only">

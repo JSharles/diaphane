@@ -2,8 +2,8 @@ import { useTranslations } from "next-intl";
 
 // The sequence is the information, so each step carries its number and
 // nothing else in front of it. The steps sit in a near-black block; the
-// numbers take eau, except the last step, sharing with the client, which
-// takes the client side's light, pousse.
+// numbers take the tech side's colour, except the last step, sharing with the client, which
+// takes the client side's colour.
 const STEPS = ["connect", "context", "invite"] as const;
 
 export function HowItWorksSection() {
@@ -31,7 +31,7 @@ export function HowItWorksSection() {
               className="grid gap-2 border-b border-hairline py-7 last:border-b-0 sm:grid-cols-[6rem_1fr] sm:gap-6"
             >
               <p
-                className={`ui-meta ${index === STEPS.length - 1 ? "text-pousse" : "text-eau"}`}
+                className={`ui-meta ${index === STEPS.length - 1 ? "text-client" : "text-tech"}`}
               >
                 {t("stepLabel", { number: index + 1 })}
               </p>

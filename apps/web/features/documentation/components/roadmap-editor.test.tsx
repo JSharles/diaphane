@@ -330,7 +330,7 @@ describe("RoadmapEditor", () => {
     await user.click(screen.getByText("addStep"));
     await user.click(screen.getByRole("menuitem", { name: "addBlankStep" }));
 
-    expect(container.querySelectorAll("ol .bg-primary")).toHaveLength(0);
+    expect(container.querySelectorAll("ol .bg-tech")).toHaveLength(0);
   });
 
   // "Développement" is one word for three months. Naming what sits inside it is
@@ -460,7 +460,7 @@ describe("the roadmap's markers", () => {
       />,
     );
 
-    expect(container.querySelectorAll("ol .bg-primary")).toHaveLength(1);
+    expect(container.querySelectorAll("ol .bg-tech")).toHaveLength(1);
     expect(container.querySelectorAll("ol .bg-muted-foreground")).toHaveLength(1);
     const current = screen.getByRole("button", { name: "clearPosition" });
     expect(within(current).getByText("clearPosition")).toBeInTheDocument();

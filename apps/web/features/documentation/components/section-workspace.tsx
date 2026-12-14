@@ -42,13 +42,13 @@ function TabMark({ state }: { state: ReturnType<typeof stateOf> }) {
     );
   }
   if (state === "awaiting") {
-    return <span className="ml-2 size-2 shrink-0 rounded-full bg-primary" />;
+    return <span className="ml-2 size-2 shrink-0 rounded-full bg-tech" />;
   }
   return null;
 }
 
 const STATE_TONE: Record<ReturnType<typeof stateOf>, string> = {
-  awaiting: "bg-primary/15 text-primary",
+  awaiting: "bg-tech-veil text-tech",
   composing: "bg-muted text-muted-foreground",
   stale: "bg-muted text-muted-foreground",
   never: "bg-muted text-muted-foreground",

@@ -21,10 +21,10 @@ const buttonVariants = cva(
         marketing: "marketing-action",
       },
       variant: {
-        // Primary: the warm white on ink; the bloom is the page's only glow
-        // and lives on this hover alone, never at rest.
+        // Primary: a Cobalt fill with a Lait label, in both themes. One
+        // colour, no glow, no gradient.
         default:
-          "bg-primary text-primary-foreground hover:bg-action-hover hover:bloom active:bg-action-active",
+          "bg-primary text-primary-foreground hover:bg-action-hover active:bg-action-active",
         // Destructive: no red fill, ever. Red text on a hairline, the tinted
         // ground only on hover.
         destructive:
@@ -35,12 +35,6 @@ const buttonVariants = cva(
           "border border-hairline bg-surface-2 text-fg hover:border-hairline-strong hover:bg-surface-3 active:bg-surface-3",
         secondary:
           "border border-hairline bg-surface-2 text-fg hover:border-hairline-strong hover:bg-surface-3 active:bg-surface-3",
-        // Brand: for the few actions that matter most (join the beta).
-        // Near-black with a fine edge where eau and pousse turn slowly
-        // around the button (globals.css brand-border). No glow: it spilt
-        // out of the nav (Jean-Charles, 2026-12-12).
-        brand:
-          "brand-border text-eau",
         ghost: "text-fg-2 hover:bg-surface-1 hover:text-fg active:bg-surface-2",
         link: "text-fg underline-offset-4 hover:underline",
       },

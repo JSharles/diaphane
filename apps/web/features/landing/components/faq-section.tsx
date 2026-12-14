@@ -18,7 +18,7 @@ export function FaqSection() {
         <div className="flex flex-col gap-10">
           {GROUPS.map((group) => (
             <div key={group.labelKey} className="flex flex-col gap-2">
-              <h3 className="text-[0.9375rem] font-medium text-eau">
+              <h3 className="text-[0.9375rem] font-medium text-tech">
                 {t(group.labelKey)}
               </h3>
               <div className="flex flex-col divide-y divide-hairline">
@@ -28,9 +28,9 @@ export function FaqSection() {
 
                   return (
                     <details key={questionKey} className="group py-5">
-                      <summary className="group/summary flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-base font-medium transition-colors marker:content-none group-open:text-eau focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
+                      <summary className="group/summary flex cursor-pointer list-none items-center justify-between gap-4 rounded-sm text-base font-medium transition-colors marker:content-none group-open:text-tech focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none">
                         {t(questionKey)}
-                        <ChevronDown className="size-5 shrink-0 text-fg-3 transition-[color,transform] duration-fast group-open:rotate-180 group-open:text-eau group-hover/summary:text-eau" />
+                        <ChevronDown className="size-5 shrink-0 text-fg-3 transition-[color,transform] duration-fast group-open:rotate-180 group-open:text-tech group-hover/summary:text-tech" />
                       </summary>
                       <p className="pt-3 text-[0.9375rem] leading-relaxed text-fg-2">
                         {t(answerKey)}

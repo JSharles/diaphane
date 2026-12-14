@@ -11,7 +11,7 @@ export function ClosingBand() {
       <div className="mx-auto flex max-w-6xl flex-col items-center rounded-[1.375rem] bg-block px-6 py-16 sm:py-20">
         {/* The same badge line as the hero: the page opens and closes on it. */}
         <p className="ui-meta mb-6 flex items-center gap-2 text-fg-2">
-          <span aria-hidden="true" className="size-1.5 rounded-full bg-pousse" />
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-client" />
           {tBeta("badge")}
         </p>
         <h2 className="max-w-2xl text-balance font-serif text-3xl leading-tight font-normal sm:text-[2.5rem]">

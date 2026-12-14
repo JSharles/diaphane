@@ -113,7 +113,7 @@ describe("SectionWorkspace", () => {
 
     // Said for a screen reader, never drawn as a chip beside the name.
     expect(tab).toHaveAccessibleName(/state_awaiting/);
-    expect(tab.querySelector(".bg-primary")).not.toBeNull();
+    expect(tab.querySelector(".bg-tech")).not.toBeNull();
   });
 
   it("spells the state out in the panel, where there is room", () => {
@@ -122,7 +122,7 @@ describe("SectionWorkspace", () => {
     render(<SectionWorkspace projectId="project-1" />);
 
     expect(
-      screen.getByRole("tabpanel").querySelector(".bg-primary\\/15"),
+      screen.getByRole("tabpanel").querySelector(".bg-tech-veil"),
     ).not.toBeNull();
   });
 

@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Emblem } from "@/shared/components/emblem";
+import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 import { Menu } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/components/ui/button";
@@ -25,8 +25,7 @@ export function NavBar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center rounded-2xl border border-hairline bg-block/90 p-2 backdrop-blur-sm">
         <div className="flex w-full items-center justify-between gap-6 px-4">
           <Link href="/" className="flex items-center gap-2 text-foreground">
-            <Emblem />
-            <span className="text-base font-medium">Diaphane</span>
+            <DiaphaneLogo format="compact" className="h-5 w-auto" />
           </Link>
 
           <nav className="hidden items-center gap-7 text-[0.9375rem] text-fg-2 md:flex">
@@ -64,7 +63,6 @@ export function NavBar() {
             </Link>
             <Button
               asChild
-              variant="brand"
               size="lg"
               typography="marketing"
               className="hidden rounded-sm md:inline-flex"
@@ -132,7 +130,6 @@ export function NavBar() {
                   <SheetClose asChild>
                     <Button
                       asChild
-                      variant="brand"
                       size="lg"
                       typography="marketing"
                       className="w-full"

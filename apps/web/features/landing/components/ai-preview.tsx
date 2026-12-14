@@ -6,13 +6,13 @@ const LABEL = "ui-meta text-fg-3";
 
 // One worked example: a board ticket, then what the client reads. Two panels
 // set in a near-black block cut into the page; the caption is the AI's work,
-// so it takes the tech side's light, eau.
+// so it takes the tech side's colour.
 export function AiPreview() {
   const t = useTranslations("Landing.features.preview");
 
   return (
     <div className="flex flex-col gap-4 rounded-[1.375rem] bg-block p-5 sm:p-8">
-      <span className="ui-meta w-fit text-eau">
+      <span className="ui-meta w-fit text-tech">
         {t("badge")}
       </span>
 
@@ -31,7 +31,7 @@ export function AiPreview() {
         </div>
 
         <ArrowRight
-          className="mx-auto size-5 rotate-90 text-primary lg:rotate-0"
+          className="mx-auto size-5 rotate-90 text-tech lg:rotate-0"
           aria-hidden="true"
         />
 
