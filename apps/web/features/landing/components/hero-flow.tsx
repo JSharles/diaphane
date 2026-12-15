@@ -320,9 +320,7 @@ function RightPanel({ kind, published }: { kind: Kind; published: boolean }) {
         data-theme="lait"
         data-output={kind}
         data-active={published}
-        className={`rounded-xl bg-background p-4 text-foreground transition-[box-shadow] duration-500 ease-out-quiet ${
-          published ? "shadow-[5px_5px_0_-1px_var(--brand-cobalt)]" : "shadow-[5px_5px_0_-1px_#0d0d0e]"
-        }`}
+        className="rounded-xl bg-background p-4 text-foreground"
       >
         {kind === "docs" ? (
           <>
@@ -540,7 +538,8 @@ function Stage({ kind, step, knobLevel }: { kind: Kind; step: number; knobLevel:
   );
 }
 
-// What the client will read, on paper; the approval sets a Cobalt block behind it.
+// What the client will read, on paper. No offset block behind it (unslop
+// pass, 2026-12-15): the approval shows in the hub step, not as a shadow.
 function Sheet({
   show,
   approved,
@@ -557,9 +556,10 @@ function Sheet({
   return (
     <div
       data-theme="lait"
-      className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-[3px] bg-background p-2 text-foreground transition-[opacity,transform,box-shadow] duration-700 ease-out-quiet ${
+      data-approved={approved}
+      className={`absolute top-[10%] right-[4%] h-[80%] w-[46%] rounded-[3px] bg-background p-2 text-foreground transition-[opacity,transform] duration-700 ease-out-quiet ${
         show ? "translate-x-0 opacity-100" : "translate-x-3 opacity-0"
-      } ${approved ? "shadow-[3px_3px_0_0_var(--brand-cobalt)]" : "shadow-[3px_3px_0_0_#0d0d0e]"}`}
+      }`}
     >
       <span className="ui-meta block truncate text-[0.625rem] text-fg-3">{label}</span>
       <span className="line-clamp-2 block font-serif text-[0.8125rem] leading-tight">{title}</span>

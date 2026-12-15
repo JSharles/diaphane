@@ -369,6 +369,14 @@
 
 /* The pane: the frosted wall between the source and what is readable.
    Floating layers and the landing hero only, one per screen. */
+/* In the app, the light theme is plain paper: no grain (unslop pass,
+   2026-12-15: the dark fibre greyed the Lait). The dark theme keeps its grain. */
+[data-theme="lait"] [data-shell],
+[data-theme="lait"][data-shell] {
+  --grain-light: none;
+  --grain-deep: none;
+}
+
 /* The paper ground: the theme's ground colour with its grain and studio light.
    Used where a wrapper paints its own background (app shell, client mirror). */
 @utility paper-ground {

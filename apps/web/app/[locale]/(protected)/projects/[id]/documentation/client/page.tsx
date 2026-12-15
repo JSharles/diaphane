@@ -62,10 +62,11 @@ export default function ClientStepPage({
         )}
       </div>
 
-      {/* The mirror renders in Lait, the client's material: what the
-          developer sees here is what the client sees, ground included. */}
+      {/* The mirror: the client's surface in a quiet hairline frame. Same
+          theme as the rest of the app since 2026-12-15, and no extra sheet
+          (unslop: one level of nesting less). */}
       {published ? (
-        <div data-theme="lait" data-reader="client" className="rounded-lg paper-ground p-4 text-foreground sm:p-5">
+        <div data-reader="client" className="rounded-xl border border-hairline p-4 text-foreground sm:p-5">
           <p className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
             <Eye className="size-3.5 shrink-0" />
             {t("throughTheirEyes")}

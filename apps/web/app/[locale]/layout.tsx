@@ -66,6 +66,8 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
+      // next-themes writes data-theme before hydration.
+      suppressHydrationWarning
       className={`${voice.variable} ${ui.variable} ${machine.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

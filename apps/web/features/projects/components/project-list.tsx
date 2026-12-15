@@ -115,10 +115,7 @@ export function ProjectList() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        {/* h1, not h2 (impeccable polish pass, 2026-08-10): this is the
-            page's actual subject — WelcomeCard's greeting above it is
-            deliberately not a heading, so there's nothing this needs to
-            nest under. */}
+        {/* h1: the page's subject, and its only title (no greeting above). */}
         <h1 className="font-serif text-3xl leading-[1.15] font-normal">{t("title")}</h1>
         {/* Only once there is a list: on an empty page the empty state's
             own button is the one action, not a second copy of it. */}

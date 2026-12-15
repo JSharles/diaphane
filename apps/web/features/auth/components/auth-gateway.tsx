@@ -34,26 +34,33 @@ export function AuthGateway() {
   return (
     <div className="flex w-full flex-col gap-4">
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium">{t("prompt")}</p>
-        <div className="flex gap-2">
-          <Button
-            type="button"
-            variant={kind === "developer" ? "default" : "outline"}
-            aria-pressed={kind === "developer"}
-            className="flex-1"
-            onClick={() => setKind("developer")}
-          >
-            {t("developer")}
-          </Button>
-          <Button
-            type="button"
-            variant={kind === "client" ? "default" : "outline"}
-            aria-pressed={kind === "client"}
-            className="flex-1"
-            onClick={() => setKind("client")}
-          >
-            {t("client")}
-          </Button>
+        <p className="text-sm text-fg-2">{t("prompt")}</p>
+        {/* Two stacked choices, each saying how it signs in (unslop pass,
+            2026-12-15): two identical grey buttons gave no reason to pick
+            one. The hint is read through aria-describedby, so the button's
+            name stays the role alone. */}
+        <div className="flex flex-col gap-2">
+          {(["developer", "client"] as const).map((option) => (
+            <Button
+              key={option}
+              type="button"
+              size="lg"
+              // The chosen role is a hairline in the accent, not a second
+              // filled button: the one Cobalt fill is the action below.
+              variant="outline"
+              aria-pressed={kind === option}
+              aria-describedby={`auth-hint-${option}`}
+              className={cn("w-full justify-between", kind === option && "border-tech hover:border-tech")}
+              onClick={() => setKind(option)}
+            >
+              {t(option)}
+              <span aria-hidden="true" className="font-normal opacity-75">
+                {t(`${option}Hint`)}
+              </span>
+            </Button>
+          ))}
+          <span id="auth-hint-developer" className="sr-only">{t("developerHint")}</span>
+          <span id="auth-hint-client" className="sr-only">{t("clientHint")}</span>
         </div>
       </div>
       <div

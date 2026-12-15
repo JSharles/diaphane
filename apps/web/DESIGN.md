@@ -83,6 +83,12 @@ motion:
 > a lowercase **d cut into bands** as the mark, **Cobalt** `#1944F4` as the brand colour and
 > **Brume** `#D7E1FB` as its pale companion. The eau / pousse lights are retired (pousse survives
 > only as the success colour).
+> **App themes (2026-12-15).** The connected app no longer splits developer (Graphite) and client
+> (Lait): everyone gets one theme, **Lait by default**, with **Graphite as the dark mode** (light, dark
+> or system, from the account menu; next-themes on `<html data-theme>`). The light app shell has no
+> grain. The developer's mirror of the client view is a hairline frame, not a second sheet. Landing
+> sections keep their own `data-theme` and never follow the choice. No offset "block" shadows behind
+> cards.
 > The earlier "Encre / Lait v2" direction (navy ink ground, amber light, no hue accent, glass nav)
 > is **retired**; see § 11. If you read "Encre" in a code comment, it is the old name of the
 > dark theme: read it as Graphite.

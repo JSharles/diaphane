@@ -259,9 +259,11 @@
       "errorGeneric": "Une erreur est survenue lors de la connexion à GitHub. Merci de réessayer."
     },
     "AuthGateway": {
-      "prompt": "Je suis...",
+      "prompt": "Je suis…",
       "developer": "Développeur",
-      "client": "Client"
+      "developerHint": "avec GitHub",
+      "client": "Client",
+      "clientHint": "avec votre invitation"
     }
   },
   "Home": {
@@ -632,7 +634,7 @@
     "InvitationsList": {
       "empty": "Aucune invitation pour le moment",
       "copyLink": "Copier le lien",
-      "copied": "Copié !",
+      "copied": "Copié",
       "cancel": "Annuler",
       "cancelling": "Annulation…",
       "resend": "Renvoyer",
@@ -792,7 +794,11 @@
   },
   "TopNav": {
     "profile": "Profil",
-    "logout": "Se déconnecter"
+    "logout": "Se déconnecter",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Comme le système"
   },
   "Toasts": {
     "loggedOut": "Déconnecté",

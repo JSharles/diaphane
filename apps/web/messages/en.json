@@ -259,9 +259,11 @@
       "errorGeneric": "Something went wrong connecting to GitHub. Please try again."
     },
     "AuthGateway": {
-      "prompt": "I am a...",
+      "prompt": "I am a…",
       "developer": "Developer",
-      "client": "Client"
+      "developerHint": "with GitHub",
+      "client": "Client",
+      "clientHint": "with your invitation"
     }
   },
   "Home": {
@@ -792,7 +794,11 @@
   },
   "TopNav": {
     "profile": "Profile",
-    "logout": "Log out"
+    "logout": "Log out",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Match system"
   },
   "Toasts": {
     "loggedOut": "Logged out",

@@ -49,9 +49,13 @@ function StateBanner({ projectId }: { projectId: string }) {
         <p aria-live="polite" className="font-medium">
           {t(`priority_${priority}`)}
         </p>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {t(`visibility_${state?.clientVisibility ?? "nothing_published"}`)}
-        </p>
+        {/* Not when it repeats the line above ("lit la version à jour" /
+            "voit la version à jour"). */}
+        {!(priority === "published" && state?.clientVisibility === "current_version_visible") && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            {t(`visibility_${state?.clientVisibility ?? "nothing_published"}`)}
+          </p>
+        )}
         {(state?.pendingReviewCount ?? 0) > 0 && (
           <p className="mt-1 text-sm text-muted-foreground">{t("releaseAtomic")}</p>
         )}

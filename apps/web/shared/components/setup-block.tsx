@@ -55,15 +55,20 @@ export function SetupBlock({
         {feeds && (
           // One quiet line under the description, not a second bordered row:
           // what the input feeds, then its state. Wraps at 390px.
+          // The icon sits in the text's first line (inline, not a flex item),
+          // so a long label never leaves it alone on a line above.
           <p
             className={cn(
-              "mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[0.8125rem]",
+              "mt-1.5 text-[0.8125rem] leading-5",
               feeds.tone === "live" ? "text-fg" : "text-fg-3",
             )}
           >
             {Icon && (
               <Icon
-                className={cn("size-3.5 shrink-0", feeds.tone === "live" && "text-success")}
+                className={cn(
+                  "me-1.5 inline-block size-3.5 align-[-0.125rem]",
+                  feeds.tone === "live" && "text-success",
+                )}
                 aria-hidden
               />
             )}
@@ -74,7 +79,7 @@ export function SetupBlock({
               <span className="sr-only">{feeds.state}</span>
             ) : (
               <>
-                <span aria-hidden>·</span>
+                <span aria-hidden className="mx-1.5">·</span>
                 <span className={feeds.tone === "live" ? "text-success" : undefined}>
                   {feeds.state}
                 </span>
