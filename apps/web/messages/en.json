@@ -248,7 +248,8 @@
       "submitPending": "Logging in…",
       "noAccount": "No account? Ask the person managing your project to send you an invitation.",
       "emailInvalid": "Enter a valid email address",
-      "passwordRequired": "Password is required"
+      "passwordRequired": "Password is required",
+      "forgot": "Forgot your password?"
     },
     "SignupPage": {
       "title": "Sign up"
@@ -264,6 +265,30 @@
       "developerHint": "with GitHub",
       "client": "Client",
       "clientHint": "with your invitation"
+    },
+    "ForgotPassword": {
+      "title": "Forgot your password",
+      "intro": "Enter your account’s address. We will send you a link to choose a new password.",
+      "email": "Email",
+      "emailInvalid": "Enter a valid email address",
+      "submit": "Send the link",
+      "submitPending": "Sending…",
+      "sent": "If an account exists for {email}, an email is on its way with a link that works for one hour. Check your spam folder too.",
+      "backToLogin": "Back to sign in"
+    },
+    "ResetPassword": {
+      "title": "New password",
+      "password": "New password",
+      "repeat": "Confirm the password",
+      "rule": "At least {min} characters.",
+      "tooShort": "The password must be at least {min} characters.",
+      "mismatch": "The two passwords do not match.",
+      "submit": "Save the password",
+      "submitPending": "Saving…",
+      "done": "Your password is changed. You have been signed out of all your devices.",
+      "toLogin": "Sign in",
+      "invalidLink": "This link no longer works: it was already used, or it is more than an hour old.",
+      "askAgain": "Ask for a new link"
     }
   },
   "Home": {

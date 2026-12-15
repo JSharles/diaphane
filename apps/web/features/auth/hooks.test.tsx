@@ -3,13 +3,21 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { currentUserKey } from "@/shared/hooks/use-current-user";
-import { login, logout, updateProfile } from "./api";
-import { useLogin, useLogout, useUpdateProfile } from "./hooks";
+import { confirmPasswordReset, login, logout, requestPasswordReset, updateProfile } from "./api";
+import {
+  useConfirmPasswordReset,
+  useLogin,
+  useLogout,
+  useRequestPasswordReset,
+  useUpdateProfile,
+} from "./hooks";
 
 vi.mock("./api", () => ({
   login: vi.fn(),
   logout: vi.fn(),
   updateProfile: vi.fn(),
+  requestPasswordReset: vi.fn(),
+  confirmPasswordReset: vi.fn(),
 }));
 
 const push = vi.fn();
@@ -86,5 +94,29 @@ describe("auth hooks", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(queryClient.getQueryData(currentUserKey)).toEqual(updatedUser);
+  });
+
+  it("useRequestPasswordReset and useConfirmPasswordReset call the matching API", async () => {
+    vi.mocked(requestPasswordReset).mockResolvedValue(undefined);
+    vi.mocked(confirmPasswordReset).mockResolvedValue(undefined);
+    const { Wrapper } = createWrapper();
+
+    const request = renderHook(() => useRequestPasswordReset(), { wrapper: Wrapper });
+    const confirm = renderHook(() => useConfirmPasswordReset(), { wrapper: Wrapper });
+    act(() => {
+      request.result.current.mutate({ email: "client@example.com", locale: "fr" });
+      confirm.result.current.mutate({ token: "abc", password: "nouveau-mot-de-passe" });
+    });
+
+    await waitFor(() => expect(confirm.result.current.isSuccess).toBe(true));
+    await waitFor(() => expect(request.result.current.isSuccess).toBe(true));
+    expect(vi.mocked(requestPasswordReset).mock.calls[0][0]).toEqual({
+      email: "client@example.com",
+      locale: "fr",
+    });
+    expect(vi.mocked(confirmPasswordReset).mock.calls[0][0]).toEqual({
+      token: "abc",
+      password: "nouveau-mot-de-passe",
+    });
   });
 });

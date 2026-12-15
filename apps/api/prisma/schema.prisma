@@ -203,6 +203,7 @@ model User {
 
   memberships      ProjectMember[]
   sessions         Session[]
+  passwordResets   PasswordReset[]
   githubConnection GithubConnection?
   notionConnection NotionConnection?
   boardChoices     BoardConnection[]  @relation("BoardConnectionConnectedBy")
@@ -874,4 +875,22 @@ model BetaSignup {
   createdAt          DateTime  @default(now()) @map("created_at")
 
   @@map("beta_signups")
+}
+
+// A request to choose a new password (client accounts: a developer signs in
+// with GitHub and has none). Only the SHA-256 of the emailed token is kept,
+// so a leaked table cannot be used to reset anyone's password. One hour to
+// use it, once.
+model PasswordReset {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_resets")
 }

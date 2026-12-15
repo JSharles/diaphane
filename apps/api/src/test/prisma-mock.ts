@@ -52,6 +52,8 @@ const DELEGATE_NAMES = [
   'generationAttempt',
   // Landing beta signups.
   'betaSignup',
+  // Password reset requests.
+  'passwordReset',
 ] as const;
 
 type DelegateName = (typeof DELEGATE_NAMES)[number];

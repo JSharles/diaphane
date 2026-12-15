@@ -109,6 +109,13 @@ describe("LoginForm", () => {
     expect(screen.getByText("noAccount")).toBeInTheDocument();
     // No self-serve signup exists for clients — a
     // link would point somewhere wrong, so this must be plain text, not a Link.
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    // The only link on the form is the forgotten-password one.
+    expect(screen.getAllByRole("link").map((link) => link.textContent)).toEqual(["forgot"]);
+  });
+
+  it("links to the forgotten-password page", () => {
+    render(<LoginForm />);
+
+    expect(screen.getByRole("link", { name: "forgot" })).toHaveAttribute("href", "/forgot-password");
   });
 });
