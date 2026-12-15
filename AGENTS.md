@@ -77,6 +77,8 @@ To target a single app: `pnpm --filter web dev` or `pnpm --filter api dev` (or `
 
 ## Agent skills
 
+The general-purpose skills (mattpocock/skills: grilling, domain-modeling, tdd, triage…) are installed globally on the developer's machine, not in this repo. The files below configure how they behave here.
+
 ### Issue tracker
 
 Issues live in GitHub Issues on `JSharles/diaphane`, driven with the `gh` CLI. See `docs/agents/issue-tracker.md`.
