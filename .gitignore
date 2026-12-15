@@ -24,10 +24,12 @@ Thumbs.db
 # key passed inline to a CLI). Never commit.
 .claude/settings.local.json
 
-# Codex tooling — not used any more. (.agents/skills/ IS tracked: it holds the
-# skills installed via `pnpm dlx skills`, exposed to Claude Code through the
-# symlinks in .claude/skills/.)
+# Codex tooling — not used any more.
 .codex/
-# `impeccable update` also drops a Codex copy of the skill into .agents/; the
-# Claude Code copy in .claude/skills/impeccable is the one this repo uses.
-.agents/skills/impeccable/
+# General-purpose agent skills (mattpocock/skills, etc.) are installed globally
+# on the developer's machine, not in this repo. `pnpm dlx skills` and
+# `impeccable update` drop copies into .agents/ and skills-lock.json: keep
+# them out. The repo only ships the Impeccable copy in .claude/skills/, which
+# `pnpm design:check` runs.
+.agents/
+skills-lock.json
