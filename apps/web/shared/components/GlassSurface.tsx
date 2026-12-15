@@ -46,6 +46,9 @@ export interface GlassSurfaceProps {
     | 'plus-lighter';
   className?: string;
   style?: React.CSSProperties;
+  /** Diaphane addition: pin the glass to the page's own palette instead of
+   *  the OS preference. "auto" keeps the upstream behaviour. */
+  tone?: 'auto' | 'dark' | 'light';
 }
 
 const useDarkMode = () => {
@@ -85,7 +88,8 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
   yChannel = 'G',
   mixBlendMode = 'difference',
   className = '',
-  style = {}
+  style = {},
+  tone = 'auto'
 }) => {
   const uniqueId = useId().replace(/:/g, '-');
   const filterId = `glass-filter-${uniqueId}`;
@@ -101,7 +105,11 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
   const blueChannelRef = useRef<SVGFEDisplacementMapElement>(null);
   const gaussianBlurRef = useRef<SVGFEGaussianBlurElement>(null);
 
-  const isDarkMode = useDarkMode();
+  // 2026-11-28: the landing is always Encre (dark), whatever the OS says. On
+  // a Mac in light mode the surface used to pick its light variant, with a
+  // white rim and bluish shadows that drew a hard frame around the bar.
+  const osDark = useDarkMode();
+  const isDarkMode = tone === 'auto' ? osDark : tone === 'dark';
 
   const generateDisplacementMap = () => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -233,10 +241,10 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
         // 2026-09-04: the rim was a bright ring that read as a drawn border
         // rather than as an edge of glass. Both inset highlights are pulled
         // back so the bar is felt at its edge, not outlined (DESIGN.md: no
-        // halo around a container).
+        // halo around a container). 2026-11-28: pulled back once more.
         boxShadow: isDarkMode
-          ? `0 0 2px 1px color-mix(in oklch, white, transparent 88%) inset,
-             0 0 10px 4px color-mix(in oklch, white, transparent 94%) inset,
+          ? `0 0 1px 0.5px color-mix(in oklch, white, transparent 94%) inset,
+             0 0 12px 4px color-mix(in oklch, white, transparent 97%) inset,
              0px 4px 16px rgba(17, 17, 26, 0.05),
              0px 8px 24px rgba(17, 17, 26, 0.05),
              0px 16px 56px rgba(17, 17, 26, 0.05),
@@ -257,20 +265,22 @@ const GlassSurface: React.FC<GlassSurfaceProps> = ({
         if (!backdropFilterSupported) {
           return {
             ...baseStyles,
-            background: 'rgba(0, 0, 0, 0.4)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)`
+            background: 'rgba(9, 16, 28, 0.82)',
+            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+                        0 8px 32px rgba(0, 0, 0, 0.18)`
           };
         } else {
+          // 2026-11-28: Safari and Firefox land here (no SVG backdrop filter).
+          // Upstream drew a 1px white border plus two inset lines: a framed
+          // box, not a pane. No border now; a single faint top light and a
+          // soft drop shadow carry the edge.
           return {
             ...baseStyles,
-            background: 'rgba(255, 255, 255, 0.1)',
-            backdropFilter: 'blur(12px) saturate(1.8) brightness(1.2)',
-            WebkitBackdropFilter: 'blur(12px) saturate(1.8) brightness(1.2)',
-            border: '1px solid rgba(255, 255, 255, 0.2)',
-            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
-                        inset 0 -1px 0 0 rgba(255, 255, 255, 0.1)`
+            background: 'rgba(255, 255, 255, 0.055)',
+            backdropFilter: 'blur(18px) saturate(1.4)',
+            WebkitBackdropFilter: 'blur(18px) saturate(1.4)',
+            boxShadow: `inset 0 1px 0 0 rgba(255, 255, 255, 0.07),
+                        0 8px 32px rgba(0, 0, 0, 0.18)`
           };
         }
       } else {
