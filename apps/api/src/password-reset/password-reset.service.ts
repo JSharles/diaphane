@@ -57,6 +57,12 @@ export class PasswordResetService {
           error instanceof Error ? error.message : String(error)
         }`,
       );
+      // Local dev runs without a mail provider: print the link so the flow
+      // can still be tested. Never in production, where it would put a
+      // working credential in the logs.
+      if (process.env.NODE_ENV !== 'production') {
+        this.logger.warn(`Password reset link (dev only): ${link.toString()}`);
+      }
     }
   }
 
