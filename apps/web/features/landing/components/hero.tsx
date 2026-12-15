@@ -26,19 +26,19 @@ export function Hero() {
           preserveAspectRatio="xMinYMid slice"
           className="absolute inset-0 size-full"
         >
-          <path d={BANDS} fill="var(--brand-cobalt-2)" />
+          <path d={BANDS} fill="var(--brand-cobalt-2)" opacity={0.45} />
         </svg>
         <DiaphaneMark
           top="var(--brand-brume)"
           bottom="var(--brand-brume)"
           title=""
-          className="absolute top-[54%] -right-[24%] h-auto w-[112%] -translate-y-1/2"
+          className="absolute top-1/2 right-[8%] h-auto w-[78%] -translate-y-1/2"
         />
       </div>
 
       <div className="relative mx-auto w-full max-w-6xl px-6 pt-36 pb-20 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 sm:px-10 sm:pt-40 sm:pb-24">
         <div className="flex flex-col items-start lg:max-w-[58%]">
-          <p className="ui-meta mb-4 flex items-center gap-2 text-fg-2">
+          <p className="mb-4 flex items-center gap-2 font-sans text-[0.8125rem] leading-snug text-fg-2">
             <span aria-hidden="true" className="size-1.5 rounded-full bg-client" />
             {tBeta("badge")}
           </p>
@@ -55,7 +55,7 @@ export function Hero() {
           <div className="mt-8 flex w-full">
             <BetaSignupForm id="beta" align="start" />
           </div>
-          <p className="ui-meta mt-3 text-fg-3">{tHero("reassurance")}</p>
+          <p className="mt-3 font-sans text-[0.8125rem] leading-snug text-fg-3">{tHero("reassurance")}</p>
         </div>
       </div>
     </section>

@@ -110,10 +110,12 @@
   --client: #f0efeb;
   --machine: #d7e1fb;
   --ring-color: rgba(240, 239, 235, 0.8);
-  --action: #f0efeb;
-  --action-hover: #ffffff;
-  --action-active: #e2e0da;
-  --on-action: #1944f4;
+  /* The button is Anthracite, so it stands apart from the Lait field next
+     to it (Jean-Charles, 2026-12-14). */
+  --action: #161617;
+  --action-hover: #2a2a2c;
+  --action-active: #0d0d0e;
+  --on-action: #f0efeb;
   --danger: #f0efeb;
   --emblem-top: #f0efeb;
   --emblem-bottom: #f0efeb;
