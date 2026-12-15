@@ -1,7 +1,8 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Emblem } from "@/shared/components/emblem";
+import { useTheme } from "next-themes";
+import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 import type { User } from "schemas";
 import { useLogout } from "@/features/auth/hooks";
 import { Link } from "@/i18n/navigation";
@@ -10,6 +11,10 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
 
@@ -20,14 +25,14 @@ function initials(user: User) {
 export function TopNav({ user }: { user: User }) {
   const logout = useLogout();
   const t = useTranslations("TopNav");
+  const { theme, setTheme } = useTheme();
 
   return (
-    // DESIGN.md § 6 Navigation: transparent on the ground, a hairline
-    // below, the emblem in the text colour, no diffusion on the wordmark.
+    // DESIGN.md § 6 Navigation: the ground itself, a hairline below, no
+    // blur, the compact logo, one colour on dark (Lait), two on paper.
     <header className="flex h-14 items-center justify-between border-b border-hairline px-4 sm:px-6">
       <Link href="/home" className="flex items-center gap-2 text-foreground">
-        <Emblem />
-        <span className="text-base font-medium">Diaphane</span>
+        <DiaphaneLogo format="compact" className="h-5 w-auto" />
       </Link>
 
       <DropdownMenu>
@@ -44,6 +49,14 @@ export function TopNav({ user }: { user: User }) {
           <DropdownMenuItem asChild>
             <Link href="/profile">{t("profile")}</Link>
           </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel className="text-fg-3 font-normal">{t("theme")}</DropdownMenuLabel>
+          <DropdownMenuRadioGroup value={theme ?? "light"} onValueChange={setTheme}>
+            <DropdownMenuRadioItem value="light">{t("themeLight")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="dark">{t("themeDark")}</DropdownMenuRadioItem>
+            <DropdownMenuRadioItem value="system">{t("themeSystem")}</DropdownMenuRadioItem>
+          </DropdownMenuRadioGroup>
+          <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => logout.mutate()}>{t("logout")}</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

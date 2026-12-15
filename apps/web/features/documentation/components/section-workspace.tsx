@@ -42,13 +42,13 @@ function TabMark({ state }: { state: ReturnType<typeof stateOf> }) {
     );
   }
   if (state === "awaiting") {
-    return <span className="ml-2 size-2 shrink-0 rounded-full bg-primary" />;
+    return <span className="ml-2 size-2 shrink-0 rounded-full bg-tech" />;
   }
   return null;
 }
 
 const STATE_TONE: Record<ReturnType<typeof stateOf>, string> = {
-  awaiting: "bg-primary/15 text-primary",
+  awaiting: "bg-tech-veil text-tech",
   composing: "bg-muted text-muted-foreground",
   stale: "bg-muted text-muted-foreground",
   never: "bg-muted text-muted-foreground",
@@ -112,7 +112,7 @@ export function SectionWorkspace({ projectId }: { projectId: string }) {
   return (
     <section aria-labelledby="sections-title">
       <div className="mb-6">
-        <h2 id="sections-title" className="text-lg font-semibold tracking-tight">
+        <h2 id="sections-title" className="text-lg font-medium">
           {t("listTitle")}
         </h2>
         {rows.length === 0 && (
@@ -165,85 +165,93 @@ export function SectionWorkspace({ projectId }: { projectId: string }) {
                 value={section.id}
                 className="mt-6 min-h-0"
               >
-                <div className="rounded-xl border border-border bg-card p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-4">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-lg font-semibold tracking-tight">
-                          {section.name}
-                        </h3>
-                        <span
-                          className={`rounded px-2 py-0.5 text-xs ${STATE_TONE[state]}`}
-                        >
-                          {t(`state_${state}`)}
-                        </span>
-                      </div>
-                      {/* A roadmap has no brief. There is nothing to show in
-                          its place — the timeline below says what it is. */}
-                      {section.instructions && (
-                        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                          {section.instructions}
-                        </p>
-                      )}
-                    </div>
-                    {/* These two act on what was asked for, so they sit with
-                        it — the button that rewrites the text sits with the
-                        text, below. */}
-                    <div className="flex shrink-0 flex-wrap items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setEditing(section)}
-                      >
-                        <Pencil />
-                        {t("edit")}
-                      </Button>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="sm"
-                        className="text-muted-foreground hover:text-destructive"
-                        onClick={() => setDeleting(section)}
-                      >
-                        <Trash2 />
-                        {t("delete")}
-                      </Button>
+                {/* A workspace, not a form: the text the client will read
+                    takes the room, at reading width, and every tool for the
+                    rubrique (what was asked, its state, the actions) stays in
+                    one column beside it, sticky while the text scrolls. On a
+                    narrow screen the tools come first, above the text. */}
+                <div className="grid overflow-hidden rounded-xl border border-border bg-card lg:grid-cols-[minmax(0,1fr)_18rem]">
+                  <div className="order-2 min-w-0 p-6 sm:p-8 lg:order-1 lg:px-12 lg:py-10">
+                    <div className="mx-auto w-full max-w-[68ch]">
+                      <SectionProposalReview
+                        projectId={projectId}
+                        section={section}
+                      />
                     </div>
                   </div>
 
-                  <div className="mt-6 border-t border-border pt-6">
-                    {state !== "composing" && (
-                      <div className="mb-5 flex max-w-[68ch] justify-end">
+                  <aside className="order-1 border-b border-border p-6 lg:order-2 lg:border-s lg:border-b-0">
+                    <div className="flex flex-col gap-5 lg:sticky lg:top-6">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg font-medium">
+                            {section.name}
+                          </h3>
+                          <span
+                            className={`rounded px-2 py-0.5 text-xs ${STATE_TONE[state]}`}
+                          >
+                            {t(`state_${state}`)}
+                          </span>
+                        </div>
+                        {/* A roadmap has no brief. There is nothing to show in
+                            its place — the timeline says what it is. */}
+                        {section.instructions && (
+                          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                            {section.instructions}
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="flex flex-col items-stretch gap-1.5">
+                        {state !== "composing" && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            className="mb-1.5 justify-start"
+                            onClick={() => compose.mutate(section.id)}
+                            disabled={busy}
+                          >
+                            {busy ? (
+                              <LoaderCircle className="animate-spin motion-reduce:animate-none" />
+                            ) : (
+                              <RefreshCw />
+                            )}
+                            {/* Three jobs behind one button, so it names the
+                                one it is doing: a first write, catching up
+                                with a reference document that moved, or
+                                another go at a proposal the developer did not
+                                want. */}
+                            {state === "stale"
+                              ? t("refresh")
+                              : state === "never"
+                                ? t("compose")
+                                : t("recompose")}
+                          </Button>
+                        )}
                         <Button
                           type="button"
-                          variant="outline"
+                          variant="ghost"
                           size="sm"
-                          onClick={() => compose.mutate(section.id)}
-                          disabled={busy}
+                          className="justify-start"
+                          onClick={() => setEditing(section)}
                         >
-                          {busy ? (
-                            <LoaderCircle className="animate-spin motion-reduce:animate-none" />
-                          ) : (
-                            <RefreshCw />
-                          )}
-                          {/* Three jobs behind one button, so it names the one
-                              it is doing: a first write, catching up with a
-                              reference document that moved, or another go at a
-                              proposal the developer did not want. */}
-                          {state === "stale"
-                            ? t("refresh")
-                            : state === "never"
-                              ? t("compose")
-                              : t("recompose")}
+                          <Pencil />
+                          {t("edit")}
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="justify-start text-muted-foreground hover:text-destructive"
+                          onClick={() => setDeleting(section)}
+                        >
+                          <Trash2 />
+                          {t("delete")}
                         </Button>
                       </div>
-                    )}
-                    <SectionProposalReview
-                      projectId={projectId}
-                      section={section}
-                    />
-                  </div>
+                    </div>
+                  </aside>
                 </div>
               </TabsContent>
             );

@@ -24,7 +24,7 @@ const MARKER: Record<MilestoneState, string> = {
   // text sits at almost the same brightness as the periwinkle beside it, and
   // the eye had only the ring to tell "done" from "where we are".
   done: "border-muted-foreground bg-muted-foreground",
-  current: "border-primary bg-primary ring-4 ring-primary/20",
+  current: "border-tech bg-tech ring-4 ring-tech/20",
   ahead: "border-border bg-background",
   // Lighter than a milestone, and no dashes: a dashed ring at this size reads
   // as a spinner, which is exactly the wrong thing to say about a phase that is

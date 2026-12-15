@@ -286,8 +286,8 @@ function TaskCard({
     // that box's own height was determined. Same reasoning repeats one
     // level down at Card/CardContent/TaskCardBody (flex-1 + min-h-0
     // instead of h-full) — this is the one spot the chain needs to start.
-    // La porte (DESIGN.md § 7): the one Lait surface inside the Encre. No
-    // border, no shadow, no glass; the contrast with the ground is enough.
+    // One theme for everyone (2026-12-15): the card follows the theme, a
+    // raised surface with a hairline. No shadow, no glass.
     <div
       className={cn(
         "relative flex h-full max-h-[30rem] flex-col overflow-hidden rounded-lg transition-opacity duration-300",
@@ -295,8 +295,7 @@ function TaskCard({
       )}
     >
       <Card
-        data-theme="lait"
-        className="relative min-h-0 flex-1 border-0 bg-background text-foreground"
+        className="relative min-h-0 flex-1 border border-hairline bg-card text-foreground"
       >
         <CardContent className="flex min-h-0 flex-1 flex-col gap-3 py-6">
           <TaskCardBody item={item} locale={locale} t={t} />
@@ -314,8 +313,7 @@ function CardShell({ children }: { children: ReactNode }) {
   return (
     <div className="relative overflow-hidden rounded-lg">
       <Card
-        data-theme="lait"
-        className="relative border-0 bg-background text-foreground"
+        className="relative border border-hairline bg-card text-foreground"
       >
         <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
           {children}

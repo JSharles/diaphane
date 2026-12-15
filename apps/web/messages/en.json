@@ -1,10 +1,10 @@
 {
   "Metadata": {
-    "title": "Diaphane: technology, made understandable",
-    "description": "Diaphane translates technical complexity into a clear, reassuring client experience without distorting the reality of the project."
+    "title": "Diaphane: your clients understand your tech projects",
+    "description": "For freelance developers and studios: Diaphane turns your tasks and documents into clear explanations for your clients. You review before anything is published."
   },
   "Landing": {
-    "signUp": "Create a project",
+    "signUp": "Join the beta",
     "logIn": "Log in",
     "openMenu": "Open menu",
     "nav": {
@@ -13,92 +13,159 @@
       "benefits": "Benefits"
     },
     "hero": {
-      "eyebrow": "Technology, without the jargon barrier",
-      "titleBefore": "Let clients understand ",
-      "titleHighlight": "what you're building",
-      "titleAfter": ".",
-      "subhead": "Diaphane sits between technology and your clients, making it clear, accessible, and less intimidating, without distorting the reality of the project.",
-      "primaryCta": "Create a project",
-      "trustSources": "The real work stays the source",
-      "trustReadOnly": "Read-only client access",
-      "trustPublishing": "You control published documents"
+      "titleBefore": "Make tech readable ",
+      "titleHighlight": "for your clients",
+      "titleAfter": "",
+      "subhead": "Diaphane turns your tasks and documents into explanations your client understands: what is moving, why, and what comes next. You review before anything is published.",
+      "reassurance": "Free during the beta. Nothing is published without your approval.",
+      "flow": {
+        "label": "How the data travels",
+        "hub": {
+          "name": "Diaphane",
+          "tagline": "AI + your approval",
+          "reference": "Reference document",
+          "taskWithReference": "Task + reference document",
+          "familiarity": "Technical familiarity",
+          "low": "Low",
+          "high": "High",
+          "approve": "Approve",
+          "approved": "Approved"
+        },
+        "outputs": {
+          "docs": {
+            "label": "Client documentation",
+            "title": "Audit and scoping"
+          },
+          "tasks": {
+            "label": "Current task",
+            "title": "Securing access",
+            "state": "In progress"
+          }
+        },
+        "stage": {
+          "phase_docs": "Documents",
+          "phase_tasks": "Current task",
+          "rubrique": "Section",
+          "ticketMeta": "GitHub #142",
+          "ticketTitle": "Refactor auth middleware and session invalidation",
+          "why": "Some revoked access stayed valid for too long. It will now be cut off immediately."
+        },
+        "left": {
+          "group_docs": "Your documents",
+          "group_tasks": "Your tasks",
+          "connectTool": "Connect a tool",
+          "dropFiles": "Or drop files",
+          "dropHint": "PDF, Word, images",
+          "notion": "Notion",
+          "connected": "Connected",
+          "notConnected": "Not connected",
+          "soon": "Soon",
+          "page1": "Requirements",
+          "page2": "Meeting notes",
+          "file1": "Scope v3.docx",
+          "file2": "Quote.pdf",
+          "file3": "Mockup.png",
+          "connectTasks": "Connect your task manager",
+          "github": "GitHub Projects",
+          "jira": "Jira",
+          "linear": "Linear",
+          "ticketId": "#142",
+          "ticketState": "In progress",
+          "ticketTitle": "Refactor auth middleware and session invalidation"
+        },
+        "right": {
+          "reader": "What your client reads",
+          "docLabel": "Documentation",
+          "projectTitle": "Brochure website redesign",
+          "tabProject": "The project",
+          "tabAudit": "Audit and scoping",
+          "tabRoadmap": "Roadmap",
+          "taskLabel": "Current task",
+          "previousTitle": "Key page mock-ups",
+          "previousState": "Done",
+          "previousWhy": "The mock-ups of the main pages are approved.",
+          "taskTitle": "Securing sign-ins",
+          "taskState": "In progress",
+          "taskWhy": "Some revoked access stayed valid for too long. It will now be cut off immediately."
+        }
+      }
     },
     "features": {
       "eyebrow": "Complexity, translated",
-      "title": "The technology stays precise. It becomes accessible.",
-      "subhead": "Diaphane removes jargon and opacity, not substance. Every piece of information stays true to the real work and becomes understandable to your client.",
+      "title": "Every task becomes an explanation: what is being done, and why",
+      "subhead": "A weekly email or board access says where things stand. Diaphane explains why, with the impact for your client, without removing the substance.",
       "preview": {
         "badge": "Rewritten by the AI from the source ticket",
-        "sourceLabel": "In your board",
+        "sourceLabel": "In your task manager",
         "sourceStatus": "In progress",
         "sourceTitle": "Refactor auth middleware and session invalidation",
         "sourceDescription": "Replace token-based auth. Revoked access can remain valid until the token expires.",
         "clientLabel": "In Diaphane",
         "clientStatus": "In progress",
         "clientTitle": "Securing access",
-        "whyLabel": "Why it matters",
+        "whyLabel": "Why it's necessary",
         "why": "Some removed accounts can retain access for too long. This change makes that access immediately revocable.",
         "impactLabel": "Impact for you",
         "impact": "No visible change to day-to-day use. The work mainly improves security.",
-        "stateLabel": "Current state",
+        "stateLabel": "Status",
         "state": "A first version has been built and is now being reviewed."
       },
-      "sourceTitle": "Your board stays the source",
-      "sourceDescription": "The current task and its progress come directly from the connected board.",
+      "sourceTitle": "Your tools stay the source",
+      "sourceDescription": "The current task and its progress come directly from your connected task manager.",
       "controlTitle": "Your rubriques go through you",
       "controlDescription": "You review and approve every rubrique before it reaches your client.",
       "accessTitle": "Clients view; they do not edit",
       "accessDescription": "Their workspace is read-only, while your working process stays in your tools.",
       "documentPreview": {
-        "documentBadge": "One document, sorted and explained by the AI",
+        "documentBadge": "One document, written into sections by the AI",
         "sourceLabel": "Source document",
         "sourceTitle": "Project brief v3.docx",
         "sourceExcerpt": "Goals, business rules, user journeys, and next steps are mixed together in one working document.",
-        "classifyTitle": "1. Classify",
-        "classifyDescription": "Every passage goes to the right topic.",
-        "structureTitle": "2. Structure",
-        "structureDescription": "Information is split into useful parts.",
-        "simplifyTitle": "3. Explain",
-        "simplifyDescription": "Content becomes clear without losing meaning.",
         "clientLabel": "In Diaphane",
         "reviewStatus": "Needs review",
-        "projectCategory": "The site",
-        "howCategory": "What changes for you",
+        "projectCategory": "The project",
+        "auditCategory": "Audit and scoping",
         "roadmapCategory": "Roadmap",
-        "sectionTitle": "One place to follow the project",
-        "sectionText": "Clients find progress, decisions, and useful context in an organized view without digging through working documents.",
+        "sectionTitle": "A site that brings in quote requests",
+        "sectionText": "You want to replace the current site with a clearer one that presents your services and lets visitors request a quote online. The first version covers the main pages and the contact form, going live in June.",
         "controlLabel": "Before publishing:",
         "controlText": "you review and approve every proposed rubrique.",
-        "rubriquesLabel": "Your rubriques"
+        "rubriquesLabel": "Your rubriques",
+        "storeTitle": "1. Kept as it is",
+        "storeDescription": "The document is stored without being split or changed.",
+        "referenceTitle": "2. Reference document",
+        "referenceDescription": "The AI writes one common base from all your sources.",
+        "rubriqueTitle": "3. Section",
+        "rubriqueDescription": "Each section is written from that base, at the level you choose."
       }
     },
     "howItWorks": {
       "eyebrow": "Set up",
-      "title": "Three steps. No new methodology.",
+      "title": "Connect your tools, review, share",
       "subhead": "Diaphane sits between your tools and your client. Your work stays where it already happens.",
       "stepLabel": "Step {number}",
       "connectTitle": "Connect your sources",
-      "connectDescription": "Link your board and add PDFs, documents, images, or Notion pages. GitHub Projects is the first available board integration.",
+      "connectDescription": "Link your task manager and your documents: PDFs, Word files, images or Notion pages. GitHub Projects is the first task manager available.",
       "contextTitle": "The AI translates and organizes, you review",
-      "contextDescription": "Tasks are rewritten in plain language. Documents are sorted, structured, then explained in rubriques you review.",
+      "contextDescription": "Tasks are rewritten in plain language. From your documents, the AI writes a reference document, then the sections you define.",
       "inviteTitle": "Review, then share",
       "inviteDescription": "Approve the rubriques to publish, then share a secure invitation. Your client can only access the relevant project."
     },
     "developers": {
       "eyebrow": "For developers",
-      "title": "Less reporting. More reliable context.",
-      "subhead": "Make the project understandable without building and maintaining a parallel status report.",
+      "title": "Your client gets answers without writing to you",
+      "subhead": "“Where does my project stand?”, “Why is it taking so long?”, “Was that really necessary?”: your client finds the answer in Diaphane, without you writing one more status report.",
       "card1Title": "Reduce status requests",
       "card1Description": "Clients can check the current task, why it matters, and its state without waiting for your next message.",
       "card2Title": "Keep working in your project tracker",
-      "card2Description": "Your board remains your workspace. Diaphane creates a client-friendly view from it.",
-      "card3Title": "Transform existing documentation",
-      "card3Description": "Diaphane sorts, structures and explains the content; you approve every rubrique before publishing."
+      "card2Description": "Your tools remain your workspace. Diaphane creates a client-friendly view from them.",
+      "card3Title": "Make the most of the documentation you already have",
+      "card3Description": "The AI draws a reference document from it, then writes your sections; you approve each one before it is published."
     },
     "clients": {
       "eyebrow": "For clients",
-      "title": "A clear view, without learning your tools.",
-      "subhead": "Clients get the context they need to understand and participate, without the complexity of your technical environment.",
+      "title": "Your client gets a project lead’s view, without the jargon",
+      "subhead": "What is being built, what is done, what was decided, what comes next: in one place, in language they understand.",
       "card1Title": "Understand what is happening now",
       "card1Description": "The current task is presented with its purpose, impact, and state in plain language.",
       "card2Title": "Explore structured documentation",
@@ -132,9 +199,9 @@
       "groupHowItWorks": "How it works",
       "groupTrustPricing": "Trust and pricing",
       "q1": "Does Diaphane replace my project tracker?",
-      "a1": "No. Your board remains where you manage the project. Diaphane reads a GitHub Projects board; it is the only tracker integration for now.",
+      "a1": "No. Your tools remain where you manage the project. For tasks, Diaphane reads GitHub Projects today; other task managers will follow.",
       "q2": "What does Diaphane do with my documents?",
-      "a2": "Diaphane analyzes their content, sorts it into the project's rubriques, structures it, then explains it in plain language. You review and approve every rubrique before publishing.",
+      "a2": "They are kept as they are. The AI uses them to write a reference document for the project, then the sections you define, at the language level you choose. You review and approve each section before it is published.",
       "q3": "What exactly can my client see?",
       "a3": "A read-only view of their project: current task, progress, team, approved documentation, and meeting information when provided.",
       "q4": "How do I invite my client?",
@@ -144,21 +211,30 @@
       "q6": "How is access protected?",
       "a6": "Every session is authenticated and tied to one user. Clients can only access projects they have been invited to.",
       "q7": "How much does Diaphane cost?",
-      "a7": "Diaphane is in launch phase. Pricing will be announced soon; you can already create an account and a first project.",
+      "a7": "Diaphane is in private beta and free during this period. Pricing will be shared before the beta ends.",
+      "q8": "How is it different from a weekly email or a status page?",
+      "a8": "They say where the project stands. Diaphane also explains why, with the impact for your client, from your tools and without you writing anything: you only review.",
       "title": "Frequently asked questions"
     },
     "closing": {
-      "eyebrow": "Ready to lift the veil?",
-      "title": "Show what is really happening. ",
-      "subhead": "Make your work understandable without changing the way you work.",
-      "cta": "Create a project",
-      "titleAccent": "Earn their trust."
+      "title": "Less uncertainty, more trust",
+      "subhead": "Your client understands where the project stands and why. You get interrupted less, and the relationship is built to last. The beta opens to small groups of freelance developers and studios: leave your email and we’ll write when your access is ready."
     },
     "footer": {
       "statement": "Technical complexity, made understandable for your clients.",
       "status": "Product in launch phase",
       "invitedHint": "Received an invitation? Follow the link in the email, or",
       "invitedLogin": "log in"
+    },
+    "beta": {
+      "badge": "Private beta",
+      "label": "Your email address",
+      "placeholder": "you@example.com",
+      "cta": "Join the beta",
+      "submitting": "Joining…",
+      "success": "You’re on the list. We’ll write as soon as your access is ready.",
+      "invalid": "Enter a valid email address.",
+      "error": "That didn’t go through. Please try again in a moment."
     }
   },
   "Auth": {
@@ -183,9 +259,11 @@
       "errorGeneric": "Something went wrong connecting to GitHub. Please try again."
     },
     "AuthGateway": {
-      "prompt": "I am a...",
+      "prompt": "I am a…",
       "developer": "Developer",
-      "client": "Client"
+      "developerHint": "with GitHub",
+      "client": "Client",
+      "clientHint": "with your invitation"
     }
   },
   "Home": {
@@ -672,7 +750,6 @@
     },
     "MeetingCard": {
       "title": "Meetings",
-      "hint": "Upcoming and past meetings, once scheduled.",
       "join": "Join meeting"
     },
     "DocumentationNew": {
@@ -717,7 +794,11 @@
   },
   "TopNav": {
     "profile": "Profile",
-    "logout": "Log out"
+    "logout": "Log out",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "Match system"
   },
   "Toasts": {
     "loggedOut": "Logged out",

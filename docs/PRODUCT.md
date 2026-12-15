@@ -164,4 +164,4 @@ Ce qui compte, en mots ; le schéma Prisma fait foi pour les colonnes.
 
 ## Identité visuelle
 
-Un seul thème sombre, éditorial : noir, blanc, et une lumière signature (`#C8EBFD`) rare, jamais en aplat. Le détail des tokens vit dans `apps/web/DESIGN.md`. Aucun contenu marketing ne doit inventer de clients, de chiffres ou de témoignages tant qu'il n'y en a pas.
+Deux matières, qui sont les deux publics. Le **Graphite**, sombre, pour l'espace de travail du développeur. Le **Lait**, papier clair, pour ce que lit le client. Le client ne voit jamais le graphite ; le développeur voit les deux. La marque est un **d minuscule découpé en bandes**, en **Cobalt** (`#1944F4`) avec un bleu très pâle, le **Brume** (`#D7E1FB`) ; sur le Lait, le d est Cobalt en haut (la technique) et Anthracite en bas (ce que lit le client). Les tokens, la typographie et les composants vivent dans [`apps/web/DESIGN.md`](../apps/web/DESIGN.md), qui fait foi. Aucun contenu marketing ne doit inventer de clients, de chiffres ou de témoignages tant qu'il n'y en a pas.

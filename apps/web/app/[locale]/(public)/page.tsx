@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { NavBar } from "@/features/landing/components/nav-bar";
 import { Hero } from "@/features/landing/components/hero";
+import { FlowSection } from "@/features/landing/components/flow-section";
 import { BenefitsSection } from "@/features/landing/components/benefits-section";
 import { FeaturesSection } from "@/features/landing/components/features-section";
 import { FaqSection } from "@/features/landing/components/faq-section";
@@ -40,9 +41,12 @@ export default async function LandingPage({
   setRequestLocale(locale);
 
   return (
-    <main className="relative isolate text-foreground">
+    // The landing is on Lait paper; the hero and the closing band are Cobalt,
+    // the nav and the product previews Graphite (Jean-Charles, 2026-12-14).
+    <main data-theme="lait" className="relative isolate min-h-screen bg-background text-foreground">
       <NavBar />
       <Hero />
+      <FlowSection />
       <FeaturesSection />
       <HowItWorksSection />
       <BenefitsSection />

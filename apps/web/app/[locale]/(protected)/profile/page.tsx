@@ -1,12 +1,11 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { ProfileFields } from "@/features/auth/components/profile-fields";
 import { ConnectionsCard } from "@/features/connections/components/connections-card";
 import { useRouter } from "@/i18n/navigation";
+import { BackLink } from "@/shared/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
-import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { useCurrentUser } from "@/shared/hooks/use-current-user";
 
@@ -33,20 +32,17 @@ export default function ProfilePage() {
           not just a project page — router.back() returns to wherever the
           user actually came from, rather than a hardcoded destination that
           would be wrong most of the time. */}
-      <Button type="button" variant="ghost" size="sm" className="w-fit" onClick={() => router.back()}>
-        <ArrowLeft className="size-4" />
-        {t("back")}
-      </Button>
+      <BackLink onClick={() => router.back()}>{t("back")}</BackLink>
 
       <div className="flex items-center gap-4">
         <Avatar className="size-16">
           <AvatarImage src={user.image ?? undefined} alt="" />
-          <AvatarFallback className="text-lg font-semibold">
+          <AvatarFallback className="text-lg font-medium">
             {initials(user.firstName, user.lastName)}
           </AvatarFallback>
         </Avatar>
         <div className="flex flex-col">
-          <h1 className="text-xl font-semibold">
+          <h1 className="text-xl font-medium">
             {user.firstName} {user.lastName}
           </h1>
           <p className="text-sm text-muted-foreground">{user.email}</p>

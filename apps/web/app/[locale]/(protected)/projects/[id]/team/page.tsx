@@ -7,7 +7,7 @@ import { InviteButton } from "@/features/invitations/components/invite-button";
 import { InvitationsList } from "@/features/invitations/components/invitations-list";
 import { ProjectMembersList } from "@/features/projects/components/project-members-list";
 import { useProject } from "@/features/projects/hooks";
-import { Link } from "@/i18n/navigation";
+import { PageHeader } from "@/shared/components/page-header";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
@@ -38,21 +38,17 @@ export default function ProjectTeamPage({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="flex h-full w-full flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <Link
-          href={`/projects/${id}`}
-          className="w-fit text-sm text-muted-foreground hover:underline"
-        >
-          {t("backToProject")}
-        </Link>
-        <div className="flex items-center justify-between gap-3">
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          {project.isAdmin && <InviteButton projectId={id} />}
-        </div>
-      </div>
+      {/* The same header as every other workspace page: arrow back, title
+          in the voice, the page's one action on its line. */}
+      <PageHeader
+        backHref={`/projects/${id}`}
+        backLabel={t("backToProject")}
+        title={t("title")}
+        action={project.isAdmin ? <InviteButton projectId={id} /> : undefined}
+      />
 
       <div className="flex flex-col gap-2">
-        <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+        <h2 className="text-sm font-medium text-fg-2">
           {t("active")}
         </h2>
         <ProjectMembersList projectId={id} canManageMembers={project.isAdmin} />
@@ -60,7 +56,7 @@ export default function ProjectTeamPage({ params }: { params: Promise<{ id: stri
 
       {project.isAdmin && (
         <div className="flex flex-col gap-2">
-          <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h2 className="text-sm font-medium text-fg-2">
             {t("pending")}
           </h2>
           <InvitationsList projectId={id} />

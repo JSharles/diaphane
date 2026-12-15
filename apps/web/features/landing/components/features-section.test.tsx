@@ -9,9 +9,9 @@ describe("FeaturesSection", () => {
     expect(screen.getByRole("heading", { level: 2, name: "title" })).toBeInTheDocument();
     expect(screen.getByText("documentBadge")).toBeInTheDocument();
     expect(screen.getByText("badge")).toBeInTheDocument();
-    expect(screen.getByText("classifyTitle")).toBeInTheDocument();
-    expect(screen.getByText("structureTitle")).toBeInTheDocument();
-    expect(screen.getByText("simplifyTitle")).toBeInTheDocument();
+    expect(screen.getByText("storeTitle")).toBeInTheDocument();
+    expect(screen.getByText("referenceTitle")).toBeInTheDocument();
+    expect(screen.getByText("rubriqueTitle")).toBeInTheDocument();
     expect(screen.getAllByText("sourceTitle")).toHaveLength(3);
     expect(screen.getByText("controlTitle")).toBeInTheDocument();
     expect(screen.getByText("accessTitle")).toBeInTheDocument();

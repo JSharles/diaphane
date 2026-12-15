@@ -15,6 +15,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { GenerationModule } from './generation/generation.module';
 import { DocumentationModule } from './documentation/documentation.module';
 import { RateLimitModule } from './rate-limit/rate-limit.module';
+import { BetaSignupsModule } from './beta-signups/beta-signups.module';
 
 @Module({
   imports: [
@@ -32,6 +33,7 @@ import { RateLimitModule } from './rate-limit/rate-limit.module';
     NotionConnectionModule,
     GenerationModule,
     DocumentationModule,
+    BetaSignupsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

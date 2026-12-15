@@ -2,6 +2,7 @@
 
 import {
   AlertTriangle,
+  CircleDot,
   ArrowRight,
   CheckCircle2,
   Clock,
@@ -33,13 +34,20 @@ export function DocumentationSummaryCard({ projectId }: { projectId: string }) {
           ? t("stateNotWritten")
           : t(`priority_${priority}`);
 
+  // Warning is for what failed. A rubrique to review is the normal next
+  // step: said in plain text with a quiet marker.
   const attention =
-    status === "failed" ||
-    (status === "ready" &&
-      (priority === "needs_action" || priority === "needs_attention"));
+    status === "failed" || (status === "ready" && priority === "needs_attention");
+  const toReview = status === "ready" && priority === "needs_action";
   // No spinner (DESIGN.md § 5): a write in progress is said in words, and
   // the icon stays still.
-  const StatusIcon = attention ? AlertTriangle : status === "writing" ? Clock : CheckCircle2;
+  const StatusIcon = attention
+    ? AlertTriangle
+    : toReview
+      ? CircleDot
+      : status === "writing"
+        ? Clock
+        : CheckCircle2;
 
   return (
     <section className="border-b border-hairline py-6">
@@ -51,7 +59,7 @@ export function DocumentationSummaryCard({ projectId }: { projectId: string }) {
           <span className="block text-base font-medium">{t("title")}</span>
           <span
             className={`mt-1 flex items-center gap-2 text-[0.8125rem] ${
-              attention ? "text-warning" : "text-fg-3"
+              attention ? "text-warning" : toReview ? "text-fg-2" : "text-fg-3"
             }`}
           >
             <StatusIcon className="size-3.5 shrink-0" />

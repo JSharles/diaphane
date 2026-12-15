@@ -30,7 +30,7 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
           <p className="text-sm text-destructive">{t("alreadyAccepted")}</p>
         ) : (
           <>
-            <h1 className="mb-2 text-2xl font-semibold">{t("title")}</h1>
+            <h1 className="mb-2 font-serif text-3xl leading-[1.15] font-normal">{t("title")}</h1>
             <p className="mb-6 text-muted-foreground">{invitation.projectTitle}</p>
             <AcceptInvitationForm
               token={token}

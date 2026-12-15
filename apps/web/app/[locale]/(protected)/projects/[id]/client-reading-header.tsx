@@ -1,10 +1,9 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import type { Project } from "schemas";
 import { useProjectMembers } from "@/features/projects/hooks";
-import { Link } from "@/i18n/navigation";
+import { BackLink } from "@/shared/components/page-header";
 
 // The reading header (DESIGN.md § 8 Lecture client): the project's name in
 // ui-title, who publishes these documents in ui-meta, and when the project
@@ -23,18 +22,12 @@ export function ClientReadingHeader({
 
   return (
     <div className="flex flex-col gap-3">
-      <Link
-        href="/home"
-        className="inline-flex w-fit items-center gap-1.5 ui-meta text-fg-3 transition-colors duration-fast hover:text-fg"
-      >
-        <ArrowLeft className="size-3.5" aria-hidden="true" />
-        {backLabel}
-      </Link>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <BackLink href="/home">{backLabel}</BackLink>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="min-w-0">
-          <h1 className="truncate text-base font-medium">{project.title}</h1>
+          <h1 className="truncate font-serif text-3xl leading-[1.15] font-normal">{project.title}</h1>
           {developer && (
-            <p className="ui-meta text-fg-3">
+            <p className="mt-1 ui-meta text-fg-3">
               {t("publishedBy", { name: developer.firstName })}
             </p>
           )}

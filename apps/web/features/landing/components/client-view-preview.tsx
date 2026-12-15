@@ -47,15 +47,17 @@ export function ClientViewPreview() {
 
   return (
     <div className="flex flex-col gap-4">
-      <span className="ui-eyebrow w-fit">
+      <span className="ui-meta w-fit text-fg-3">
         {t("label")}
       </span>
       <div data-theme="lait" className="rounded-lg bg-background p-5 text-foreground sm:p-6">
         <p className="text-base font-medium">{t("projectTitle")}</p>
         {/* The client's tab strip, shown, not operable: a list with the open
-            tab marked, so assistive tech is never told there are tabs to work. */}
+            tab marked, so assistive tech is never told there are tabs to work.
+            Same order as the real view: the current task first, then the
+            rubriques in the developer's order. */}
         <ul className="mt-4 flex gap-5 border-b border-hairline text-[0.9375rem]">
-          {(["tabProject", "tabRoadmap", "tabTask"] as const).map((key) => {
+          {(["tabTask", "tabProject", "tabRoadmap"] as const).map((key) => {
             const open = key === "tabRoadmap";
             return (
               <li
@@ -63,7 +65,7 @@ export function ClientViewPreview() {
                 aria-current={open ? "true" : undefined}
                 className={
                   open
-                    ? "-mb-px border-b border-foreground pb-2 font-medium text-foreground"
+                    ? "-mb-px border-b border-tech pb-2 font-medium text-foreground"
                     : "pb-2 text-fg-3"
                 }
               >

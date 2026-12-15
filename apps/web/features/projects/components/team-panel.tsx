@@ -86,37 +86,36 @@ export function TeamPanel({
     <Card className={cn("overflow-hidden", className)}>
       <CardContent className="flex flex-col gap-4">
         <div className="flex flex-col gap-3">
-          <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h2 className="text-sm font-medium text-fg-2">
             {t("developer")}
           </h2>
           {isPending ? (
-            <div className="flex flex-col items-center gap-2">
-              <Skeleton className="size-20 rounded-full" />
+            <div className="flex items-center gap-3">
+              <Skeleton className="size-10 rounded-full" />
               <Skeleton className="h-4 w-32" />
             </div>
           ) : !developer ? (
             <p className="text-sm text-muted-foreground">{t("developerEmpty")}</p>
           ) : (
-            // "Fiche d'identité" treatment: a large, centered portrait
-            // leads (this is the one person a client actually cares about
-            // on this project), followed by every way to reach them —
-            // unlike the compact row-avatar the Team section below uses,
-            // where a dozen small faces in a stack would make more sense
-            // than a dozen full identity cards.
-            <div className="flex flex-col items-center gap-3 text-center">
-              <Avatar className="size-20">
-                <AvatarImage src={developer.image ?? undefined} alt="" />
-                <AvatarFallback className="text-xl font-semibold">
-                  {initials(developer.firstName, developer.lastName)}
-                </AvatarFallback>
-              </Avatar>
-              <div className="flex flex-col">
-                <span className="text-base font-semibold">
-                  {developer.firstName} {developer.lastName}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  {developer.roleTitle ?? t("roleFallback")}
-                </span>
+            // One compact identity line, then every way to reach them. The
+            // large centred portrait it replaced mostly showed two initials
+            // in an empty circle, and outweighed the reading column.
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-3">
+                <Avatar className="size-10">
+                  <AvatarImage src={developer.image ?? undefined} alt="" />
+                  <AvatarFallback>
+                    {initials(developer.firstName, developer.lastName)}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate text-[0.9375rem] font-medium">
+                    {developer.firstName} {developer.lastName}
+                  </span>
+                  <span className="truncate text-xs text-muted-foreground">
+                    {developer.roleTitle ?? t("roleFallback")}
+                  </span>
+                </div>
               </div>
               <div className="flex w-full flex-col gap-1.5 border-t pt-3 text-xs">
                 <ContactRow icon={Mail} value={developer.email} type="mailto" />
@@ -131,7 +130,7 @@ export function TeamPanel({
         </div>
 
         <div className="flex flex-col gap-2 border-t pt-4">
-          <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h2 className="text-sm font-medium text-fg-2">
             {t("team")}
           </h2>
           {isPending ? (

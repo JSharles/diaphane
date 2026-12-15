@@ -113,7 +113,7 @@ describe("SectionWorkspace", () => {
 
     // Said for a screen reader, never drawn as a chip beside the name.
     expect(tab).toHaveAccessibleName(/state_awaiting/);
-    expect(tab.querySelector(".bg-primary")).not.toBeNull();
+    expect(tab.querySelector(".bg-tech")).not.toBeNull();
   });
 
   it("spells the state out in the panel, where there is room", () => {
@@ -122,7 +122,7 @@ describe("SectionWorkspace", () => {
     render(<SectionWorkspace projectId="project-1" />);
 
     expect(
-      screen.getByRole("tabpanel").querySelector(".bg-primary\\/15"),
+      screen.getByRole("tabpanel").querySelector(".bg-tech-veil"),
     ).not.toBeNull();
   });
 
@@ -193,22 +193,18 @@ describe("SectionWorkspace", () => {
     ).toBeVisible();
   });
 
-  // Each control sits beside what it changes: the two that act on what was
-  // asked for stay with the brief, the one that rewrites the text goes with
-  // the text. Side by side they needed a sentence to tell them apart.
-  it("puts the rewrite with the text, not with the brief", () => {
+  // A workspace: the text takes the room, and every tool for the rubrique
+  // (the brief, its state, the rewrite, edit and delete) sits in one column
+  // beside it, so the developer never hunts for an action.
+  it("keeps the rubrique's tools in one column beside the text", () => {
     withSections([section()]);
 
     render(<SectionWorkspace projectId="project-1" />);
-    const panel = screen.getByRole("tabpanel");
-    const brief = screen.getByText("Ce que le client a demandé.").parentElement!
-      .parentElement!;
+    const tools = screen.getByText("Ce que le client a demandé.").closest("aside")!;
 
-    expect(within(brief).getByRole("button", { name: /edit/ })).toBeVisible();
-    expect(
-      within(brief).queryByRole("button", { name: /compose/ }),
-    ).not.toBeInTheDocument();
-    expect(within(panel).getByRole("button", { name: /compose/ })).toBeVisible();
+    expect(within(tools).getByRole("button", { name: /edit/ })).toBeVisible();
+    expect(within(tools).getByRole("button", { name: /delete/ })).toBeVisible();
+    expect(within(tools).getByRole("button", { name: /compose/ })).toBeVisible();
   });
 
   // The description teaches what a rubrique is, which is worth saying to

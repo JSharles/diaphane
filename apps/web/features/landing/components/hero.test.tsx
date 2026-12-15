@@ -19,33 +19,30 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 
 describe("Hero", () => {
-  it("renders the product promise, primary call to action, and trust signals", () => {
+  it("renders the beta badge, the promise, the beta signup and one reassurance line on Cobalt", () => {
     render(<Hero />);
 
     const heading = screen.getByRole("heading", { level: 1 });
-    const hero = heading.closest("section");
-
-    expect(hero?.className).toContain("w-full");
-    expect(hero?.className).toContain("overflow-hidden");
-    expect(hero?.className).toContain("lg:items-start");
-    expect(hero?.className).toContain("lg:text-left");
-    expect(hero?.className).not.toContain("max-w-5xl");
-    expect(heading.parentElement?.className).toContain("lg:max-w-[42vw]");
-    expect(heading.parentElement?.className).toContain("lg:items-start");
+    // A Cobalt band from edge to edge; the text keeps the page's column.
+    const band = heading.closest("section");
+    expect(band).toHaveAttribute("data-theme", "cobalt");
+    expect(heading.closest(".max-w-6xl")).not.toBeNull();
     expect(heading.textContent).toBe("titleBeforetitleHighlighttitleAfter");
     expect(within(heading).getByText("titleHighlight")).toBeInTheDocument();
-    expect(screen.getByText("eyebrow")).toBeInTheDocument();
+    expect(screen.queryByText("eyebrow")).not.toBeInTheDocument();
     expect(screen.getByText("subhead")).toBeInTheDocument();
-    const primaryCta = screen.getByRole("link", { name: "primaryCta" });
-    expect(primaryCta).toHaveAttribute("href", "/signup");
-    expect(primaryCta).toHaveAttribute("data-variant", "default");
-    expect(primaryCta).toHaveAttribute("data-size", "lg");
-    expect(primaryCta).toHaveAttribute("data-typography", "marketing");
-    expect(
-      screen.queryByRole("link", { name: "secondaryCta" }),
-    ).not.toBeInTheDocument();
-    expect(screen.getByText("trustSources")).toBeInTheDocument();
-    expect(screen.getByText("trustReadOnly")).toBeInTheDocument();
-    expect(screen.getByText("trustPublishing")).toBeInTheDocument();
+    expect(screen.getByText("reassurance")).toBeInTheDocument();
+
+    // Launch: no account opening from the hero, a beta signup the nav
+    // links to.
+    expect(screen.getByText("badge")).toBeInTheDocument();
+    expect(screen.queryAllByRole("link")).toHaveLength(0);
+    const form = document.getElementById("beta");
+    expect(form?.tagName).toBe("FORM");
+    expect(within(form as HTMLElement).getByRole("button", { name: "cta" })).toBeInTheDocument();
+
+    // The mechanism moved below the hero (FlowSection); the hero is Cobalt.
+    expect(screen.queryByRole("figure")).not.toBeInTheDocument();
+    expect(heading.closest('[data-theme="cobalt"]')).not.toBeNull();
   });
 });

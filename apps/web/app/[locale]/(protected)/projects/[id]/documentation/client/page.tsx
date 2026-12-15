@@ -32,13 +32,13 @@ export default function ClientStepPage({
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight">{t("title")}</h2>
+        <h2 className="text-lg font-medium">{t("title")}</h2>
         {/* The frame: since when this is live, and — the atomic publication
             made legible — whether a newer version is ready but not yet shown. */}
         <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
           {published ? (
             <>
-              <CheckCircle2 className="size-4 shrink-0 text-primary" />
+              <CheckCircle2 className="size-4 shrink-0 text-tech" />
               {current?.publishedAt
                 ? t("liveSince", {
                     date: format.dateTime(new Date(current.publishedAt), {
@@ -62,10 +62,11 @@ export default function ClientStepPage({
         )}
       </div>
 
-      {/* The mirror renders in Lait, the client's material: what the
-          developer sees here is what the client sees, ground included. */}
+      {/* The mirror: the client's surface in a quiet hairline frame. Same
+          theme as the rest of the app since 2026-12-15, and no extra sheet
+          (unslop: one level of nesting less). */}
       {published ? (
-        <div data-theme="lait" className="rounded-lg bg-background p-4 text-foreground sm:p-5">
+        <div data-reader="client" className="rounded-xl border border-hairline p-4 text-foreground sm:p-5">
           <p className="mb-4 flex items-center gap-2 text-xs text-muted-foreground">
             <Eye className="size-3.5 shrink-0" />
             {t("throughTheirEyes")}

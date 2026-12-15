@@ -54,4 +54,30 @@ describe('MailerService', () => {
     ).rejects.toThrow('MAIL_FROM');
     expect(client.send).not.toHaveBeenCalled();
   });
+
+  it('sends the beta confirmation in the landing language', async () => {
+    const { client, service } = setup();
+
+    await service.sendBetaConfirmation({
+      to: 'camille@agence.fr',
+      locale: 'fr',
+    });
+
+    expect(client.send).toHaveBeenCalledWith({
+      from: 'Diaphane <invitations@mail.diaphane.fr>',
+      to: 'camille@agence.fr',
+      subject: 'Votre inscription à la bêta de Diaphane',
+      text: expect.any(String),
+      html: expect.any(String),
+    });
+  });
+
+  it('refuses the beta confirmation without a configured sender', async () => {
+    const { client, service } = setup({});
+
+    await expect(
+      service.sendBetaConfirmation({ to: 'camille@agence.fr', locale: 'en' }),
+    ).rejects.toThrow('MAIL_FROM');
+    expect(client.send).not.toHaveBeenCalled();
+  });
 });

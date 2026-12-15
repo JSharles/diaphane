@@ -1,91 +1,194 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Encre / Lait (2026-09-04, apps/web/DESIGN.md). Two materials, one set of
-   names: the material tokens below are the Encre values on :root and the
-   Lait values under [data-theme="lait"], and the shadcn variables read
-   them, so a component written once renders in either material. No hue
-   accent anywhere: the only warmth is the light behind the pane. */
+/* Encre / Lait (apps/web/DESIGN.md). Two materials, one set of names: the
+   material tokens below are the Encre values on :root and the Lait values
+   under [data-theme="lait"], and the shadcn variables read them, so a
+   component written once renders in either material. Since 2026-12-12 the
+   palette is "papier de nuit": warm graphite paper with grain, near-black
+   blocks, paper-coloured text. Since 2026-12-14 the brand colour is Cobalt,
+   with a pale Brume (the "d à bandes" mark, DESIGN.md § 1): Cobalt is a
+   fill on dark grounds, never a text, a line or an icon there. */
+
+/* Brand constants: identical in both themes. */
+:root {
+  --brand-cobalt: #1944f4;
+  --brand-cobalt-2: #2a52f5;
+  --brand-brume: #d7e1fb;
+  --brand-anthracite: #161617;
+  --brand-lait: #f0efeb;
+  --brand-bloc: #0d0d0e;
+  --brand-surface: #2a2a2d;
+}
+
 :root {
   --radius: 0.5rem;
+}
 
-  /* ── Encre: the developer's workspace ─────────────────────────────── */
-  --ground: #09101c;
-  --surface-1: #121a28;
-  --surface-2: #1a2333;
-  --surface-3: #232d3e;
-  --hairline: rgba(190, 215, 245, 0.11);
-  --hairline-strong: rgba(190, 215, 245, 0.18);
-  --text: #e8edf4;
-  --text-2: #a8b4c6;
-  --text-3: #7a8699;
-  --text-disabled: rgba(232, 237, 244, 0.38);
-  /* The machine blue lives in the machine register only: small monospace
-     text. Never a title, never a ground, never a button (DESIGN.md § 2). */
-  --machine: #8fb0d8;
-  --machine-dim: #1e3450;
-  /* The pane: floating layers only (dialog, side panel, command palette,
-     the landing hero). One per screen. */
-  --pane: rgba(255, 255, 255, 0.055);
-  --pane-line: rgba(190, 215, 245, 0.17);
-  --pane-highlight: rgba(255, 255, 255, 0.18);
+/* Graphite is the default (:root); data-theme="graphite" brings it back
+   inside a Lait page (the landing's nav and its product previews). */
+:root,
+[data-theme="graphite"] {
+  color-scheme: dark;
+
+  /* ── Encre, "papier de nuit" (2026-12-12): warm graphite paper ────── */
+  --ground: #161617;
+  /* Big blocks are cut into the page, darker than the ground (hub,
+     feature blocks, closing band). Near black, never pure black. */
+  --block: #0d0d0e;
+  --surface-1: #2a2a2d;
+  --surface-2: #323235;
+  --surface-3: #3c3c40;
+  --hairline: rgba(240, 239, 235, 0.1);
+  --hairline-strong: rgba(240, 239, 235, 0.18);
+  /* Paper becomes the ink: the text is the light paper of a-mate.tech. */
+  --text: #f0efeb;
+  --text-2: #b4b2ac;
+  --text-3: #8c8a85;
+  --text-disabled: rgba(240, 239, 235, 0.38);
+  /* The technical side: links, focus, step labels, technical text. Brume
+     on dark (Cobalt would die on Anthracite, 2.7:1). */
+  --tech: #d7e1fb;
+  --tech-veil: rgba(215, 225, 251, 0.08);
+  --tech-line: rgba(215, 225, 251, 0.3);
+  /* The client side on dark: Lait (a Cobalt dot on Anthracite breaks rule 2). */
+  --client: #f0efeb;
+  /* The machine register: small monospace, Brume. */
+  --machine: #d7e1fb;
+  --machine-dim: #3d3f45;
+  /* The pane: floating layers only. */
+  --pane: rgba(240, 239, 235, 0.05);
+  --pane-line: rgba(240, 239, 235, 0.14);
+  --pane-highlight: rgba(255, 255, 255, 0.12);
   --pane-shadow: inset 0 1px 0 var(--pane-highlight);
-  --overlay: rgba(9, 16, 28, 0.62);
-  /* The light: one static radial source per screen, always behind an
-     object. The bloom is the only glow, on the primary button's hover. */
-  --light: rgba(255, 226, 196, 0.17);
-  --bloom: 0 0 24px rgba(255, 226, 196, 0.12);
-  --ring-color: rgba(232, 237, 244, 0.6);
-  --action: #e8edf4;
-  --action-secondary: #8fb0d8;
-  --action-hover: #ffffff;
-  --action-active: #d6dde7;
-  --on-action: #09101c;
-  --success: #8bd4a5;
-  --success-bg: rgba(139, 212, 165, 0.12);
-  --warning: #f0b35a;
-  --warning-bg: rgba(240, 179, 90, 0.12);
-  --danger: #f07a6b;
-  --danger-bg: rgba(240, 122, 107, 0.12);
+  --overlay: rgba(13, 13, 14, 0.66);
+  /* Studio light: one soft source falling from the top of the page. */
+  --light: rgba(240, 239, 235, 0.08);
+  --ring-color: rgba(215, 225, 251, 0.75);
+  /* Primary action: a Cobalt fill with a Lait label, in both themes. */
+  --action: #1944f4;
+  --action-secondary: #d7e1fb;
+  --action-hover: #3358f6;
+  --action-active: #1236c8;
+  --on-action: #f0efeb;
+  /* Selection / current item on dark: Brume veil, Brume 3px mark, Lait text. */
+  --selection-bg: rgba(215, 225, 251, 0.1);
+  --selection-fg: #f0efeb;
+  --selection-mark: #d7e1fb;
+  --success: #aff9c2;
+  --success-bg: rgba(175, 249, 194, 0.1);
+  --warning: #f2d29b;
+  --warning-bg: rgba(242, 210, 155, 0.1);
+  --danger: #f2a3a0;
+  --danger-bg: rgba(242, 163, 160, 0.1);
+  /* Paper grain (after a-mate.tech): a light fibre and a black fibre, so
+     the texture shows without lifting the graphite to mid grey. */
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.94 0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0.13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --studio: radial-gradient(90% 55% at 50% -8%, rgba(240, 239, 235, 0.06), transparent 70%);
+  /* Cards are near-black blocks, darker than the ground. */
+  --card-surface: var(--block);
+  /* The mark on a dark ground: one colour, Lait (rule 1). */
+  --emblem-top: #f0efeb;
+  --emblem-bottom: #f0efeb;
 }
 
 
+/* ── Cobalt: the brand ground (landing hero and closing band only) ───── */
+/* Lait text and a Lait mark on Cobalt (rule 1), Brume for the quieter text
+   (5.06:1). The primary button turns Lait with a Cobalt label, so it still
+   reads on the Cobalt ground. */
+[data-theme="cobalt"] {
+  --ground: #1944f4;
+  --block: #1236c8;
+  --hairline: rgba(240, 239, 235, 0.22);
+  --hairline-strong: rgba(240, 239, 235, 0.4);
+  --text: #f0efeb;
+  --text-2: #d7e1fb;
+  --text-3: #d7e1fb;
+  --tech: #d7e1fb;
+  --client: #f0efeb;
+  --machine: #d7e1fb;
+  --ring-color: rgba(240, 239, 235, 0.8);
+  /* The button is Anthracite, so it stands apart from the Lait field next
+     to it (Jean-Charles, 2026-12-14). */
+  --action: #161617;
+  --action-hover: #2a2a2c;
+  --action-active: #0d0d0e;
+  --on-action: #f0efeb;
+  --danger: #f0efeb;
+  --emblem-top: #f0efeb;
+  --emblem-bottom: #f0efeb;
+  --grain-light: none;
+  --grain-deep: none;
+  --studio: none;
+}
+/* The field on Cobalt is a Lait sheet with ink text. */
+[data-theme="cobalt"] [data-slot="input"] {
+  background-color: #f0efeb;
+  border-color: transparent;
+  color: #1d1d1f;
+  &::placeholder {
+    color: #65635e;
+  }
+}
+
 /* ── Lait: the client's reading surface ──────────────────────────────── */
 [data-theme="lait"] {
-  --ground: #edf0f3;
-  --surface-1: #f5f7f9;
+  /* The paper itself (a-mate.tech #F0EFEB), ink on it. */
+  --ground: #f0efeb;
+  --block: #e6e4df;
+  --surface-1: #f7f6f3;
   --surface-2: #ffffff;
   --surface-3: #ffffff;
-  --hairline: rgba(18, 32, 47, 0.08);
-  --hairline-strong: rgba(18, 32, 47, 0.14);
-  --text: #12202f;
-  --text-2: #45526a;
-  --text-3: #5f6d7c;
-  --text-disabled: rgba(18, 32, 47, 0.38);
+  --hairline: rgba(29, 29, 31, 0.08);
+  --hairline-strong: rgba(29, 29, 31, 0.14);
+  --text: #1d1d1f;
+  --text-2: #4e4c48;
+  --text-3: #65635e;
+  --text-disabled: rgba(29, 29, 31, 0.38);
+  /* On paper the technical side is Cobalt (5.75:1), and so is the client
+     side's dot. */
+  --tech: #1944f4;
+  --tech-veil: rgba(25, 68, 244, 0.06);
+  --tech-line: rgba(25, 68, 244, 0.3);
+  --client: #1944f4;
   /* No machine in Lait: the client never sees the source. Kept readable
      so a stray monospace fails visibly rather than vanishing. */
-  --machine: #45526a;
-  --machine-dim: #b9c1d0;
+  --machine: #4e4c48;
+  --machine-dim: #c9c6bf;
   --pane: rgba(255, 255, 255, 0.64);
   --pane-line: rgba(255, 255, 255, 0.95);
   --pane-highlight: rgba(255, 255, 255, 0.95);
-  --pane-shadow: 0 0 0 1px rgba(18, 32, 47, 0.07), 0 28px 70px rgba(18, 32, 47, 0.1);
-  --overlay: rgba(237, 240, 243, 0.7);
+  --pane-shadow: 0 0 0 1px rgba(29, 29, 31, 0.07), 0 28px 70px rgba(29, 29, 31, 0.1);
+  --overlay: rgba(240, 239, 235, 0.7);
   --light: rgba(255, 255, 255, 0.85);
-  --bloom: none;
-  --ring-color: rgba(18, 32, 47, 0.45);
-  --action: #12202f;
-  --action-secondary: #45526a;
-  --action-hover: #1b2c40;
-  --action-active: #0b1520;
-  --on-action: #edf0f3;
-  --success: #1f7a4d;
-  --success-bg: rgba(31, 122, 77, 0.1);
+  --ring-color: rgba(25, 68, 244, 0.6);
+  --action: #1944f4;
+  --action-secondary: #1944f4;
+  --action-hover: #3358f6;
+  --action-active: #1236c8;
+  --on-action: #f0efeb;
+  /* Selection on paper: Brume with a Cobalt cue, never Brume alone (rule 3). */
+  --selection-bg: #d7e1fb;
+  --selection-fg: #1944f4;
+  --selection-mark: #1944f4;
+  --success: #1e7448;
+  --success-bg: rgba(30, 116, 72, 0.1);
   --warning: #8a5e0e;
   --warning-bg: rgba(138, 94, 14, 0.1);
   --danger: #b4443a;
   --danger-bg: rgba(180, 68, 58, 0.1);
-  --success-foreground: #edf0f3;
+  --success-foreground: #f0efeb;
+  --grain-light: none;
+  --grain-deep: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.11 0 0 0 0 0.1 0 0 0 0.3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --studio: none;
+  /* On paper, cards stay light sheets. */
+  --card-surface: var(--surface-1);
+  /* The mark on paper: two colours, Cobalt above (the technique),
+     Anthracite below (what the client reads). */
+  --emblem-top: #1944f4;
+  --emblem-bottom: #161617;
   color-scheme: light;
 }
 
@@ -94,10 +197,12 @@
    on :root would carry the Encre values into a Lait subtree. Declaring them
    for both materials lets each var() resolve against the tokens in scope. */
 :root,
-[data-theme="lait"] {
+[data-theme="graphite"],
+[data-theme="lait"],
+[data-theme="cobalt"] {
   --background: var(--ground);
   --foreground: var(--text);
-  --card: var(--surface-1);
+  --card: var(--card-surface);
   --card-foreground: var(--text);
   --popover: var(--surface-2);
   --popover-foreground: var(--text);
@@ -137,6 +242,19 @@
   --radius-pane: 1rem;
   /* Material tokens, usable directly: bg-surface-2, text-fg-3, border-hairline… */
   --color-ground: var(--ground);
+  --color-block: var(--block);
+  --color-cobalt: var(--brand-cobalt);
+  --color-cobalt-2: var(--brand-cobalt-2);
+  --color-brume: var(--brand-brume);
+  --color-anthracite: var(--brand-anthracite);
+  --color-lait: var(--brand-lait);
+  --color-tech: var(--tech);
+  --color-tech-veil: var(--tech-veil);
+  --color-tech-line: var(--tech-line);
+  --color-client: var(--client);
+  --color-selection: var(--selection-bg);
+  --color-selection-fg: var(--selection-fg);
+  --color-selection-mark: var(--selection-mark);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-surface-3: var(--surface-3);
@@ -207,12 +325,12 @@
   --duration-enter: 220ms;
 }
 
-/* The mechanics of the interface are monospace (DESIGN.md § 4): what is
-   operated, counted or dated is machine-set; what is read stays Spectral,
-   and the interface's prose stays Plex Sans. Normal case, no tracking. */
+/* Three registers (DESIGN.md § 4): what is read is Spectral, what is
+   operated (buttons, tabs, links) is Plex Sans, and only what the machine
+   counts, dates or produces is monospace. Normal case, no tracking. */
 @utility ui-control {
-  font-family: var(--font-machine);
-  font-size: 0.8125rem;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
   font-weight: 500;
   line-height: 1;
 }
@@ -242,13 +360,32 @@
   color: var(--machine);
 }
 
-/* The only glow: the primary button's hover. Never permanent. */
-@utility bloom {
-  box-shadow: var(--bloom);
+/* What the client reads carries no machine register (DESIGN.md § 2, rule 7):
+   inside a client reading surface the monospace falls back to Plex Sans. */
+[data-reader="client"] {
+  --font-machine: var(--font-ui);
+  --font-mono: var(--font-ui);
 }
 
 /* The pane: the frosted wall between the source and what is readable.
    Floating layers and the landing hero only, one per screen. */
+/* In the app, the light theme is plain paper: no grain (unslop pass,
+   2026-12-15: the dark fibre greyed the Lait). The dark theme keeps its grain. */
+[data-theme="lait"] [data-shell],
+[data-theme="lait"][data-shell] {
+  --grain-light: none;
+  --grain-deep: none;
+}
+
+/* The paper ground: the theme's ground colour with its grain and studio light.
+   Used where a wrapper paints its own background (app shell, client mirror). */
+@utility paper-ground {
+  background-color: var(--ground);
+  background-image: var(--grain-light), var(--grain-deep), var(--studio);
+  background-repeat: repeat, repeat, no-repeat;
+  background-size: 220px, 220px, 100% 900px;
+}
+
 @utility pane {
   background-color: var(--pane);
   border: 1px solid var(--pane-line);
@@ -264,14 +401,35 @@
 }
 
 @layer base {
+  /* Tailwind v4 gives buttons the default arrow. Anything that acts gets the
+     hand, like a link, so a button inside a clickable card never reads as
+     dead (2026-12-15). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    /* The paper: two fibres and the studio light, on the ground colour. */
+    background-image: var(--grain-light), var(--grain-deep), var(--studio);
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: 220px, 220px, 100% 900px;
   }
   html {
     scroll-behavior: smooth;
+  }
+  /* Large screens: the page grows with the viewport, but less than the
+     width does. Everything is sized in rem; above 1280 px the root size
+     rises from 16 px to 24 px at 2320 px, capped at 25 px, so a TV gets
+     bigger text without stretching edge to edge. */
+  @media (min-width: 1280px) {
+    html {
+      font-size: min(calc(16px + (100vw - 1280px) * 0.0077), 25px);
+    }
   }
 }
 

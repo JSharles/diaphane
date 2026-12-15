@@ -8,11 +8,11 @@ describe("DocumentPreview", () => {
 
     expect(screen.getByText("documentBadge")).toBeInTheDocument();
     expect(screen.getByText("sourceTitle")).toBeInTheDocument();
-    expect(screen.getByText("classifyTitle")).toBeInTheDocument();
-    expect(screen.getByText("structureTitle")).toBeInTheDocument();
-    expect(screen.getByText("simplifyTitle")).toBeInTheDocument();
+    expect(screen.getByText("storeTitle")).toBeInTheDocument();
+    expect(screen.getByText("referenceTitle")).toBeInTheDocument();
+    expect(screen.getByText("rubriqueTitle")).toBeInTheDocument();
     expect(screen.getByText("projectCategory")).toBeInTheDocument();
-    expect(screen.getByText("howCategory")).toBeInTheDocument();
+    expect(screen.getByText("auditCategory")).toBeInTheDocument();
     expect(screen.getByText("roadmapCategory")).toBeInTheDocument();
     expect(screen.getByText("controlText")).toBeInTheDocument();
   });

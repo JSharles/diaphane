@@ -117,11 +117,13 @@ describe("ClientContentPage", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("says what the client can see, and what waits for the developer", () => {
+  it("says what the client can see, without repeating it", () => {
     render(<ClientContentPage projectId="project-1" />);
 
     expect(screen.getByText("priority_published")).toBeVisible();
-    expect(screen.getByText("visibility_current_version_visible")).toBeVisible();
+    // "lit la version à jour" already says it: no second line that only
+    // swaps the verb.
+    expect(screen.queryByText("visibility_current_version_visible")).not.toBeInTheDocument();
   });
 
   // It used to announce "create your first section" above a section that

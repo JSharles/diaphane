@@ -2,7 +2,7 @@
 
 import {
   CheckCircle2,
-  CircleDashed,
+  Circle,
   Clock,
   HelpCircle,
   TriangleAlert,
@@ -14,9 +14,9 @@ import { cn } from "@/shared/lib/utils";
 import { useDocumentationWorkspace, useReferenceSummary } from "../hooks";
 import { STEP_KEYS, stepStates, type StepKey, type StepTone } from "../step-states";
 
-const TONE_ICON: Record<StepTone, typeof CircleDashed> = {
-  waiting: CircleDashed,
-  todo: CircleDashed,
+const TONE_ICON: Record<StepTone, typeof Circle> = {
+  waiting: Circle,
+  todo: Circle,
   working: Clock,
   attention: TriangleAlert,
   ready: CheckCircle2,
@@ -79,7 +79,7 @@ export function DocumentationRail({ projectId }: { projectId: string }) {
                 className={cn(
                   "relative z-10 flex size-7 shrink-0 items-center justify-center rounded-full text-[0.8125rem] font-medium",
                   active
-                    ? "bg-action text-on-action"
+                    ? "bg-tech text-ground"
                     : state.tone === "ready"
                       ? "bg-success-bg text-success"
                       : "bg-surface-2 text-fg-3",

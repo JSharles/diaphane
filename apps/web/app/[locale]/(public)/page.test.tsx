@@ -23,7 +23,7 @@ describe("LandingPage", () => {
     const ui = await LandingPage({ params: Promise.resolve({ locale: "fr" }) });
     render(ui);
 
-    expect(screen.getByRole("link", { name: "signUp" })).toHaveAttribute("href", "/signup");
+    expect(screen.getByRole("link", { name: "signUp" })).toHaveAttribute("href", "#beta");
     expect(screen.getByRole("link", { name: "logIn" })).toHaveAttribute(
       "href",
       "/login",
@@ -44,14 +44,9 @@ describe("LandingPage", () => {
       "#faq",
     );
     expect(screen.getByText("q1")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "primaryCta" })).toHaveAttribute(
-      "href",
-      "/signup",
-    );
-    expect(screen.getByRole("link", { name: "cta" })).toHaveAttribute(
-      "href",
-      "/signup",
-    );
+    // Launch: the hero and the closing band each carry the beta signup.
+    expect(screen.getAllByRole("button", { name: "cta" })).toHaveLength(2);
+    expect(document.getElementById("beta")?.tagName).toBe("FORM");
     expect(screen.getByText("statement")).toBeInTheDocument();
   });
 

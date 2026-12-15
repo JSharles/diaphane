@@ -61,7 +61,7 @@ export function DocumentarySourcesPage({ projectId }: { projectId: string }) {
           <div>
             <h2
               id="documents-title"
-              className="text-lg font-semibold tracking-tight"
+              className="text-lg font-medium"
             >
               {t("documentsTitle")}
             </h2>

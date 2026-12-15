@@ -45,7 +45,7 @@ export function DocumentStatus({
   if (status === "incorporated") {
     return (
       <span className={muted}>
-        <CheckCircle2 className="size-3.5 text-primary" />
+        <CheckCircle2 className="size-3.5 text-tech" />
         {t("statusIncorporated")}
       </span>
     );

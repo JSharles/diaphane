@@ -41,16 +41,21 @@ export default async function ProtectedLayout({
     // overflow-hidden here — this layout wraps every protected page, and
     // pages with more content than fits (e.g. Home with many projects)
     // must still be able to scroll normally.
-    // A client never sees the ink: their whole shell is Lait (DESIGN.md
-    // § 1), the developer's is Encre. Content sits in the 1120px measure
-    // with the workspace padding (24px, 48px from lg).
+    // One theme for developers and clients (2026-12-15): the shell follows
+    // the theme set on <html> (Lait, or Graphite in dark mode). A client
+    // still never sees the machine register (data-reader). Content sits in
+    // one 92.5rem measure with the workspace padding (24px, 48px from lg).
+    // One measure for every page (2026-12-15): the way back and the title sit
+    // at the same place wherever you are; a page caps its own content inside
+    // it, aligned left, never centred on its own.
     <div
-      data-theme={user.accountKind === "client" ? "lait" : undefined}
-      className="flex h-dvh flex-col bg-background text-foreground"
+      data-shell=""
+      data-reader={user.accountKind === "client" ? "client" : undefined}
+      className="flex h-dvh flex-col paper-ground text-foreground"
     >
       <TopNav user={user} />
       <div className="flex flex-1 flex-col overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 py-6 lg:px-12 lg:py-8">
+        <div className="mx-auto flex w-full max-w-[92.5rem] flex-1 flex-col px-6 py-6 lg:px-12 lg:py-8">
           {children}
         </div>
       </div>

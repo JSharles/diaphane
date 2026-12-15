@@ -246,7 +246,7 @@ export function RoadmapEditor({
                       state={state}
                       className={cn(
                         "static block transition-colors",
-                        !isCurrent && "hover:border-primary",
+                        !isCurrent && "hover:border-tech",
                       )}
                     />
                     <span className="sr-only">
@@ -268,7 +268,7 @@ export function RoadmapEditor({
                         aria-label={t("whenLabel")}
                         className={cn(
                           fieldClass,
-                          "-ml-2 text-xs uppercase tracking-wide text-muted-foreground",
+                          "-ml-2 ui-meta text-fg-3",
                         )}
                       />
                       <input
@@ -331,8 +331,8 @@ export function RoadmapEditor({
                               className={cn(
                                 "block size-1.5 rounded-full transition-colors",
                                 substep.id === section.currentMilestoneId
-                                  ? "bg-primary ring-2 ring-primary/20"
-                                  : "bg-muted-foreground/60 hover:bg-primary",
+                                  ? "bg-tech ring-2 ring-tech/20"
+                                  : "bg-muted-foreground/60 hover:bg-tech",
                               )}
                             />
                             <span className="sr-only">
@@ -373,7 +373,7 @@ export function RoadmapEditor({
                           aria-label={t("substepWhenLabel")}
                           className={cn(
                             fieldClass,
-                            "w-28 shrink-0 text-xs uppercase tracking-wide text-muted-foreground",
+                            "w-28 shrink-0 ui-meta text-fg-3",
                           )}
                         />
                         <div className="flex shrink-0 items-center opacity-0 transition-opacity focus-within:opacity-100 group-hover/substep:opacity-100">

@@ -96,7 +96,7 @@ export function ConnectionsCard() {
 
   return (
     <section className="flex flex-col">
-      <h2 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+      <h2 className="text-sm font-medium text-fg-2">
         {t("title")}
       </h2>
       <ConnectionRow

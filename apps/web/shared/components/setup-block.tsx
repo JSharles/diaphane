@@ -1,4 +1,4 @@
-import { CheckCircle2, CircleDashed, HelpCircle } from "lucide-react";
+import { CheckCircle2, HelpCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/shared/lib/utils";
 
@@ -12,8 +12,10 @@ export interface SetupFeeds {
   tone: SetupTone;
 }
 
+// Waiting carries no icon: a dashed circle read as a spinner, as if
+// something were loading, when nothing is.
 const TONE_ICON = {
-  waiting: CircleDashed,
+  waiting: null,
   live: CheckCircle2,
   unknown: HelpCircle,
 } as const;
@@ -46,41 +48,47 @@ export function SetupBlock({
   const Icon = feeds ? TONE_ICON[feeds.tone] : null;
 
   return (
-    <section className="flex flex-col gap-4 border-b border-hairline py-6 last:border-b-0">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-        <div className="flex min-w-0 flex-col gap-0.5 text-sm">
-          <span className="text-base font-medium text-foreground">{title}</span>
-          {description && <div className="text-[0.9375rem] text-fg-2">{description}</div>}
-        </div>
-        <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>
-      </div>
-
-      {feeds && Icon && (
-        <p
-          className={cn(
-            // Wraps under the control rather than pushing the block sideways,
-            // which is what keeps this readable at 390px.
-            // A solid hairline: the dotted separators are gone (DESIGN.md § 9).
-            "flex flex-wrap items-center gap-2 border-t border-hairline pt-3 text-[0.8125rem]",
-            feeds.tone === "live" ? "text-fg" : "text-fg-3",
-          )}
-        >
-          <Icon className="size-3.5 shrink-0" aria-hidden />
-          <span>{feeds.label}</span>
-          <span
+    <section className="flex flex-col gap-3 border-b border-hairline py-6 last:border-b-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+      <div className="flex min-w-0 flex-col gap-0.5 text-sm">
+        <span className="text-base font-medium text-foreground">{title}</span>
+        {description && <div className="text-[0.9375rem] text-fg-2">{description}</div>}
+        {feeds && (
+          // One quiet line under the description, not a second bordered row:
+          // what the input feeds, then its state. Wraps at 390px.
+          // The icon sits in the text's first line (inline, not a flex item),
+          // so a long label never leaves it alone on a line above.
+          <p
             className={cn(
-              // The status badge register: text plus an alpha ground, no
-              // border. Live is a success, the rest is neutral.
-              "rounded-sm px-2 py-0.5 font-medium",
-              feeds.tone === "live"
-                ? "bg-success-bg text-success"
-                : "bg-surface-2 text-fg-3",
+              "mt-1.5 text-[0.8125rem] leading-5",
+              feeds.tone === "live" ? "text-fg" : "text-fg-3",
             )}
           >
-            {feeds.state}
-          </span>
-        </p>
-      )}
+            {Icon && (
+              <Icon
+                className={cn(
+                  "me-1.5 inline-block size-3.5 align-[-0.125rem]",
+                  feeds.tone === "live" && "text-success",
+                )}
+                aria-hidden
+              />
+            )}
+            <span>{feeds.label}</span>
+            {/* Waiting is already said by the description above ("not
+                connected"), so its state is only read aloud. */}
+            {feeds.tone === "waiting" ? (
+              <span className="sr-only">{feeds.state}</span>
+            ) : (
+              <>
+                <span aria-hidden className="mx-1.5">·</span>
+                <span className={feeds.tone === "live" ? "text-success" : undefined}>
+                  {feeds.state}
+                </span>
+              </>
+            )}
+          </p>
+        )}
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-2">{children}</div>
     </section>
   );
 }

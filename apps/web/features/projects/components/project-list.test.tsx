@@ -194,7 +194,7 @@ describe("ProjectList", () => {
 
   it("opens the create-project dialog from the header button", async () => {
     mockedUseProjects.mockReturnValue({
-      data: [],
+      data: [{ id: "p1", title: "Projet", progressPercentage: null, meetingUrl: null, createdAt: "2026-12-08T10:00:00.000Z" }],
       isPending: false,
     } as unknown as ReturnType<typeof useProjects>);
     const user = userEvent.setup();

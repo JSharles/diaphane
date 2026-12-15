@@ -73,7 +73,10 @@ export default function ProjectPage({ params }: { params: Promise<{ id: string }
           title={project.title}
           action={
             project.meetingUrl ? (
-              <Button asChild size="sm">
+              // Outline, not Cobalt (unslop pass, 2026-12-15): a video
+              // link is not the page's main action, so it keeps the accent
+              // free.
+              <Button asChild size="sm" variant="outline">
                 <a href={project.meetingUrl} target="_blank" rel="noreferrer">
                   <Video className="size-4" />
                   {t("joinMeeting")}

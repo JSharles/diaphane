@@ -1,135 +1,70 @@
 ---
 name: Diaphane
-description: La tech, rendue lisible. Deux matières — Encre pour l'espace de travail du dev, Lait pour la lecture client — et une paroi entre les deux.
-version: 2026-09-04 — Encre / Lait v2 (révision de la palette et des registres typographiques)
+description: Tech made readable. Graphite night paper for the developer's workspace, Lait paper for what the client reads, Cobalt as the brand colour and Brume as its pale companion.
+version: 2026-12-14 — "Papier de nuit" (graphite) with the Cobalt brand ("d à bandes"). Replaces the eau / pousse lights (2026-12-12) and Encre / Lait v2 (2026-09-04).
+brand-kit: the brand kit's BRAND.md (2026-12-14) is the reference for the mark, the palette and the three rules below.
+source-of-truth: apps/web/app/globals.css (tokens). This file explains the rules; if a value here and globals.css disagree, globals.css wins and this file must be fixed.
 colors:
-  # ---------- ENCRE (espace de travail, mode par défaut de l'app) ----------
-  encre-ground: "#09101C"
-  encre-surface-1: "#121A28"
-  encre-surface-2: "#1A2333"
-  encre-surface-3: "#232D3E"
-  encre-hairline: "rgba(190, 215, 245, 0.11)"
-  encre-hairline-strong: "rgba(190, 215, 245, 0.18)"
-  encre-text: "#E8EDF4"
-  encre-text-2: "#A8B4C6"
-  encre-text-3: "#7A8699"
-  encre-text-disabled: "rgba(232, 237, 244, 0.38)"
-  encre-machine: "#8FB0D8"
-  encre-machine-dim: "#1E3450"
-  encre-pane: "rgba(255, 255, 255, 0.055)"
-  encre-pane-line: "rgba(190, 215, 245, 0.17)"
-  encre-pane-highlight: "rgba(255, 255, 255, 0.18)"
-  encre-overlay: "rgba(9, 16, 28, 0.62)"
-  encre-light: "rgba(255, 226, 196, 0.17)"
-  encre-bloom: "0 0 24px rgba(255, 226, 196, 0.12)"
-  encre-ring: "rgba(232, 237, 244, 0.60)"
-  encre-action: "#E8EDF4"
-  encre-action-secondary: "#8FB0D8"
-  encre-action-hover: "#FFFFFF"
-  encre-action-active: "#D6DDE7"
-  encre-on-action: "#09101C"
-  encre-success: "#8BD4A5"
-  encre-success-bg: "rgba(139, 212, 165, 0.12)"
-  encre-warning: "#F0B35A"
-  encre-warning-bg: "rgba(240, 179, 90, 0.12)"
-  encre-danger: "#F07A6B"
-  encre-danger-bg: "rgba(240, 122, 107, 0.12)"
-  # ---------- LAIT (lecture client, documents publiés) ----------
-  lait-ground: "#EDF0F3"
-  lait-surface-1: "#F5F7F9"
+  # ---------- GRAPHITE (developer workspace, default theme, :root) ----------
+  ground: "#161617"            # page ground, with paper grain + studio light
+  block: "#0D0D0E"             # big blocks cut into the page, darker than the ground
+  surface-1: "#2A2A2D"         # small UI: fields, hover rows
+  surface-2: "#323235"         # popovers, secondary buttons, hover
+  surface-3: "#3C3C40"         # active selection, tooltips
+  hairline: "rgba(240, 239, 235, 0.10)"
+  hairline-strong: "rgba(240, 239, 235, 0.18)"
+  text: "#F0EFEB"
+  text-2: "#B4B2AC"
+  text-3: "#8C8A85"
+  text-disabled: "rgba(240, 239, 235, 0.38)"
+  # ---------- BRAND (identical in both themes) ----------
+  cobalt: "#1944F4"            # brand fills, primary button, icon, top of the d on light grounds
+  cobalt-2: "#2A52F5"          # tonal bands on a Cobalt ground, decor only
+  brume: "#D7E1FB"             # pale blue: tech text on dark, "Technique" tags, selection tint
+  anthracite: "#161617"        # = ground; the ink of the logo
+  lait: "#F0EFEB"              # = Lait ground; text and the mark on dark
+  # ---------- GRAPHITE, continued ----------
+  tech: "#D7E1FB"              # technical side: links, focus, step labels (Brume)
+  tech-veil: "rgba(215, 225, 251, 0.08)"
+  tech-line: "rgba(215, 225, 251, 0.30)"
+  client: "#F0EFEB"            # client side's dot on dark (Lait)
+  machine: "#D7E1FB"           # small monospace only
+  machine-dim: "#3D3F45"       # decorative monospace, aria-hidden only
+  ring: "rgba(215, 225, 251, 0.75)"
+  action: "#1944F4"            # primary button: Cobalt
+  on-action: "#F0EFEB"         # primary button label: Lait
+  action-hover: "#3358F6"
+  action-active: "#1236C8"
+  action-secondary: "#D7E1FB"
+  selection-bg: "rgba(215, 225, 251, 0.10)"
+  selection-mark: "#D7E1FB"
+  success: "#AFF9C2"           # the old pousse green, kept as a status colour only
+  warning: "#F2D29B"
+  danger: "#F2A3A0"
+  overlay: "rgba(13, 13, 14, 0.66)"
+  # ---------- LAIT (client reading surface, [data-theme="lait"]) ----------
+  lait-ground: "#F0EFEB"       # the paper
+  lait-block: "#E6E4DF"
+  lait-surface-1: "#F7F6F3"
   lait-surface-2: "#FFFFFF"
-  lait-hairline: "rgba(18, 32, 47, 0.08)"
-  lait-hairline-strong: "rgba(18, 32, 47, 0.14)"
-  lait-text: "#12202F"
-  lait-text-2: "#45526A"
-  lait-text-3: "#5F6D7C"
-  lait-text-disabled: "rgba(18, 32, 47, 0.38)"
-  lait-pane: "rgba(255, 255, 255, 0.64)"
-  lait-pane-line: "rgba(255, 255, 255, 0.95)"
-  lait-pane-shadow: "0 0 0 1px rgba(18, 32, 47, 0.07), 0 28px 70px rgba(18, 32, 47, 0.10)"
-  lait-overlay: "rgba(237, 240, 243, 0.70)"
-  lait-light: "rgba(255, 255, 255, 0.85)"
-  lait-ring: "rgba(18, 32, 47, 0.45)"
-  lait-action: "#12202F"
-  lait-action-secondary: "#45526A"
-  lait-action-hover: "#1B2C40"
-  lait-action-active: "#0B1520"
-  lait-on-action: "#EDF0F3"
-  lait-success: "#1F7A4D"
-  lait-success-bg: "rgba(31, 122, 77, 0.10)"
+  lait-text: "#1D1D1F"         # ink
+  lait-text-2: "#4E4C48"
+  lait-text-3: "#65635E"
+  lait-tech: "#1944F4"         # Cobalt on paper, 5.75:1
+  lait-client: "#1944F4"
+  lait-action: "#1944F4"
+  lait-on-action: "#F0EFEB"
+  lait-selection-bg: "#D7E1FB" # always with a Cobalt cue (rule 3)
+  lait-selection-mark: "#1944F4"
   lait-warning: "#8A5E0E"
-  lait-warning-bg: "rgba(138, 94, 14, 0.10)"
   lait-danger: "#B4443A"
-  lait-danger-bg: "rgba(180, 68, 58, 0.10)"
+  # ---------- MARK ----------
+  emblem-top: "#F0EFEB"        # Graphite: Lait, one colour · Lait theme: Cobalt
+  emblem-bottom: "#F0EFEB"     # Graphite: Lait, one colour · Lait theme: Anthracite #161617
 typography:
-  voice-display:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "clamp(2.4rem, 4.5vw, 3.625rem)"
-    fontWeight: 300
-    lineHeight: 1.04
-    letterSpacing: "-0.01em"
-  voice-page:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "1.875rem"
-    fontWeight: 400
-    lineHeight: 1.15
-  voice-doc-title:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "1.625rem"
-    fontWeight: 400
-    lineHeight: 1.2
-  voice-doc-body:
-    fontFamily: "Spectral, Georgia, serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.6
-    maxWidth: "68ch"
-  ui-section:
-    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 500
-    lineHeight: 1.3
-  ui-title:
-    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 500
-    lineHeight: 1.3
-  ui-body:
-    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  ui-control:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.8125rem"
-    fontWeight: 500
-    lineHeight: 1
-  ui-meta:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.45
-  ui-badge:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.71875rem"
-    fontWeight: 400
-    lineHeight: 1.45
-  ui-eyebrow:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.78125rem"
-    fontWeight: 400
-    lineHeight: 1.45
-    color: "{colors.encre-machine}"
-  ui-caption:
-    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 400
-    lineHeight: 1.4
-  machine:
-    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.6
+  voice: "Spectral 300 / 400 (+ italic) — what is read: display, page titles, documents"
+  ui: "IBM Plex Sans 400 / 500 — what is operated: buttons, nav, fields, labels, cards"
+  machine: "IBM Plex Mono 400 — what the machine produces: dates, counters, refs. Never client side"
 rounded:
   sm: "0.375rem"
   md: "0.5rem"
@@ -139,301 +74,398 @@ rounded:
 motion:
   fast: "160ms cubic-bezier(0.2, 0, 0, 1)"
   enter: "220ms cubic-bezier(0.2, 0, 0, 1)"
-components:
-  button-primary:
-    backgroundColor: "{colors.encre-action}"
-    textColor: "{colors.encre-on-action}"
-    rounded: "{rounded.md}"
-    height: "2.25rem"
-    padding: "0 1rem"
-    hover: "{colors.encre-action-hover} + {colors.encre-bloom}"
-  button-secondary:
-    backgroundColor: "{colors.encre-surface-2}"
-    textColor: "{colors.encre-text}"
-    border: "1px {colors.encre-hairline}"
-    rounded: "{rounded.md}"
-    height: "2.25rem"
-    padding: "0 1rem"
-  button-ghost:
-    backgroundColor: "transparent"
-    textColor: "{colors.encre-text-2}"
-    hover: "{colors.encre-surface-1} + {colors.encre-text}"
-  card:
-    backgroundColor: "{colors.encre-surface-1}"
-    border: "1px {colors.encre-hairline}"
-    rounded: "{rounded.lg}"
-    padding: "1.25rem 1.5rem"
-    shadow: "none"
-  input:
-    backgroundColor: "{colors.encre-surface-1}"
-    textColor: "{colors.encre-text}"
-    border: "1px {colors.encre-hairline-strong}"
-    rounded: "{rounded.md}"
-    height: "2.25rem"
-    padding: "0 0.75rem"
-  pane:
-    backgroundColor: "{colors.encre-pane}"
-    border: "1px {colors.encre-pane-line}"
-    shadow: "inset 0 1px 0 {colors.encre-pane-highlight}"
-    rounded: "{rounded.pane}"
-    backdropFilter: "blur(22px) saturate(1.1)"
 ---
 
-# Diaphane — système visuel
+# Diaphane — visual system
 
-## 1. L'idée
+> **Current direction: "papier de nuit" (graphite), since 2026-12-12, with the Cobalt brand since
+> 2026-12-14.** A dark graphite studio with paper grain, near-black blocks, paper-coloured text,
+> a lowercase **d cut into bands** as the mark, **Cobalt** `#1944F4` as the brand colour and
+> **Brume** `#D7E1FB` as its pale companion. The eau / pousse lights are retired (pousse survives
+> only as the success colour).
+> **App themes (2026-12-15).** The connected app no longer splits developer (Graphite) and client
+> (Lait): everyone gets one theme, **Lait by default**, with **Graphite as the dark mode** (light, dark
+> or system, from the account menu; next-themes on `<html data-theme>`). The light app shell has no
+> grain. The developer's mirror of the client view is a hairline frame, not a second sheet. Landing
+> sections keep their own `data-theme` and never follow the choice. No offset "block" shadows behind
+> cards.
+> The earlier "Encre / Lait v2" direction (navy ink ground, amber light, no hue accent, glass nav)
+> is **retired**; see § 11. If you read "Encre" in a code comment, it is the old name of the
+> dark theme: read it as Graphite.
+>
+> Tokens live in `app/globals.css`. Palette board: https://claude.ai/artifact/UfWLfoiLzLESJWC6PXe1Bf
 
-Diaphane se place entre la tech et le client. Le système visuel est cette phrase, littéralement.
+## 1. The idea
 
-- **Encre** — le côté dev. L'espace de travail, là où l'on branche les sources, rédige et décide ce qui est publié. Sombre, bleu-nuit, avec la tech visible derrière en faible contraste.
-- **Lait** — le côté client. Les documents publiés, en lecture seule. Clair, blanc froid, dépoli, lisible par quelqu'un qui n'a jamais ouvert un terminal.
-- **La paroi** — le passage de l'un à l'autre. Une surface de verre dépoli : derrière, la source ; devant, ce qui est lisible. Elle apparaît sur la landing, dans les couches flottantes de l'app (dialogues, panneaux), et dans le pattern « source derrière, traduction devant » de l'éditeur.
+Diaphane sits between the tech and the client. The visual system says that literally.
 
-Le client ne voit jamais l'encre. Le dev voit les deux : son espace est sombre, et le document du client y apparaît comme une carte claire, la seule surface Lait dans l'Encre. C'est la porte.
+- **Graphite** is the developer's side: the workspace where sources are connected, text is
+  written, and the developer decides what gets published. A warm graphite paper, dark, textured,
+  like a studio at night. It is the default theme (`:root`).
+- **Lait** is the client's side: published documents, read-only. The same paper, but light
+  (`#F0EFEB`) with ink text (`#1D1D1F`). It is `data-theme="lait"`.
+- **Cobalt** (`#1944F4`) is the brand: the primary button, brand fills, the icon, the top of the
+  d. **Brume** (`#D7E1FB`) is its pale companion: technical text on dark, "Technique" tags,
+  selection tints. The mark carries the idea: on light grounds the d is **Cobalt above (the
+  technique), Anthracite below (what the client reads)**.
 
-**Ce que ce système remplace.** Le fond noir neutre (#0A0A0B) devient une encre bleue (#09101C). Le blanc froid de l'ancien système devient le blanc bleuté #E8EDF4. Il n'y a plus d'accent de teinte : la seule chaleur est la lumière derrière le verre. Urbanist et Geist Mono sont remplacés par Spectral, IBM Plex Sans et IBM Plex Mono. Les effets « optical memory » (rayons, iris, grain, halo, glow-medium/strong) disparaissent ; ce qui en survit est la discipline : mat par défaut, lumière localisée, et le test de suppression (retire l'effet, la composition doit tenir).
+The client never sees the graphite. The developer sees both: in the workspace, what the client
+will read appears as a Lait paper sheet. That sheet is the door (§ 7).
 
-## 2. Les cinq règles
+## 2. The rules
 
-1. **Le bleu clair n'existe que dans la machine.** `encre-machine` (#8FB0D8) ne colore que du monospace, petit : provenance, refs, compteurs de la couche machine. Jamais un titre, jamais un fond, jamais un bouton. La voix (Spectral) et les titres restent en `encre-text`.
-2. **Pas d'accent de teinte.** Aucune couleur de marque en texte ou en fond. L'action primaire est le blanc bleuté sur encre, l'encre sur lait. Les couleurs de statut (succès, attention, erreur) sont fonctionnelles, jamais décoratives, jamais sur un élément actionnable. L'information est neutre : le bleu est déjà le sol, il ne peut pas être un signal.
-3. **Le verre est rare.** Un seul `backdrop-filter` par écran, réservé aux couches flottantes (dialogue, panneau latéral, palette de commandes). Les cartes, listes et champs sont des surfaces plates.
-4. **Spectral n'est que la voix.** Le titre d'une page, le titre et le corps d'un document : ce qu'on lit, jamais ce qu'on manipule. Boutons, champs, labels, tableaux, badges : Plex Sans. Le poids 300 n'existe qu'au-dessus de 40 px.
-5. **Le client ne voit jamais la machine.** Aucun monospace, aucun hash, aucun chemin de fichier, aucun pourcentage de commits dans Lait. La provenance y est une phrase en Plex Sans (« Mis à jour à partir de 14 changements cette semaine »).
+1. **The two-colour d only on light grounds.** On Cobalt or Anthracite, the d goes one colour,
+   Lait. The Cobalt / Anthracite diptych lives only in the mark: never a two-colour button, a
+   gradient or a split fill.
+2. **Cobalt never on Anthracite** as text, a line, an icon or the mark (2.7:1). On dark grounds
+   Cobalt is a **fill** only (primary button, pill, band), carrying Lait text. Technical text,
+   links, focus and step labels on dark use `tech` (Brume).
+3. **Brume never alone on Lait** (1.1:1). Always with a Cobalt cue: a 3 px Cobalt left border,
+   Cobalt text, or a Cobalt outline.
+4. **Pousse green is only a status.** It survives as `success` (published, connected,
+   approved), never as a brand colour or a side marker.
+5. **Blocks are darker than the ground.** Big blocks (hub, product previews, steps, closing
+   band, cards) are cut into the page in `block` `#0D0D0E`, near-black, never pure black.
+   Lighter surfaces (`surface-1/2/3`) are for small UI only: fields, hover, menus, tooltips.
+6. **Spectral is only the voice.** Page titles, document titles and bodies: what is read, never
+   what is operated. Buttons, fields, labels, tables, badges: Plex Sans. Weight 300 only above 40 px.
+7. **Mono only for machine output.** Monospace marks what the machine counts, dates or produces.
+   Controls are never mono. The client never sees mono: under `data-reader="client"` the mono
+   font falls back to Plex Sans.
+8. **Concentric radii.** A rounded element inside a rounded container follows it (§ 5).
+9. **Content is true.** Landing previews show what the app really does. No invented metrics,
+   no fake client logos, no new sections unless asked.
 
-## 3. Couleurs
+## 3. Colour
 
-### Encre
+### Ground and texture
 
-| Token | Valeur | Rôle | Contraste sur ground |
-|---|---|---|---|
-| `encre-ground` | #09101C | Le sol de l'espace de travail | — |
-| `encre-surface-1` | #121A28 | Cartes, lignes de liste au survol, champs | — |
-| `encre-surface-2` | #1A2333 | Popovers, toasts, boutons secondaires, survol des cartes | — |
-| `encre-surface-3` | #232D3E | Sélection active, tooltips | — |
-| `encre-hairline` | bleu clair 11 % | Séparateurs, bordures de cartes | — |
-| `encre-hairline-strong` | bleu clair 18 % | Bordures de champs, cartes au survol | — |
-| `encre-text` | #E8EDF4 | Titres, corps, texte des contrôles | ≈15:1 |
-| `encre-text-2` | #A8B4C6 | Texte secondaire, descriptions, liens de nav | ≈9.6:1 |
-| `encre-text-3` | #7A8699 | Métadonnées, dates, pourcentages, placeholders | ≈5.9:1 |
-| `encre-machine` | #8FB0D8 | La seule couleur du registre machine : provenance, refs, chemins | ≈7:1 |
-| `encre-machine-dim` | #1E3450 | Monospace décoratif (la couche code de la landing), `aria-hidden` uniquement | ≈1.6:1, jamais pour de l'information |
-| `encre-pane` / `-line` / `-highlight` | white 5.5 % / bleu clair 17 % / white 18 % | La paroi : couches flottantes uniquement | — |
-| `encre-overlay` | ground 62 % | Voile sous un dialogue | — |
-| `encre-light` | rgba(255,226,196,.17) | La source de lumière : un dégradé radial, au plus un par écran | — |
-| `encre-bloom` | 0 0 24px rgba(255,226,196,.12) | Le seul glow : survol du bouton primaire | — |
-| `encre-ring` | text 60 % (#E8EDF4) | Anneau de focus, 2 px, offset 2 px | — |
-| `encre-action-secondary` | #8FB0D8 | Libellé du CTA secondaire de la landing | ≈7:1 |
+- **Ground:** `#161617`, a warm graphite.
+- **Paper grain** (after a-mate.tech): two SVG `feTurbulence` fibres tiled at 220 px on the body
+  (`--grain-light`, `--grain-deep`):
+  - a light fibre, `baseFrequency 0.9`, alpha **0.13**;
+  - a black fibre, `baseFrequency 0.75`, alpha **0.9**.
+  The black fibre gives texture without lifting the graphite to mid grey (a strong light grain
+  on a dark ground turns it grey; tried and rejected).
+- **Studio light:** one soft radial light falling from the top of the page (`--studio`,
+  `rgba(240,239,235,0.06)`), static.
+- Wrappers that paint their own background use the `paper-ground` utility.
 
-Surfaces : les valeurs hexa sont l'encre mélangée par paliers réguliers vers le bleu clair. Les utiliser en solide (pas en alpha) pour les cartes et champs, afin que le texte dessus reste prévisible.
+### Graphite tokens
 
-### Lait
-
-| Token | Valeur | Rôle | Contraste sur ground |
-|---|---|---|---|
-| `lait-ground` | #EDF0F3 | Le sol de la lecture client. Blanc **froid** : du verre, pas du papier | — |
-| `lait-surface-1` | #F5F7F9 | Encarts, blocs cités | — |
-| `lait-surface-2` | #FFFFFF | Cartes, champs (rares côté client) | — |
-| `lait-hairline` / `-strong` | ink 8 % / 14 % | Séparateurs / bordures | — |
-| `lait-text` | #12202F | Titres et corps de document | ≈14:1 |
-| `lait-text-2` | #45526A | Texte secondaire | ≈6.9:1 |
-| `lait-text-3` | #5F6D7C | Métadonnées uniquement, jamais en corps | ≈4.6:1 |
-| `lait-pane` / `-line` / `-shadow` | white 64 % / 95 % / ombre froide diffuse | La paroi côté clair (en-tête flottant, aperçu) | — |
-| `lait-action` / `-on-action` | #12202F / #EDF0F3 | Le rare bouton côté client (télécharger, imprimer) | — |
-| `lait-action-secondary` | #45526A | Libellé d'un CTA secondaire sur la matière claire | ≈6.9:1 |
-| `lait-ring` | ink 45 % | Focus | — |
-
-### Statuts
-
-Même sémantique dans les deux matières, valeurs différentes pour tenir le contraste. Texte + fond alpha, jamais de bordure colorée, jamais sur un bouton.
-
-| Statut | Encre | Lait | Usage |
-|---|---|---|---|
-| Succès | #8BD4A5 sur 12 % | #1F7A4D sur 10 % | Publié, connecté, terminé |
-| Attention | #F0B35A sur 12 % | #8A5E0E sur 10 % | Source désynchronisée, brouillon non publié depuis longtemps |
-| Erreur | #F07A6B sur 12 % | #B4443A sur 10 % | Échec de connexion, action destructive |
-| En attente / neutre | `text-3` sur `surface-2` | `text-3` sur `surface-1` | Branchement non configuré, « à commencer » |
-
-Le pill « En cours » actuel devient un statut neutre. La barre de progression n'a pas de couleur : piste `hairline`, remplissage `text`.
-
-### Ce qui n'existe plus
-
-`optical-light`, `optical-mid`, `cold-halo`, la trio iris, `gradient-from/via/to`, le grain, la vignette, `glow-medium`, `glow-strong`, `surface-client` (devenu `lait-ground`). Le focus doré des champs disparaît avec eux.
-
-## 4. Typographie
-
-Trois voix, trois familles, chargées via `next/font/google` et exposées en `--font-voice`, `--font-ui`, `--font-machine`.
-
-| Rôle | Famille | Où |
+| Token | Value | Role |
 |---|---|---|
-| **Voix** | Spectral 300 / 400 / 400 italique | Ce qu'on lit : display de la landing, titres de page, titres et corps de documents |
-| **Interface** | IBM Plex Sans 400 / 500 | Tout ce qu'on manipule : nav, boutons, champs, labels, cartes, badges, tableaux |
-| **Machine** | IBM Plex Mono 400 | La source : commits, chemins, identifiants. Espace de travail uniquement |
+| `ground` | #161617 | Page ground, with grain and studio light |
+| `block` | #0D0D0E | Big blocks and cards (`--card`), darker than the ground |
+| `surface-1` | #2A2A2D | Fields, hovered rows, muted areas |
+| `surface-2` | #323235 | Popovers, secondary buttons, hover |
+| `surface-3` | #3C3C40 | Active selection, tooltips |
+| `hairline` / `-strong` | paper 10 % / 18 % | Separators / field and hover borders |
+| `text` | #F0EFEB | Titles, body, control text. The paper becomes the ink |
+| `text-2` | #B4B2AC | Secondary text, descriptions, nav links |
+| `text-3` | #8C8A85 | Metadata, dates, placeholders |
+| `tech` | #D7E1FB (Brume) | Technical side: sources, links, focus, step labels, accent icons |
+| `tech-veil` / `tech-line` | Brume 8 % / 30 % | Very light tint, thin line |
+| `client` | #F0EFEB (Lait) | Client side's dot on dark (a Cobalt dot would break rule 2) |
+| `action` / `on-action` | #1944F4 / #F0EFEB | Primary button: Cobalt fill, Lait label (5.75:1) |
+| `action-hover` / `-active` | #3358F6 / #1236C8 | Primary button states (4.72:1 / 7.64:1) |
+| `selection-bg` / `-mark` | Brume 10 % / Brume | Current item: veil + 3 px left mark, Lait text |
+| `machine` | #D7E1FB | Small monospace only (provenance, refs) |
+| `machine-dim` | #3D3F45 | Decorative monospace, `aria-hidden` only |
+| `ring` | Brume 75 % | Focus ring, 2 px, offset 2 px |
 
-### Échelle
+Brand constants, identical in both themes: `cobalt` #1944F4, `cobalt-2` #2A52F5 (bands on a
+Cobalt ground), `brume` #D7E1FB, `anthracite` #161617, `lait` #F0EFEB. Forbidden pairs: Cobalt on
+Anthracite (2.73), Cobalt on `block` (2.94), Brume on Lait (1.14).
+| `overlay` | block 66 % | Veil under a dialog |
 
-| Style | Famille / poids | Taille / interligne | Usage |
+### Lait tokens (`data-theme="lait"`)
+
+| Token | Value | Role |
+|---|---|---|
+| `ground` | #F0EFEB | The paper |
+| `block` | #E6E4DF | Inset areas |
+| `surface-1` / `-2` / `-3` | #F7F6F3 / #FFFFFF / #FFFFFF | Sheets, cards, fields |
+| `text` / `-2` / `-3` | #1D1D1F / #4E4C48 / #65635E | Ink; `text-3` for metadata only |
+| `tech` / `client` | #1944F4 | Cobalt on paper (5.75:1): links, labels, the client dot |
+| `action` / `on-action` | #1944F4 / #F0EFEB | Same primary as Graphite: Cobalt fill, Lait label |
+| `selection-bg` / `-fg` / `-mark` | #D7E1FB / #1944F4 / #1944F4 | Brume with a Cobalt cue, never Brume alone |
+| `ring` | Cobalt 60 % | Focus |
+
+Lait has a faint dark grain, no light grain and no studio light.
+Use Lait for: the client reading view, the door card in the workspace, and the landing's paper
+sheets (product previews of what the client reads).
+
+### States
+
+Same meaning in both themes. Text + light background, never a coloured border, never on a button.
+In product previews, a state is a 6 px dot and a word (`StateLabel`), not a tinted pill.
+
+| State | Graphite | Lait | Use |
 |---|---|---|---|
-| `voice-display` | Spectral 300 | clamp 38–58 px / 1.04 | Landing uniquement |
-| `voice-page` | Spectral 400 | 30 / 1.15 | Titre de page dans l'app (« Vos projets », nom du projet) |
-| `voice-doc-title` | Spectral 400 | 26 / 1.2 | Titre d'un document, éditeur et vue client |
-| `voice-doc-body` | Spectral 400 | 17 / 1.6, mesure 68ch | Corps d'un document, éditeur et vue client |
-| `ui-section` | Plex Sans 500 | 17 / 1.3 | Titres de section (« Connexions », « Équipe ») |
-| `ui-title` | Plex Sans 500 | 16 / 1.3 | Titres de carte et de ligne |
-| `ui-body` | Plex Sans 400 | 15 / 1.5 | Texte courant de l'interface |
-| `ui-control` | **Plex Mono 500** | 13 / 1 | Boutons, onglets, liens de nav |
-| `marketing-action` | **Plex Sans 500** | 14 / 1 | CTA de la landing |
-| `ui-meta` | **Plex Mono 400** | 12 / 1.45 | Dates, compteurs, pourcentages, aide de champ |
-| `ui-badge` | **Plex Mono 400** | 11.5 / 1.45 | Badges de statut |
-| `ui-eyebrow` | **Plex Mono 400** | 12.5 / 1.45 | L'étiquette au-dessus d'un titre, en `encre-machine` |
-| `ui-caption` | Plex Sans 400 | 12 / 1.4 | Taille minimale, rare |
+| Success / published | #AFF9C2 on 10 % | #1E7448 on 10 % | Published, connected, approved |
+| Warning | #F2D29B on 10 % | #8A5E0E on 10 % | Out of sync, waits on the developer |
+| Danger | #F2A3A0 on 10 % | #B4443A on 10 % | Failed connection, destructive action |
+| Neutral / to review | `text-3` on `surface-2` | `text-3` on `surface-1` | Not configured, to start, to review |
+
+Progress bars have no colour: `hairline` track, `text` fill.
+
+## 4. Typography
+
+Three voices, three families, loaded with `next/font/google` and exposed as `--font-voice`,
+`--font-ui`, `--font-machine` (Tailwind `font-serif`, `font-sans`, `font-mono`; sans is the default).
+
+| Role | Family | Where |
+|---|---|---|
+| **Voice** | Spectral 300 / 400 / 400 italic | What is read: landing display, page titles, document titles and bodies |
+| **Interface** | IBM Plex Sans 400 / 500 | What is operated: nav, buttons, fields, labels, cards, badges, tables |
+| **Machine** | IBM Plex Mono 400 | What the machine produces: commits, paths, ids, dates, counters. Workspace only |
+
+### Scale
+
+| Style | Family / weight | Size / line height | Use |
+|---|---|---|---|
+| `voice-display` | Spectral 300 | clamp 38–58 px / 1.04 | Landing only |
+| `voice-page` | Spectral 400 | 30 / 1.15 | Page title in the app |
+| `voice-doc-title` | Spectral 400 | 26 / 1.2 | Document title, editor and client view |
+| `voice-doc-body` | Spectral 400 | 17 / 1.6, measure 68ch | Document body |
+| `ui-section` | Plex Sans 500 | 17 / 1.3 | Section titles |
+| `ui-title` | Plex Sans 500 | 16 / 1.3 | Card and row titles |
+| `ui-body` | Plex Sans 400 | 15 / 1.5 | Interface text |
+| `ui-control` | Plex Sans 500 | 14 / 1 | Buttons, tabs, nav links |
+| `marketing-action` | Plex Sans 500 | 14 / 1 | Landing CTAs |
+| `ui-meta` | Plex Mono 400 | 12 / 1.45 | Dates, counters, percentages, field help |
+| `ui-badge` | Plex Mono 400 | 11.5 / 1.45 | Status badges |
+| `ui-eyebrow` | Plex Mono 400 | 12.5 / 1.45 | Label above a title, in `machine` |
+| `ui-caption` | Plex Sans 400 | 12 / 1.4 | Minimum size, rare |
 | `machine` | Plex Mono 400 | 13 / 1.6 | Provenance, refs |
 
-### Les trois registres
+Sizes are in rem, never px, so the page scales on large screens (§ 5).
 
-La **mécanique** de l'interface est monospace, en casse normale et sans interlettrage : boutons de l'espace de travail, onglets, liens de nav (`ui-control`), dates, compteurs, pourcentages, aide de champ (`ui-meta`), badges (`ui-badge`), étiquettes au-dessus d'un titre (`ui-eyebrow`). Les CTA de la landing utilisent `marketing-action` : la même Plex Sans que l'interface, en 14 px medium, afin de porter une voix plus directe et commerciale. La **prose** de l'interface reste Plex Sans : `ui-section`, `ui-title`, `ui-body`, `ui-caption`, et le texte saisi dans un champ. La **voix** reste Spectral : `voice-display`, `voice-page`, `voice-doc-title`, `voice-doc-body`.
+### Don'ts
 
-### Interdits typographiques
+No uppercase labels. No positive letter-spacing. No weight above 500 in Plex or 400 in Spectral
+in the app. No monospace on the client side, and no monospace on a control.
 
-Pas de capitales en label (« BRANCHEMENTS » devient « Connexions » en `ui-section`). Pas d'interlettrage positif. Pas de graisse au-delà de 500 en Plex ni de 400 en Spectral dans l'app. Pas de monospace côté client : Lait n'a pas de registre machine.
+## 5. Shape, elevation, light, motion
 
-## 5. Formes, élévation, lumière, mouvement
+**Radii.** `sm` 6 px for badges and tooltips, `md` 8 px for controls and fields, `lg` 10 px for
+cards and toasts, `pane` 16 px for floating layers. `full` only for avatars and status dots.
 
-**Rayons.** `sm` 6 px pour badges et tooltips, `md` 8 px pour contrôles et champs, `lg` 10 px pour cartes et toasts, `pane` 16 px pour la paroi. `full` uniquement pour les avatars et les points de statut.
+**Concentric radii (rule, 2026-12-12, after Ariakit, @ariakitjs).** When a rounded element sits
+inside a rounded container: `inner = outer − padding − border`. A 12 px card with 4 px padding
+holds an 8 px child; a 12 px container with a 1 px border and 9 px padding holds a 2 px child.
+When the subtraction reaches 0 or less, the inner radius does not drop to 0: it takes about half
+the outer radius. When the edges are far apart (gap of at least twice the outer radius), the
+child keeps its own radius from the scale. Applied to dropdown and select items
+(8 − 1 − 4 = 3 px) and to the hero mechanism (5, 3 and 2 px). Apply it to every new nested component.
 
-**Élévation.** Par paliers de surface (ground → 1 → 2 → 3) et par hairline, jamais par ombre dans Encre. Une carte cliquable au survol : `surface-2` et `hairline-strong`, rien d'autre. Dans Lait, l'ombre existe une seule fois, sous la paroi (`lait-pane-shadow`).
+**Elevation.** By darkness and hairline, not by shadow, on Graphite: big blocks go *down*
+(`block`), small UI goes up (`surface-1/2/3`). A clickable card on hover: hairline-strong,
+nothing else. On Lait, a shadow exists only under a floating layer.
 
-**La paroi.** `encre-pane` + `encre-pane-line` + reflet `inset 0 1px 0 encre-pane-highlight` + `backdrop-filter: blur(22px) saturate(1.1)` (préfixe `-webkit-` inclus) + rayon `pane` (16 px). Autorisée sur : dialogue, panneau latéral, palette de commandes, et **la barre de navigation de la landing**, qui flotte au-dessus du hero plutôt que de s'y poser (révision 2026-09-04). Une par écran. Interdite sur cartes, champs, toasts, et sur la nav de l'espace de travail, qui reste posée sur le sol avec une hairline.
+**Floating layers.** Dialogs, side panels and the command palette use the `pane` utility:
+paper 5 % fill, paper 14 % line, inset top highlight, `backdrop-filter: blur(22px) saturate(1.1)`,
+radius `pane`. One per screen. Navigation bars are **not** glass: they are near-black blocks
+(`bg-block/90` with a light `backdrop-blur-sm`), because refracting glass doubled the text
+scrolling under it.
 
-**La lumière.** Au plus une source par écran, toujours *derrière* un objet et jamais globale. Sur la landing, c'est l'illustration du hero (`public/images/illustration.png`) : une onde de lignes pâles sur fond transparent, statique, débordant des deux côtés, percée en son centre pour qu'aucun mot ne se lise à travers une ligne ; dans l'app, derrière la porte (la carte du document client) ou derrière un état vide. Un dégradé radial en `encre-light`, statique. Aucune animation de lumière, aucune dépendance (`SideRays` / `ogl` sont retirés). Le seul glow est `encre-bloom` au survol du bouton primaire, jamais permanent.
+**Light.** One static studio light at the top of the page. `light-behind` (one radial source
+behind an object) is allowed once per screen. No animated light, no glow on any button.
 
-**Le test de suppression.** Pour chaque effet : retire-le, la composition doit tenir. Sinon, on refait la composition, pas l'effet.
+**The removal test.** For any effect: remove it; the composition must still hold. If not,
+redo the composition, not the effect.
 
-**Mouvement.** `fast` 160 ms pour survol, focus, changement d'état. `enter` 220 ms pour l'apparition d'un dialogue (opacité + translation 8 px). `prefers-reduced-motion` respecté partout. Pas de respiration, pas de pulsation, pas de rotation continue : le point de statut est fixe.
+**Large screens.** Everything is sized in rem. Above 1280 px the root font size grows from
+16 px to 24 px at 2320 px, capped at 25 px (`globals.css`).
 
-## 6. Composants
+**Motion.** `fast` 160 ms for hover, focus, state change. `enter` 220 ms for dialogs (opacity +
+8 px translate). `prefers-reduced-motion` everywhere. No breathing, no pulsing; status dots are fixed.
 
-Le stack est shadcn sur Tailwind ; les composants ci-dessous sont des surcharges des primitives shadcn, pas de nouveaux composants. Mapping des variables en § 9.
+## 6. Components
 
-### Bouton
+The stack is shadcn on Tailwind; these are overrides of shadcn primitives, not new components.
 
-| Variante | Repos | Survol | Actif | Focus | Désactivé |
+### Button
+
+| Variant | Rest | Hover | Active | Focus | Disabled |
 |---|---|---|---|---|---|
-| Primaire | `action` / `on-action` | `action-hover` + `bloom` | `action-active` | `ring` 2 px offset 2 px | opacité 38 %, pas de bloom |
-| Secondaire | `surface-2`, bordure `hairline`, `text` | `surface-3`, `hairline-strong` | `surface-3` | idem | idem |
-| Outline marketing | transparent, bordure `hairline-strong`, `action-secondary` | `surface-3`, `text` | `surface-3` | idem | idem |
-| Fantôme | transparent, `text-2` | `surface-1`, `text` | `surface-2` | idem | idem |
-| Destructif | transparent, bordure `hairline`, `danger` | `danger-bg` | `danger-bg` | idem | idem |
+| Primary (`default`) | Cobalt `action` / Lait `on-action` | `action-hover` | `action-active` | `ring` 2 px offset 2 px | 38 % opacity |
+| Secondary / outline | `surface-2`, `hairline` border, `text` | `surface-3`, `hairline-strong` | `surface-3` | same | same |
+| Ghost | transparent, `text-2` | `surface-1`, `text` | `surface-2` | same | same |
+| Destructive | transparent, `hairline`, `danger` | `danger-bg` | `danger-bg` | same | same |
 
-Tailles : `sm` 32 px, `md` 36 px, `lg` 44 px (landing). Rayon `md`. Police `ui-control` dans l'espace de travail et `marketing-action` pour les CTA de la landing. Chargement : spinner dans la couleur du texte, libellé conservé. Une seule action primaire par vue.
+One primary action per view. The primary button is one colour in both themes: Cobalt with a
+Lait label. Never a two-colour or gradient fill, never a glow. The former "brand" button (an
+eau / pousse ring) and the primary hover glow (`bloom`) were removed on 2026-12-14; a special
+button comes back only if a need shows up.
 
-### Champ
+**Padding follows the text (rule, 2026-12-12, after Ariakit).** Each text button sets only its
+vertical padding, in em, per size (`--py`: xs 0.3125em, sm 0.5625em, md 0.6875em, lg 1em). The
+sides are derived: `--px: calc(var(--py) + (1lh - 1cap) / 2)`. A leading or trailing icon sits
+in a `1lh` square with `margin-inline-start` (or `-end`) `calc(var(--py) - var(--px))`, so the
+gap to the edge equals `--py`. A transparent border keeps all variants the same height.
+Icon-only buttons stay fixed squares. Do not pass `h-*` or `px-*` to a button: change its size.
 
-`surface-1`, bordure `hairline-strong`, rayon `md`, hauteur 36 px, texte `ui-body` 15 px en `text`, placeholder `text-3`. Focus : bordure → `text-2`, `ring` 2 px. Erreur : bordure `danger`, message `ui-meta` en `danger` sous le champ. Aide : `ui-meta` en `text-3`. Label : `ui-meta` 500 en `text-2`, jamais en capitales.
+### Field
 
-### Carte
+`surface-1`, `hairline-strong` border, radius `md`, `ui-body` text, `text-3` placeholder.
+Focus: `ring` (Brume on Graphite, Cobalt on Lait). Error: `danger` border, `ui-meta` message in `danger`. Label: Plex Sans,
+`text-2`, never uppercase.
 
-`surface-1`, bordure `hairline`, rayon `lg`, padding 20 / 24 px, aucune ombre, jamais de verre. Cliquable : `surface-2` + `hairline-strong` au survol, `ring` au focus, l'ensemble de la carte est le lien. Titre `ui-title`, métadonnées `ui-meta` en `text-3`. L'icône dans un carré `surface-2` de 40 px disparaît : une carte de projet n'a pas besoin d'un pictogramme de dossier pour dire qu'elle est un projet.
+### Card
 
-### Dialogue et panneau latéral (la paroi)
+`block` background (`--card`), `hairline` border, radius `lg`, padding 20 / 24 px, no shadow,
+no glass. Clickable: `hairline-strong` on hover, `ring` on focus, the whole card is the link.
+No icon-in-a-square decoration. On Lait, cards are light sheets (`surface-1`).
 
-Voile `encre-overlay`. Contenu en `pane` (voir § 5), largeur 480 px (dialogue) ou 420 px (panneau), padding 28 / 32 px. Titre `ui-section`, corps `ui-body`, actions à droite, secondaire à gauche de la primaire. Entrée `enter`, sortie `fast`. Focus piégé, `Esc` ferme, le focus revient à l'élément déclencheur.
+### Dialog and side panel
 
-### Badge de statut
+`overlay` veil, `pane` content, 480 px (dialog) or 420 px (panel), padding 28 / 32 px. Title
+`ui-section`, body `ui-body`, actions on the right. Focus trapped, `Esc` closes, focus returns
+to the trigger.
 
-`ui-meta` 500, padding 2 / 8 px, rayon `sm`, texte + fond alpha selon § 3, pas de bordure. Un point de 6 px devant le libellé, fixe.
+### Status
 
-### Barre de progression
+Badge: `ui-meta` 500, padding 2 / 8 px, radius `sm`, text + light background (§ 3), no border.
+In previews: `StateLabel`, a 6 px dot (`tech` = developer board, `client` = client, warning =
+waits on the developer) and the word. The client dot is Lait on dark and Cobalt on paper.
 
-Hauteur 2 px, piste `hairline`, remplissage `text`, rayon `full`. Pourcentage en `ui-meta` `text-3` aligné à droite, sur la même ligne que le libellé, pas en dessous.
-
-### Ligne de liste
-
-Padding 16 px vertical, séparateur `hairline` plein (les pointillés disparaissent). Titre `ui-title`, description `ui-body` en `text-2` avec une icône 16 px en `text-3` devant, action ou statut aligné à droite et centré verticalement. Survol si cliquable : `surface-1` débordant de 12 px.
+**Tags (validated pair, not built yet).** Radius full, Plex Sans 500, 12 px, never mono on the
+client side. "Technique": Brume pill, Cobalt text. "Pour vous": Cobalt pill, Lait text.
 
 ### Navigation
 
-Transparente sur `ground`, hairline en bas, hauteur 56 px. Emblème 22 px en `text` (SVG inline ou masque CSS, pour éliminer le pervenche résiduel du PNG) + « Diaphane » `ui-title`. À droite : avatar 28 px `full` + nom `ui-body` en `text-2`. Aucune diffusion sur le wordmark.
+- **App:** near-black bar (`bg-block/90`), hairline below, 56 px, `DiaphaneLogo format="compact"`
+  20 px high.
+- **Landing:** floating near-black block inset from the edges, radius `2xl`, hairline border,
+  compact logo left, anchors centred, the two ways in on the right (primary button for the beta).
 
-### Toast, tooltip, onglets
+### Toast, tooltip, tabs, empty state
 
-Toast : `surface-2`, bordure `hairline-strong`, rayon `lg`, jamais de verre. Tooltip : `surface-3`, `text`, rayon `sm`, `ui-caption`. Onglets : texte `ui-control`, actif `text` avec soulignement 1 px `text`, inactif `text-2`.
+Toast: `surface-2`, `hairline-strong`, radius `lg`. Tooltip: `surface-3`, radius `sm`,
+`ui-caption`. Tabs: `ui-control`, active `text` with a 1 px underline, inactive `text-2`.
+Empty state: `ui-title`, one sentence in `text-2`, one primary action, no light behind.
 
-### État vide
+## 7. Signature patterns
 
-Titre `ui-title`, phrase `ui-body` en `text-2`, action primaire. C'est l'un des deux endroits où une source de lumière est permise derrière.
+### The door
 
-## 7. Les deux patterns signature
+What the client will read, shown inside the workspace: a Lait sheet (`data-theme="lait"`) on
+the graphite. Paper ground, ink text, radius `lg`, no border, no shadow; the contrast is enough.
+Title in `voice-doc-title`, a short excerpt in `voice-doc-body`, one metadata line, and
+"See as the client". Used by the current task card and the landing previews.
 
-### La porte
+### Source behind, translation in front
 
-La carte du document client, dans l'espace de travail. Elle est la seule surface Lait dans l'Encre : fond `lait-ground`, texte `lait-text`, rayon `lg`, aucune bordure, aucune ombre ; le contraste avec le sol suffit. Contenu : titre du document en `voice-doc-title`, deux lignes d'extrait en `voice-doc-body` 15 px, une ligne de métadonnées en `ui-meta` `lait-text-3` (« Publié le 2 septembre » ou « Aucun document, à commencer »), et l'action « Voir comme le client » en `lait-action`. La lumière de l'écran, s'il y en a une, est derrière cette carte. Elle remplace la carte « Documentation client » actuelle et la « Signature Card » à iris.
+In the editor: on the left, the written content in `voice-doc-body`; on the right, a 240 px
+provenance column in `machine` (commits, Notion pages, board cards this block comes from).
+Discreet at rest, `text-2` on hover or focus. Below 900 px, the column folds under the block with
+a counter ("3 sources"). On publish the column disappears: in Lait it becomes a Plex Sans
+sentence ("Updated from 14 changes this week").
 
-### Source derrière, traduction devant
+### The landing (2026-12-14)
 
-Le bloc de l'éditeur. À gauche, le contenu rédigé en `voice-doc-body`. À droite, une colonne de provenance de 240 px en `machine` `encre-machine` : les commits, pages Notion ou cartes de board dont ce bloc est issu, chacun sur une ligne, hash ou identifiant en tête. Au repos, la colonne est présente mais discrète ; au survol ou au focus du bloc, ses textes passent en `text-2` et une hairline relie le bloc à ses sources. En dessous de 900 px, la colonne passe sous le bloc, repliée, avec un compteur (« 3 sources »). À la publication, la colonne disparaît : dans Lait, elle devient une phrase en Plex Sans.
+The landing is on **Lait** paper (`data-theme="lait"` on `<main>`, flat, no grain), ink text.
+Three grounds sit on it:
+- **The hero** is a **Cobalt band from edge to edge** (`data-theme="cobalt"`), running up under
+  the floating nav and filling the whole first screen (`min-h-svh`), like the brand banner (no light ground shows above or beside it): the promise
+  on the left in Lait (Spectral display), the subhead in Brume, the beta badge and reassurance in
+  mono Brume, a Lait field and a Lait button with a Cobalt label. On the right, from `lg`, the band
+  motif in Cobalt 2 and a large Brume d cut by the edge (`aria-hidden`); never behind the text.
+- **The product's mechanism** (`HeroFlow`) sits just under the hero, in a rounded **Graphite** block
+  (`data-theme="graphite"`), seen after the first scroll. The nav and the product previews
+  (`ai-preview`, `document-preview`) are Graphite too: they show the developer's side.
+- **The closing band** is a Cobalt band from edge to edge, content centred, answering the hero.
 
-C'est la landing devenue fonctionnalité : la tech derrière, en faible contraste ; ce qui se lit, devant.
+The landing nav is an opaque `block` (no transparency over the Cobalt, which would tint it navy).
 
-## 8. Les deux coquilles
+The `cobalt` theme exists for these two marketing blocks only; the app ground stays Graphite.
 
-### Espace de travail (Encre)
+### Side touches on the landing
 
-Nav § 6. Contenu en 1120 px max, padding 24 px (48 px ≥ 1024 px). En-tête de page : fil d'Ariane en `ui-meta` `text-3` (« ← Vos projets »), titre `voice-page`, action primaire alignée à droite sur la ligne du titre. Sections séparées par une hairline et 40 px, titre `ui-section`. Grille de cartes 1 → 2 → 3 colonnes, gap 20 px.
+Small markers carry the side: step labels, eyebrow dots, short lines above titles, FAQ group
+labels, the open chevron, the closing badge. `tech` (Brume) for what the developer does,
+`client` (Lait) for what the client gets. Keep them small and rare so the page stays mostly
+monochrome graphite; the only saturated colour on the dark page is the Cobalt fill of the
+primary button.
 
-### Lecture client (Lait)
+### The band motif (from the brand kit, not built yet)
 
-Pas de nav applicative. En-tête : nom du projet `ui-title`, « Documents publiés par {prénom} » `ui-meta` `lait-text-3`, à droite « Mis à jour le … ». Sommaire optionnel à gauche en `ui-meta`, colonne de lecture 68ch centrée, titres `voice-doc-title`, corps `voice-doc-body`, encarts en `surface-1`. Pied de page « Publié avec Diaphane » en `ui-caption`. Aucun monospace, aucun bouton hormis télécharger / imprimer.
+The rule of the mark extended into columns, always one colour and quiet: the band separator in
+Cobalt between sections of a client document, the empty state (Surface bands on Anthracite) and
+the loading bar (Surface bands filled in Cobalt). Never behind body text, never animated except
+the loading bar. Generator: the kit's `bands.ts`.
 
-## 9. Migration
+## 8. The mark
 
-### Correspondance des tokens
+"D à bandes": a sphere of horizontal bands, split on its vertical axis with the bands offset by
+one step from one half to the other, fitted to a lowercase d. The word « iaphane » is Manrope
+Medium, outlined (never set in a live font; Manrope is not loaded). Component:
+`shared/components/diaphane-mark.tsx`: `DiaphaneLogo` (`standard`, from 120 px wide; `compact`,
+from 72 px) and `DiaphaneMark` (`complet` from 32 px high, `petit` from 16 px). Never redraw or
+edit the paths. Colours come from `--emblem-top` / `--emblem-bottom`: Lait / Lait on Graphite
+(rule 1), Cobalt / Anthracite on Lait. Clear space: the height of the d bowl on every side.
 
-| Ancien | Nouveau |
+Icons: `app/favicon.ico`, `app/icon.svg` (a Cobalt rounded square with a Lait petit d),
+`app/apple-icon.png`, and `public/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` listed in
+`app/manifest.ts`.
+
+## 9. The two shells
+
+### Workspace (Graphite)
+
+Nav § 6. Content max 92.5rem on every page, padding 24 px (48 px from 1024 px); pages cap their own content aligned left, never centred, so the way back (BackLink) and the title sit at the same place everywhere. Page header: breadcrumb in
+`ui-meta` `text-3`, title `voice-page`, primary action on the right. Sections separated by a
+hairline and 40 px. Card grid 1 → 2 → 3 columns, gap 20 px.
+
+### Client reading (Lait)
+
+`data-theme="lait"` and `data-reader="client"`. No app nav. Header: project name `ui-title`,
+"Documents published by {first name}" and "Updated on …" in `text-3`. Reading column 68ch,
+titles `voice-doc-title`, body `voice-doc-body`. Footer "Published with Diaphane" in `ui-caption`.
+No monospace, no button except download / print.
+
+## 10. Do / Don't
+
+| Do | Don't |
 |---|---|
-| `background-black` | `encre-ground` |
-| `elevated-surface` | `encre-surface-1` |
-| `soft-surface` | `encre-surface-2` |
-| `recessed-black` | `encre-surface-1` (le palier « recessed » disparaît) |
-| `primary-text` / `secondary-text` / `faint-text` | `encre-text` / `encre-text-2` / `encre-text-3` |
-| `pure-white` | `encre-action-hover` |
-| `optical-light`, `optical-mid`, `cold-halo` | supprimés ; lumière → `encre-light`, focus → `encre-ring` |
-| `glass`, `glass-border` | `encre-pane`, `encre-pane-line` (couches flottantes uniquement) |
-| `surface-client` | `lait-ground` |
-| `subtle-border` / `input-border` | `encre-hairline` / `encre-hairline-strong` |
-| `destructive` / `success` | `encre-danger` / `encre-success` |
-| `iris-*`, `gradient-*` | supprimés |
+| Graphite ground with grain, near-black blocks | Navy or blue-tinted grounds, pure black |
+| Cobalt as a fill on dark, `tech` (Brume) for text and lines | Cobalt text, lines, icons or the mark on Anthracite |
+| The two-colour d on light grounds only, Lait on dark | The two-colour d on Anthracite or Cobalt, Brume alone on Lait |
+| One primary action per view, Cobalt + Lait | Two-colour or gradient buttons, glows on buttons |
+| Glass on floating layers only, once per screen | Glass on navs, cards, fields, toasts |
+| Spectral for page titles and documents | Spectral in a button, label or table |
+| Mono for machine output, in the workspace | Mono on controls or on the client side |
+| Concentric radii | A child radius that ignores its container |
+| Sizes in rem | Fixed px sizes that do not scale |
+| True content in previews | Invented metrics, fake logos, sections nobody asked for |
+| The removal test before any effect | Strengthening an effect to save a composition |
 
-### Variables shadcn (mode Encre)
+## 11. Archive: Encre / Lait v2 (retired)
 
-`--background` encre-ground · `--foreground` encre-text · `--card` encre-surface-1 · `--card-foreground` encre-text · `--popover` encre-surface-2 · `--muted` encre-surface-1 · `--muted-foreground` encre-text-3 · `--border` encre-hairline · `--input` encre-hairline-strong · `--ring` encre-ring · `--primary` encre-action · `--primary-foreground` encre-on-action · `--secondary` encre-surface-2 · `--secondary-foreground` encre-text · `--accent` encre-surface-2 · `--accent-foreground` encre-text · `--destructive` encre-danger · `--radius` 0.625rem.
+Kept for history only. Do not design from it. The full text is in git history
+(`git log -- apps/web/DESIGN.md`, before 2026-12-13).
 
-Le mode Lait est un `data-theme="lait"` posé sur la route client, avec les mêmes variables remappées sur les tokens `lait-*`.
+From 2026-09-04 to 2026-12-12 the dark theme was called **Encre**: a navy ink ground `#09101C`
+with blue-tinted surfaces (`#121A28` / `#1A2333` / `#232D3E`), blue-white text `#E8EDF4`, a
+single warm amber light `rgba(255,226,196,.17)`, a rule of "no hue accent", a glass landing nav,
+and a cold-white Lait (`#EDF0F3`, ink `#12202F`).
 
-### Polices
+What replaced what:
 
-`next/font/google` : Spectral (300, 400, italique 400) → `--font-voice` ; IBM Plex Sans (400, 500) → `--font-ui` ; IBM Plex Mono (400) → `--font-machine`. Urbanist et Geist Mono sont retirés, ainsi que leurs références Tailwind.
-
-### À supprimer
-
-Urbanist, Geist Mono, les tokens optiques et la trio iris, `SideRays` / `hero-rays.tsx` et la dépendance `ogl`, le grain et la vignette, les utilitaires `glow-*` sauf `bloom`, la barre de nav en verre, les eyebrows mono en capitales, les séparateurs pointillés, les icônes en carré dans les cartes, le focus doré, `brand-logo.png` (remplacé par l'emblème SVG).
-
-### Ordre
-
-1. Tokens, variables shadcn, polices, mode `lait`. Rien d'autre ne change encore.
-2. Surcharges des primitives : bouton, champ, carte, dialogue, badge, progression, ligne de liste, nav.
-3. Coquilles : espace de travail, lecture client.
-4. Écrans, dans cet ordre : liste des projets, projet, dialogue nouveau projet, éditeur (avec le pattern source / traduction), vue client, puis les sections de la landing sous le hero.
-
-## 10. Faire / Ne pas faire
-
-| Faire | Ne pas faire |
+| Retired (Encre / Lait v2) | Current (Graphite / Lait) |
 |---|---|
-| Une seule action primaire par vue, en blanc bleuté | Un accent de teinte, sur quoi que ce soit |
-| Le verre sur les couches flottantes, une fois par écran | Du verre sur une carte, une nav, un champ, un toast |
-| Spectral pour les titres de page et les documents | Spectral dans un bouton, un label, un tableau |
-| Le mono pour la provenance, dans l'espace de travail | Du mono côté client, ou comme label d'interface |
-| Une lumière derrière un objet, statique | Une lumière globale, animée, ou sur du texte |
-| Des surfaces solides par paliers | Des ombres dans Encre, des dégradés nommables |
-| Des statuts en texte + fond alpha | Des statuts sur un bouton, ou en bordure colorée |
-| Le test de suppression avant tout effet | Renforcer un effet pour sauver une composition |
+| Navy ground `#09101C` | Graphite `#161617` with paper grain |
+| Surfaces lighter than ground for cards | Cards and big blocks darker than ground (`#0D0D0E`) |
+| Text `#E8EDF4` / `#A8B4C6` / `#7A8699` | `#F0EFEB` / `#B4B2AC` / `#8C8A85` |
+| "No hue accent" | Eau `#AAEEFF` and pousse `#AFF9C2` as touches |
+| Machine blue `#8FB0D8` | Machine `#9EC4D8` |
+| Amber light and amber bloom | Neutral studio light, paper bloom |
+| Glass landing nav | Near-black block nav |
+| Cold-white Lait `#EDF0F3` / ink `#12202F` | Paper Lait `#F0EFEB` / ink `#1D1D1F` |
+| Status: `#8BD4A5` / `#F0B35A` / `#F07A6B` | pousse / `#F2D29B` / `#F2A3A0` |
+
+The material token names in code no longer carry an `encre-` prefix (`--ground`, `--surface-1`,
+`--text`…). Two code comments still say "Encre" (`app/[locale]/(protected)/layout.tsx`,
+`features/current-task/components/current-task-card.tsx`); they mean the Graphite theme.

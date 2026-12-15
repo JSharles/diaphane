@@ -64,7 +64,7 @@ describe("ClientTimeline", () => {
       <ClientTimeline milestones={milestones} currentMilestoneId={null} />,
     );
 
-    expect(container.querySelectorAll(".bg-primary")).toHaveLength(0);
+    expect(container.querySelectorAll(".bg-tech")).toHaveLength(0);
   });
 
   // One node carries the accent, and only one — the answer to "where are we?"
@@ -77,7 +77,7 @@ describe("ClientTimeline", () => {
       />,
     );
 
-    expect(container.querySelectorAll(".bg-primary")).toHaveLength(1);
+    expect(container.querySelectorAll(".bg-tech")).toHaveLength(1);
     expect(container.querySelectorAll(".bg-muted-foreground")).toHaveLength(1);
   });
 
@@ -86,7 +86,7 @@ describe("ClientTimeline", () => {
       <ClientTimeline milestones={milestones} currentMilestoneId="vanished" />,
     );
 
-    expect(container.querySelectorAll(".bg-primary")).toHaveLength(0);
+    expect(container.querySelectorAll(".bg-tech")).toHaveLength(0);
     expect(screen.getByText("Cadrage")).toBeInTheDocument();
   });
 
@@ -178,7 +178,7 @@ describe("what sits inside a milestone", () => {
 
     // One accent on the phase, one on the step: the phase in progress and the
     // step in progress can never disagree, because they are resolved together.
-    expect(container.querySelectorAll(".bg-primary")).toHaveLength(2);
+    expect(container.querySelectorAll(".bg-tech")).toHaveLength(2);
     // Cadrage is behind it, and so is Feature 1.
     expect(container.querySelectorAll(".bg-muted-foreground")).toHaveLength(2);
   });
@@ -205,7 +205,7 @@ describe("what sits inside a milestone", () => {
     );
 
     // The phase itself, and neither of its steps.
-    expect(container.querySelectorAll(".bg-primary")).toHaveLength(1);
+    expect(container.querySelectorAll(".bg-tech")).toHaveLength(1);
   });
 
   it("lets the developer move the position onto a step", async () => {
