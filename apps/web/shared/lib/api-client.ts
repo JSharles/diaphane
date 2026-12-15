@@ -40,15 +40,18 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
   const locale =
     typeof document !== "undefined" ? document.documentElement.lang : undefined;
 
+  // A FormData body (a file upload) goes as is: the browser writes its own
+  // multipart Content-Type, boundary included.
+  const isForm = typeof FormData !== "undefined" && body instanceof FormData;
   const res = await fetch(`${API_URL}${path}`, {
     ...rest,
     credentials: "include",
     headers: {
-      ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+      ...(body !== undefined && !isForm ? { "Content-Type": "application/json" } : {}),
       ...(locale ? { "X-Interface-Locale": locale } : {}),
       ...headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    body: isForm ? body : body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   if (!res.ok) {

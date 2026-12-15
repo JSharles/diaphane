@@ -860,6 +860,14 @@
     "saved": "Enregistré",
     "clear": "Effacer",
     "emailTaken": "Cette adresse est déjà utilisée par un autre compte.",
+    "photo": {
+      "add": "Ajouter une photo",
+      "change": "Changer la photo",
+      "remove": "Retirer",
+      "fromGithub": "Votre photo vient de votre compte GitHub.",
+      "unreadable": "Ce fichier n’est pas une photo lisible. Essayez un JPEG ou un PNG.",
+      "tooLarge": "Cette photo est trop lourde."
+    },
     "Connections": {
       "title": "Connexions",
       "github": "GitHub",

@@ -17,6 +17,12 @@ vi.mock("@/features/auth/components/profile-fields", () => ({
   ProfileFields: () => <div>profile-fields</div>,
 }));
 
+vi.mock("@/features/auth/components/profile-photo", () => ({
+  ProfilePhoto: ({ user }: { user: { firstName: string } }) => (
+    <div>profile-photo:{user.firstName}</div>
+  ),
+}));
+
 vi.mock("@/features/connections/components/connections-card", () => ({
   ConnectionsCard: () => <div>connections-card</div>,
 }));
@@ -39,7 +45,7 @@ describe("ProfilePage", () => {
     expect(container.querySelector('[data-slot="skeleton"]')).toBeInTheDocument();
   });
 
-  it("renders the user's name, email, and avatar initials once loaded, plus the editable fields", () => {
+  it("renders the photo header and the editable fields once loaded, in that order", () => {
     mockedUseCurrentUser.mockReturnValue({
       isPending: false,
       data: { firstName: "Jean", lastName: "Charles", email: "jc@example.com", image: null },
@@ -47,10 +53,9 @@ describe("ProfilePage", () => {
 
     render(<ProfilePage />);
 
-    expect(screen.getByText("Jean Charles")).toBeInTheDocument();
-    expect(screen.getByText("jc@example.com")).toBeInTheDocument();
-    expect(screen.getByText("JC")).toBeInTheDocument();
-    expect(screen.getByText("profile-fields")).toBeInTheDocument();
+    const photo = screen.getByText("profile-photo:Jean");
+    const fields = screen.getByText("profile-fields");
+    expect(photo.compareDocumentPosition(fields) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("shows no tool connections: they live in the settings now", () => {
