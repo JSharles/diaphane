@@ -80,4 +80,36 @@ describe('MailerService', () => {
     ).rejects.toThrow('MAIL_FROM');
     expect(client.send).not.toHaveBeenCalled();
   });
+
+  it('sends the password reset link in the asked language', async () => {
+    const { client, service } = setup();
+    const link = new URL('http://localhost:3000/en/reset-password?token=abc');
+
+    await service.sendPasswordReset({
+      to: 'sophie@cabinet.fr',
+      locale: 'en',
+      link,
+    });
+
+    expect(client.send).toHaveBeenCalledWith({
+      from: 'Diaphane <invitations@mail.diaphane.fr>',
+      to: 'sophie@cabinet.fr',
+      subject: 'Choose a new Diaphane password',
+      text: expect.stringContaining(link.toString()),
+      html: expect.stringContaining(link.toString()),
+    });
+  });
+
+  it('refuses the password reset without a configured sender', async () => {
+    const { client, service } = setup({});
+
+    await expect(
+      service.sendPasswordReset({
+        to: 'sophie@cabinet.fr',
+        locale: 'fr',
+        link: new URL('http://localhost:3000/fr/reset-password?token=abc'),
+      }),
+    ).rejects.toThrow('MAIL_FROM');
+    expect(client.send).not.toHaveBeenCalled();
+  });
 });

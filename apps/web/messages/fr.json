@@ -248,7 +248,8 @@
       "submitPending": "Connexion…",
       "noAccount": "Pas de compte ? Demandez à la personne qui gère votre projet de vous envoyer une invitation.",
       "emailInvalid": "Saisissez une adresse email valide",
-      "passwordRequired": "Le mot de passe est requis"
+      "passwordRequired": "Le mot de passe est requis",
+      "forgot": "Mot de passe oublié ?"
     },
     "SignupPage": {
       "title": "S’inscrire"
@@ -264,6 +265,30 @@
       "developerHint": "avec GitHub",
       "client": "Client",
       "clientHint": "avec votre invitation"
+    },
+    "ForgotPassword": {
+      "title": "Mot de passe oublié",
+      "intro": "Saisissez l’adresse de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+      "email": "Email",
+      "emailInvalid": "Saisissez une adresse email valide",
+      "submit": "Envoyer le lien",
+      "submitPending": "Envoi…",
+      "sent": "Si un compte existe pour {email}, un email vient de partir avec un lien valable une heure. Pensez à regarder vos indésirables.",
+      "backToLogin": "Retour à la connexion"
+    },
+    "ResetPassword": {
+      "title": "Nouveau mot de passe",
+      "password": "Nouveau mot de passe",
+      "repeat": "Confirmez le mot de passe",
+      "rule": "Au moins {min} caractères.",
+      "tooShort": "Le mot de passe doit faire au moins {min} caractères.",
+      "mismatch": "Les deux mots de passe ne sont pas identiques.",
+      "submit": "Enregistrer le mot de passe",
+      "submitPending": "Enregistrement…",
+      "done": "Votre mot de passe est changé. Vous avez été déconnecté de tous vos appareils.",
+      "toLogin": "Se connecter",
+      "invalidLink": "Ce lien n’est plus valable : il a déjà servi, ou il a plus d’une heure.",
+      "askAgain": "Demander un nouveau lien"
     }
   },
   "Home": {

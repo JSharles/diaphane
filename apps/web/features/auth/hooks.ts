@@ -4,7 +4,13 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
 import { currentUserKey } from "@/shared/hooks/use-current-user";
-import { login, logout, updateProfile } from "./api";
+import {
+  confirmPasswordReset,
+  login,
+  logout,
+  requestPasswordReset,
+  updateProfile,
+} from "./api";
 
 // Errors are surfaced inline in the form (see LoginForm), not as a generic
 // toast — skipGlobalErrorToast opts this out of that default.
@@ -58,5 +64,20 @@ export function useLogout() {
       queryClient.setQueryData(currentUserKey, null);
       router.push("/");
     },
+  });
+}
+
+// Errors are shown in the form itself, like the login's.
+export function useRequestPasswordReset() {
+  return useMutation({
+    mutationFn: requestPasswordReset,
+    meta: { skipGlobalErrorToast: true },
+  });
+}
+
+export function useConfirmPasswordReset() {
+  return useMutation({
+    mutationFn: confirmPasswordReset,
+    meta: { skipGlobalErrorToast: true },
   });
 }

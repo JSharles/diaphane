@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useMemo } from "react";
 import { useForm } from "react-hook-form";
+import { Link } from "@/i18n/navigation";
 import { Button } from "@/shared/components/ui/button";
 import {
   Form,
@@ -69,7 +70,15 @@ export function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{t("password")}</FormLabel>
+              <div className="flex items-baseline justify-between gap-3">
+                <FormLabel>{t("password")}</FormLabel>
+                <Link
+                  href="/forgot-password"
+                  className="text-xs text-fg-2 underline-offset-4 hover:text-fg hover:underline"
+                >
+                  {t("forgot")}
+                </Link>
+              </div>
               <FormControl>
                 <PasswordInput autoComplete="current-password" {...field} />
               </FormControl>
