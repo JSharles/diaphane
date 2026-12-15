@@ -401,6 +401,14 @@
 }
 
 @layer base {
+  /* Tailwind v4 gives buttons the default arrow. Anything that acts gets the
+     hand, like a link, so a button inside a clickable card never reads as
+     dead (2026-12-15). */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
