@@ -4,12 +4,14 @@ import { useTranslations } from "next-intl";
 import { use } from "react";
 import { AcceptInvitationForm } from "@/features/invitations/components/accept-invitation-form";
 import { useInvitationDetails } from "@/features/invitations/hooks";
+import { useApiErrorText } from "@/shared/hooks/use-api-error-text";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 
 export default function InvitePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = use(params);
-  const { data: invitation, isPending } = useInvitationDetails(token);
+  const { data: invitation, isPending, isError, error } = useInvitationDetails(token);
   const t = useTranslations("Invite");
+  const errorText = useApiErrorText();
 
   if (isPending) {
     return (
@@ -22,7 +24,11 @@ export default function InvitePage({ params }: { params: Promise<{ token: string
   return (
     <main className="flex flex-1 items-center justify-center px-6">
       <div className="w-full max-w-sm">
-        {!invitation ? (
+        {/* A refused read (too many attempts, the API down) says nothing about
+            the link itself: only an unknown token is an invalid link. */}
+        {isError ? (
+          <p className="text-sm text-destructive">{errorText(error)}</p>
+        ) : !invitation ? (
           <p className="text-sm text-destructive">{t("invalidLink")}</p>
         ) : invitation.status === "expired" || invitation.status === "cancelled" ? (
           <p className="text-sm text-destructive">{t("noLongerAvailable")}</p>

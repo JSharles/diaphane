@@ -1,5 +1,9 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001";
 
+// The code the API answers with when an address has made too many attempts
+// (apps/api/src/rate-limit). The wait comes in the `Retry-After` header.
+export const TOO_MANY_REQUESTS_CODE = "TOO_MANY_REQUESTS";
+
 export class ApiError extends Error {
   status: number;
   // The API answers a refusal with a stable `code` and no prose (its own
@@ -7,12 +11,16 @@ export class ApiError extends Error {
   // here is what lets a screen tell one 400 from another — mapping every 400 to
   // a single sentence turned a serialisation bug into "add a document first".
   code?: string;
+  // Seconds to wait before trying again, from the `Retry-After` header of a
+  // 429. Absent when the API did not send one (or CORS did not expose it).
+  retryAfterSeconds?: number;
 
-  constructor(message: string, status: number, code?: string) {
+  constructor(message: string, status: number, code?: string, retryAfterSeconds?: number) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
   }
 }
 
@@ -54,7 +62,7 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
       data && typeof data === "object" && "code" in data
         ? String((data as { code: unknown }).code)
         : undefined;
-    throw new ApiError(String(message), res.status, code);
+    throw new ApiError(String(message), res.status, code, parseRetryAfter(res));
   }
 
   if (res.status === 204) {
@@ -70,6 +78,12 @@ export async function apiFetch<T>(path: string, options: ApiFetchOptions = {}): 
     return undefined as T;
   }
   return JSON.parse(text) as T;
+}
+
+// Only the delay-in-seconds form: the API never sends an HTTP date here.
+function parseRetryAfter(res: Response): number | undefined {
+  const seconds = Number(res.headers?.get("Retry-After"));
+  return Number.isFinite(seconds) && seconds > 0 ? Math.ceil(seconds) : undefined;
 }
 
 // What a failed call says on screen: the API's own message when it sent one,

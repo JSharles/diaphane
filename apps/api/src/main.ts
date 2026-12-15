@@ -16,6 +16,9 @@ async function bootstrap() {
   app.enableCors({
     origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000',
     credentials: true,
+    // Not a CORS-safelisted header: without this the web app cannot read how
+    // long a rate-limited person has to wait (src/rate-limit).
+    exposedHeaders: ['Retry-After'],
   });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
 

@@ -99,6 +99,20 @@ describe("AcceptInvitationForm", () => {
     expect(screen.getByText("Invalid credentials")).toBeInTheDocument();
   });
 
+  it("words a rate-limit refusal itself instead of showing the API's English message", () => {
+    mockedUseAcceptInvitation.mockReturnValue({
+      ...baseMutation(),
+      isError: true,
+      error: new ApiError("Too many requests. Try again in 42 seconds.", 429, "TOO_MANY_REQUESTS", 42),
+    } as unknown as ReturnType<typeof useAcceptInvitation>);
+
+    render(
+      <AcceptInvitationForm token="the-token" email="client@example.com" accountExists={true} />,
+    );
+
+    expect(screen.getByText("tooManyRequests")).toBeInTheDocument();
+  });
+
   it("disables the submit button while pending", () => {
     mockedUseAcceptInvitation.mockReturnValue({
       ...baseMutation(),
