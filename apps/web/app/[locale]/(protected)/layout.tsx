@@ -44,7 +44,8 @@ export default async function ProtectedLayout({
     // One theme for developers and clients (2026-12-15): the shell follows
     // the theme set on <html> (Lait, or Graphite in dark mode). A client
     // still never sees the machine register (data-reader). Content sits in
-    // the 1120px measure with the workspace padding (24px, 48px from lg).
+    // the 1120px measure with the workspace padding (24px, 48px from lg). A
+    // page that is a workspace (data-workspace="wide") widens it to 92.5rem.
     <div
       data-shell=""
       data-reader={user.accountKind === "client" ? "client" : undefined}
@@ -52,7 +53,7 @@ export default async function ProtectedLayout({
     >
       <TopNav user={user} />
       <div className="flex flex-1 flex-col overflow-y-auto">
-        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col px-6 py-6 lg:px-12 lg:py-8">
+        <div className="mx-auto flex w-full max-w-[1120px] flex-1 has-[[data-workspace=wide]]:max-w-[92.5rem] flex-col px-6 py-6 lg:px-12 lg:py-8">
           {children}
         </div>
       </div>

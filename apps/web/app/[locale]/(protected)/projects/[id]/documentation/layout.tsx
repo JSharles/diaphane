@@ -51,7 +51,9 @@ export default function DocumentationLayout({
   }
 
   return (
-    <div className="flex w-full flex-col gap-8">
+    // The developer builds here what the client will read: a workspace, so
+    // the shell widens for it (see the protected layout).
+    <div data-workspace="wide" className="flex w-full flex-col gap-8">
       <PageHeader backHref={`/projects/${id}`} backLabel={t("back")} title={t("title")} />
 
       {/* At 390px the rail stacks above the panel (FR-011); from md it sits
