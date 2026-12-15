@@ -38,8 +38,9 @@ vi.mock("./square-photo", () => ({
 }));
 
 const push = vi.fn();
+const refresh = vi.fn();
 vi.mock("@/i18n/navigation", () => ({
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, refresh }),
 }));
 
 const mockedLogin = vi.mocked(login);
@@ -111,6 +112,20 @@ describe("auth hooks", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(queryClient.getQueryData(currentUserKey)).toEqual(updatedUser);
+  });
+
+  it("useUpdateProfile refreshes the server-rendered top nav, so a new name shows there at once", async () => {
+    mockedUpdateProfile.mockResolvedValue({ id: "1", firstName: "Jean-Charles" } as never);
+    const { Wrapper } = createWrapper();
+    refresh.mockClear();
+
+    const { result } = renderHook(() => useUpdateProfile(), { wrapper: Wrapper });
+    act(() => {
+      result.current.mutate({ firstName: "Jean-Charles" });
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(refresh).toHaveBeenCalled();
   });
 
   it("useRequestPasswordReset and useConfirmPasswordReset call the matching API", async () => {
