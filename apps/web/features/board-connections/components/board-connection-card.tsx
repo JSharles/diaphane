@@ -94,7 +94,7 @@ export function BoardConnectionCard({ projectId }: { projectId: string }) {
       >
         {connection?.needsReconnect ? (
           <Button asChild variant="outline" size="sm">
-            <Link href="/profile">{t("openProfile")}</Link>
+            <Link href="/settings">{t("openSettings")}</Link>
           </Button>
         ) : connection ? (
           <Button

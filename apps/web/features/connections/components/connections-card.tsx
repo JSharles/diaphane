@@ -126,7 +126,7 @@ export function ConnectionsCard() {
         feeds={t("notionFeeds")}
         state={notion}
         isPending={isPending}
-        connectHref={notionConnectUrl(locale, "/profile")}
+        connectHref={notionConnectUrl(locale, "/settings")}
         connectLabel={t("connectNotion")}
         disconnect={disconnectNotion}
         description={

@@ -33,14 +33,19 @@ export const LoginRequestSchema = z.object({
 });
 export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 
-// PATCH /auth/me — a user's own contact/social fields. Never
-// firstName/lastName/email here (see AuthService.updateProfile).
+// PATCH /auth/me — a user's own name and contact/social fields. The name is
+// set once from GitHub at sign-up and never overwritten afterwards, so an
+// edit here sticks; email only for a client (see AuthService.updateProfile).
 export const UpdateProfileRequestSchema = z.object({
+  firstName: z.string().trim().min(1).max(100).optional(),
+  lastName: z.string().max(100).nullable().optional(),
   roleTitle: z.string().nullable().optional(),
   phone: z.string().nullable().optional(),
   github: z.string().nullable().optional(),
   linkedin: z.string().nullable().optional(),
   malt: z.string().nullable().optional(),
   website: z.string().nullable().optional(),
+  company: z.string().nullable().optional(),
+  email: z.email().optional(),
 });
 export type UpdateProfileRequest = z.infer<typeof UpdateProfileRequestSchema>;

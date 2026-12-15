@@ -1,107 +1,147 @@
 "use client";
 
-import { Video } from "lucide-react";
-import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
-import type { Project } from "schemas";
+import { Search, Video } from "lucide-react";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
+import type { Project, ProjectMember } from "schemas";
 import { Link } from "@/i18n/navigation";
+import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
 import { Button } from "@/shared/components/ui/button";
-import { Badge } from "@/shared/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
+import { Input } from "@/shared/components/ui/input";
 import { Progress } from "@/shared/components/ui/progress";
 import { Skeleton } from "@/shared/components/ui/skeleton";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/shared/components/ui/tooltip";
 import { useCurrentUser } from "@/shared/hooks/use-current-user";
+import { memberInitials } from "./person-card";
 import { CreateProjectDialog } from "./create-project-dialog";
-import { useProjects } from "../hooks";
+import { useProjectMembers, useProjects } from "../hooks";
 
-// docs/PRODUCT.md "progress_percentage: entered manually, or computed from
-// tasks?" — resolved 2026-08-09: computed, from the board's own Status
-// column task counts (apps/api TaskVulgarizationService). The pill's label
-// is derived here from that single number rather than stored as its own
-// free-text field, so it can never drift out of sync with the bar next to
-// it and stays translated for whoever is looking at the card.
-function progressStatusKey(percentage: number): "notStarted" | "inProgress" | "complete" {
-  if (percentage <= 0) return "notStarted";
-  if (percentage >= 100) return "complete";
-  return "inProgress";
+// Rows, not cards (2026-12-15): a list a developer scans at 1 or 20
+// projects, the one they touched last on top. Search shows up once there is
+// enough to search; past PAGE rows, "show more".
+const SEARCH_FROM = 6;
+const PAGE = 20;
+
+function relative(date: Date, format: ReturnType<typeof useFormatter>) {
+  return format.relativeTime(date, new Date());
 }
 
-// Statuses are functional, never decorative: only a finished project earns
-// the success tone; in progress and not started are both neutral, because
-// being under way is not a warning (DESIGN.md § 3 Statuts).
-function badgeTone(percentage: number): "success" | "neutral" {
-  return percentage >= 100 ? "success" : "neutral";
-}
-
-function CreatedAt({ createdAt }: { createdAt: string }) {
-  const locale = useLocale();
-  const t = useTranslations("Home");
-  const date = new Date(createdAt);
-
-  if (Number.isNaN(date.getTime())) {
-    return null;
-  }
-
+function MemberStack({ members }: { members: ProjectMember[] }) {
+  const shown = members.slice(0, 4);
+  const rest = members.length - shown.length;
   return (
-    <p className="ui-meta text-fg-3">
-      {t("createdAt", { date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(date) })}
-    </p>
+    <div className="flex items-center -space-x-2">
+      {shown.map((member) => (
+        <Tooltip key={member.userId}>
+          <TooltipTrigger asChild>
+            <Avatar className="size-7 ring-2 ring-card">
+              <AvatarImage src={member.image ?? undefined} alt="" />
+              <AvatarFallback className="bg-brume text-[0.625rem] font-medium text-cobalt">
+                {memberInitials(member)}
+              </AvatarFallback>
+            </Avatar>
+          </TooltipTrigger>
+          <TooltipContent>
+            {member.firstName} {member.lastName}
+          </TooltipContent>
+        </Tooltip>
+      ))}
+      {rest > 0 ? (
+        <span className="flex size-7 items-center justify-center rounded-full bg-surface-3 text-[0.625rem] font-medium text-fg-2 ring-2 ring-card">
+          +{rest}
+        </span>
+      ) : null}
+    </div>
   );
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectRow({ project, viewerIsDeveloper }: { project: Project; viewerIsDeveloper: boolean }) {
   const t = useTranslations("Home");
+  const format = useFormatter();
+  const locale = useLocale();
+  const { data: members = [] } = useProjectMembers(project.id);
+  // The other side of the project: its clients for a developer, its
+  // developer for a client.
+  const counterpart = members.filter((member) =>
+    viewerIsDeveloper ? member.accountKind === "client" : member.accountKind === "developer",
+  );
+  const first = counterpart[0];
+  const createdAt = new Date(project.createdAt);
+  const updatedAt = new Date(project.updatedAt);
 
   return (
-    <Link key={project.id} href={`/projects/${project.id}`}>
-      <Card className="h-full gap-4 transition-colors duration-fast hover:border-hairline-strong hover:bg-surface-2">
-        {/* No icon square: a project card does not need a folder pictogram
-            to say it is a project (DESIGN.md § 6 Carte). */}
-        <CardHeader>
-          <div className="flex items-start justify-between gap-3">
-            <CardTitle>{project.title}</CardTitle>
-            {project.progressPercentage != null ? (
-              <Badge tone={badgeTone(project.progressPercentage)} className="shrink-0">
-                {t(`status.${progressStatusKey(project.progressPercentage)}`)}
-              </Badge>
-            ) : null}
-          </div>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          {project.meetingUrl ? (
-            // Not a nested <a> — the whole card is already a Link, and a
-            // real anchor here would be invalid/inaccessible HTML nested
-            // inside another. stopPropagation keeps this click from also
-            // triggering the card's own navigation to the project page.
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-fit"
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                window.open(project.meetingUrl ?? "", "_blank", "noopener,noreferrer");
-              }}
-            >
-              <Video className="size-4" />
-              {t("joinMeeting")}
-            </Button>
-          ) : null}
-          {project.createdAt ? <CreatedAt createdAt={project.createdAt} /> : null}
-          {project.progressPercentage != null ? (
-            // The percentage sits on the bar's own line, to the right
-            // (DESIGN.md § 6 Barre de progression).
-            <div className="flex items-center gap-3">
-              <Progress value={project.progressPercentage} className="flex-1" />
-              <span className="shrink-0 ui-meta text-fg-3">
-                {project.progressPercentage}%
-              </span>
-            </div>
-          ) : null}
-        </CardContent>
-      </Card>
-    </Link>
+    <li className="group relative grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-3 px-5 py-4 transition-colors duration-fast hover:bg-surface-2 md:grid-cols-[minmax(0,1fr)_7rem_minmax(8rem,12rem)_11rem_2.25rem] md:px-6">
+      <div className="min-w-0">
+        {/* The title is the row's link, stretched over the whole row; the
+            meeting sits above it (z-10) as its own control, never inside the
+            link. The contact card lives on the project page. */}
+        <Link
+          href={`/projects/${project.id}`}
+          className="block truncate font-medium after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-[inherit] focus-visible:after:outline-2 focus-visible:after:outline-cobalt"
+        >
+          {project.title}
+        </Link>
+        <div className="mt-0.5 text-sm text-fg-3">
+          {first
+            ? counterpart.length > 1
+              ? t("andOthers", { name: `${first.firstName} ${first.lastName}`, count: counterpart.length - 1 })
+              : `${first.firstName} ${first.lastName}`
+            : viewerIsDeveloper
+              ? t("noClient")
+              : null}
+        </div>
+      </div>
+
+      <div className="hidden md:block">
+        <MemberStack members={members} />
+      </div>
+
+      <div className="hidden items-center gap-3 md:flex">
+        {project.progressPercentage != null ? (
+          <>
+            <Progress value={project.progressPercentage} className="h-1 flex-1" />
+            <span className="w-9 shrink-0 text-right ui-meta text-fg-3">
+              {project.progressPercentage}%
+            </span>
+          </>
+        ) : (
+          <span className="text-sm text-fg-3">{t("noBoard")}</span>
+        )}
+      </div>
+
+      <div className="hidden text-sm md:block">
+        <p className="text-fg-2">{t("updated", { when: relative(updatedAt, format) })}</p>
+        <p className="text-fg-3">
+          {t("createdAt", {
+            date: new Intl.DateTimeFormat(locale, { dateStyle: "medium" }).format(createdAt),
+          })}
+        </p>
+      </div>
+
+      <div className="flex justify-end">
+        {project.meetingUrl ? (
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <a
+                href={project.meetingUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={t("joinMeeting")}
+                className="relative z-10 flex size-9 items-center justify-center rounded-md bg-brume text-cobalt transition-colors duration-fast hover:bg-brume/80"
+              >
+                <Video className="size-4" />
+              </a>
+            </TooltipTrigger>
+            <TooltipContent>{t("joinMeeting")}</TooltipContent>
+          </Tooltip>
+        ) : null}
+      </div>
+    </li>
   );
 }
 
@@ -109,50 +149,84 @@ export function ProjectList() {
   const { data: projects, isPending } = useProjects();
   const { data: currentUser } = useCurrentUser();
   const [createOpen, setCreateOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE);
   const t = useTranslations("Home");
-  const canCreateProject = currentUser?.accountKind === "developer";
+  const isDeveloper = currentUser?.accountKind === "developer";
+
+  const sorted = useMemo(
+    () =>
+      [...(projects ?? [])].sort(
+        (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime(),
+      ),
+    [projects],
+  );
+  const needle = query.trim().toLocaleLowerCase();
+  const filtered = needle
+    ? sorted.filter((project) => project.title.toLocaleLowerCase().includes(needle))
+    : sorted;
+  const visible = filtered.slice(0, limit);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
-        {/* h1: the page's subject, and its only title (no greeting above). */}
-        <h1 className="font-serif text-3xl leading-[1.15] font-normal">{t("title")}</h1>
-        {/* Only once there is a list: on an empty page the empty state's
-            own button is the one action, not a second copy of it. */}
-        {canCreateProject && projects && projects.length > 0 ? (
-          <Button onClick={() => setCreateOpen(true)}>{t("newProject")}</Button>
-        ) : null}
+    <section className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h2 className="text-lg font-medium">
+          {t("projects")}
+          {projects && projects.length > 0 ? (
+            <span className="ms-2 font-normal text-fg-3">{projects.length}</span>
+          ) : null}
+        </h2>
+        <div className="flex items-center gap-3">
+          {sorted.length >= SEARCH_FROM ? (
+            <label className="relative">
+              <span className="sr-only">{t("search")}</span>
+              <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-3" />
+              <Input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t("search")}
+                className="w-56 ps-9"
+              />
+            </label>
+          ) : null}
+          {isDeveloper ? (
+            <Button onClick={() => setCreateOpen(true)}>{t("newProject")}</Button>
+          ) : null}
+        </div>
       </div>
 
       {isPending ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-40 w-full" />
-          <Skeleton className="h-40 w-full" />
+        <div className="flex flex-col gap-2">
+          <Skeleton className="h-16 w-full" />
+          <Skeleton className="h-16 w-full" />
         </div>
-      ) : !projects || projects.length === 0 ? (
-        // Title, sentence, one action (DESIGN.md § 6 État vide). No light
-        // behind it: a halo around an empty box only decorates the void.
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-hairline py-16 text-center">
+      ) : sorted.length === 0 ? (
+        // Title, sentence, one action (DESIGN.md § 6 État vide).
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-hairline py-16 text-center">
           <p className="text-base font-medium">{t("emptyTitle")}</p>
           <p className="max-w-sm text-[0.9375rem] text-fg-2">{t("emptyDescription")}</p>
-          {canCreateProject ? (
-            <Button className="mt-2" onClick={() => setCreateOpen(true)}>
-              {t("emptyCta")}
-            </Button>
-          ) : null}
         </div>
+      ) : filtered.length === 0 ? (
+        <p className="rounded-xl border border-hairline px-6 py-10 text-center text-sm text-fg-2">
+          {t("noMatch", { query })}
+        </p>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        <TooltipProvider delayDuration={200}>
+          <ul className="divide-y divide-hairline overflow-hidden rounded-xl border border-hairline bg-card">
+            {visible.map((project) => (
+              <ProjectRow key={project.id} project={project} viewerIsDeveloper={isDeveloper} />
+            ))}
+          </ul>
+        </TooltipProvider>
       )}
 
-      {canCreateProject ? (
-        <CreateProjectDialog open={createOpen} onOpenChange={setCreateOpen} />
+      {filtered.length > visible.length ? (
+        <Button variant="ghost" className="self-center" onClick={() => setLimit(limit + PAGE)}>
+          {t("showMore")}
+        </Button>
       ) : null}
-    </div>
+
+      {isDeveloper ? <CreateProjectDialog open={createOpen} onOpenChange={setCreateOpen} /> : null}
+    </section>
   );
 }

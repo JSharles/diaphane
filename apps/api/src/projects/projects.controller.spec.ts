@@ -139,6 +139,7 @@ describe('ProjectsController', () => {
         accountKind: 'client' as const,
         image: null,
         roleTitle: null,
+        company: null,
         locale: null,
         phone: null,
         github: null,

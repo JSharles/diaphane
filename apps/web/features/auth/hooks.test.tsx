@@ -3,13 +3,24 @@ import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { currentUserKey } from "@/shared/hooks/use-current-user";
-import { confirmPasswordReset, login, logout, requestPasswordReset, updateProfile } from "./api";
+import {
+  confirmPasswordReset,
+  login,
+  logout,
+  removeAvatar,
+  requestPasswordReset,
+  updateProfile,
+  uploadAvatar,
+} from "./api";
+import { squarePhoto } from "./square-photo";
 import {
   useConfirmPasswordReset,
   useLogin,
   useLogout,
+  useRemoveAvatar,
   useRequestPasswordReset,
   useUpdateProfile,
+  useUploadAvatar,
 } from "./hooks";
 
 vi.mock("./api", () => ({
@@ -18,11 +29,18 @@ vi.mock("./api", () => ({
   updateProfile: vi.fn(),
   requestPasswordReset: vi.fn(),
   confirmPasswordReset: vi.fn(),
+  uploadAvatar: vi.fn(),
+  removeAvatar: vi.fn(),
+}));
+
+vi.mock("./square-photo", () => ({
+  squarePhoto: vi.fn(),
 }));
 
 const push = vi.fn();
+const refresh = vi.fn();
 vi.mock("@/i18n/navigation", () => ({
-  useRouter: () => ({ push }),
+  useRouter: () => ({ push, refresh }),
 }));
 
 const mockedLogin = vi.mocked(login);
@@ -96,6 +114,20 @@ describe("auth hooks", () => {
     expect(queryClient.getQueryData(currentUserKey)).toEqual(updatedUser);
   });
 
+  it("useUpdateProfile refreshes the server-rendered top nav, so a new name shows there at once", async () => {
+    mockedUpdateProfile.mockResolvedValue({ id: "1", firstName: "Jean-Charles" } as never);
+    const { Wrapper } = createWrapper();
+    refresh.mockClear();
+
+    const { result } = renderHook(() => useUpdateProfile(), { wrapper: Wrapper });
+    act(() => {
+      result.current.mutate({ firstName: "Jean-Charles" });
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(refresh).toHaveBeenCalled();
+  });
+
   it("useRequestPasswordReset and useConfirmPasswordReset call the matching API", async () => {
     vi.mocked(requestPasswordReset).mockResolvedValue(undefined);
     vi.mocked(confirmPasswordReset).mockResolvedValue(undefined);
@@ -118,5 +150,40 @@ describe("auth hooks", () => {
       token: "abc",
       password: "nouveau-mot-de-passe",
     });
+  });
+
+  it("useUploadAvatar squares the photo, sends it and caches the updated user", async () => {
+    const square = new Blob(["square"]);
+    vi.mocked(squarePhoto).mockResolvedValue(square);
+    const updatedUser = { id: "1", image: "https://api/users/1/avatar?v=1" } as never;
+    vi.mocked(uploadAvatar).mockResolvedValue(updatedUser);
+    const { Wrapper, queryClient } = createWrapper();
+    const invalidate = vi.spyOn(queryClient, "invalidateQueries");
+    const file = new File(["raw"], "me.jpg", { type: "image/jpeg" });
+
+    const { result } = renderHook(() => useUploadAvatar(), { wrapper: Wrapper });
+    act(() => {
+      result.current.mutate(file);
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(squarePhoto).toHaveBeenCalledWith(file);
+    expect(uploadAvatar).toHaveBeenCalledWith(square);
+    expect(queryClient.getQueryData(currentUserKey)).toEqual(updatedUser);
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["projects"] });
+  });
+
+  it("useRemoveAvatar removes the photo and caches the updated user", async () => {
+    const updatedUser = { id: "1", image: null } as never;
+    vi.mocked(removeAvatar).mockResolvedValue(updatedUser);
+    const { Wrapper, queryClient } = createWrapper();
+
+    const { result } = renderHook(() => useRemoveAvatar(), { wrapper: Wrapper });
+    act(() => {
+      result.current.mutate();
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(queryClient.getQueryData(currentUserKey)).toEqual(updatedUser);
   });
 });

@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { apiFetch } from "@/shared/lib/api-client";
-import { confirmPasswordReset, login, logout, requestPasswordReset, updateProfile } from "./api";
+import {
+  confirmPasswordReset,
+  login,
+  logout,
+  removeAvatar,
+  requestPasswordReset,
+  updateProfile,
+  uploadAvatar,
+} from "./api";
 
 vi.mock("@/shared/lib/api-client", () => ({
   apiFetch: vi.fn(),
@@ -58,5 +66,25 @@ describe("features/auth/api", () => {
       method: "POST",
       body: data,
     });
+  });
+
+  it("uploadAvatar puts the photo as a multipart file on /auth/me/avatar", async () => {
+    mockedApiFetch.mockResolvedValue({ id: "1" });
+    const photo = new Blob(["jpeg"], { type: "image/jpeg" });
+
+    await uploadAvatar(photo);
+
+    const [path, options] = mockedApiFetch.mock.calls[0] as [string, { method: string; body: FormData }];
+    expect(path).toBe("/auth/me/avatar");
+    expect(options.method).toBe("PUT");
+    expect(options.body.get("file")).toBeInstanceOf(Blob);
+  });
+
+  it("removeAvatar deletes /auth/me/avatar", async () => {
+    mockedApiFetch.mockResolvedValue({ id: "1" });
+
+    await removeAvatar();
+
+    expect(mockedApiFetch).toHaveBeenCalledWith("/auth/me/avatar", { method: "DELETE" });
   });
 });

@@ -47,6 +47,18 @@ describe("apiFetch", () => {
     expect((init.headers as Record<string, string>)["Content-Type"]).toBe("application/json");
   });
 
+  it("sends a FormData body as is, letting the browser set the multipart type", async () => {
+    const fetchMock = mockFetchOnce({});
+    const form = new FormData();
+    form.append("file", new Blob(["x"]), "photo.jpg");
+
+    await apiFetch("/auth/me/avatar", { method: "PUT", body: form });
+
+    const [, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+    expect(init.body).toBe(form);
+    expect(init.headers).not.toHaveProperty("Content-Type");
+  });
+
   it("returns undefined for a 204 response without parsing a body", async () => {
     mockFetchOnce({
       status: 204,

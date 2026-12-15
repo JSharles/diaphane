@@ -242,7 +242,7 @@
       "title": "Se connecter"
     },
     "LoginForm": {
-      "email": "Email",
+      "email": "E-mail",
       "password": "Mot de passe",
       "submit": "Se connecter",
       "submitPending": "Connexion…",
@@ -264,12 +264,12 @@
       "developer": "Développeur",
       "developerHint": "avec GitHub",
       "client": "Client",
-      "clientHint": "avec votre invitation"
+      "clientHint": "avec e-mail et mot de passe"
     },
     "ForgotPassword": {
       "title": "Mot de passe oublié",
       "intro": "Saisissez l’adresse de votre compte. Nous vous enverrons un lien pour choisir un nouveau mot de passe.",
-      "email": "Email",
+      "email": "E-mail",
       "emailInvalid": "Saisissez une adresse email valide",
       "submit": "Envoyer le lien",
       "submitPending": "Envoi…",
@@ -304,6 +304,25 @@
       "notStarted": "Démarrage",
       "inProgress": "En cours",
       "complete": "Terminé"
+    },
+    "greeting": "Bonjour, {firstName}",
+    "count": "{count, plural, =0 {Aucun projet} one {# projet} other {# projets}}",
+    "projects": "Projets",
+    "search": "Rechercher un projet",
+    "noMatch": "Aucun projet ne correspond à « {query} »",
+    "showMore": "Afficher plus",
+    "updated": "Mis à jour {when}",
+    "noClient": "Pas encore de client",
+    "noBoard": "Pas de board",
+    "andOthers": "{name} et {count, plural, one {# autre} other {# autres}}",
+    "contact": {
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "website": "Site web",
+      "yourClient": "Votre client",
+      "yourDeveloper": "Votre développeur",
+      "noClientYet": "Ce projet n'a pas encore de client.",
+      "invite": "Inviter un client"
     }
   },
   "Projects": {
@@ -649,7 +668,7 @@
       "pending": "En attente"
     },
     "InviteClientForm": {
-      "email": "Email",
+      "email": "E-mail",
       "submit": "Inviter",
       "submitPending": "Envoi…"
     },
@@ -692,7 +711,7 @@
       "state_waiting": "En attente",
       "state_live": "En service",
       "state_unknown": "État inconnu",
-      "openProfile": "Ouvrir votre profil"
+      "openSettings": "Ouvrir les réglages"
     },
     "ConnectBoardDialog": {
       "title": "Connecter un board GitHub Projects",
@@ -701,7 +720,7 @@
       "connectPending": "Connexion…",
       "loading": "Chargement de vos boards…",
       "githubNotConnected": "GitHub n’est pas connecté sur votre compte : aucun board à choisir.",
-      "goToProfile": "Ouvrir votre profil"
+      "goToSettings": "Ouvrir les réglages"
     },
     "MeetingLinkCard": {
       "title": "Réunions",
@@ -808,7 +827,7 @@
     "noLongerAvailable": "Cette invitation n’est plus disponible.",
     "alreadyAccepted": "Cette invitation a déjà été acceptée.",
     "AcceptInvitationForm": {
-      "email": "Email",
+      "email": "E-mail",
       "firstName": "Prénom",
       "lastName": "Nom",
       "password": "Mot de passe",
@@ -820,10 +839,10 @@
   "TopNav": {
     "profile": "Profil",
     "logout": "Se déconnecter",
-    "theme": "Thème",
-    "themeLight": "Clair",
-    "themeDark": "Sombre",
-    "themeSystem": "Comme le système"
+    "settings": "Réglages",
+    "projects": "Vos projets",
+    "developer": "Développeur",
+    "client": "Client"
   },
   "Toasts": {
     "loggedOut": "Déconnecté",
@@ -831,6 +850,8 @@
     "profileSaved": "Profil enregistré"
   },
   "Profile": {
+    "firstName": "Prénom",
+    "lastName": "Nom",
     "back": "Retour",
     "roleTitle": "Intitulé de poste",
     "phone": "Téléphone",
@@ -838,8 +859,20 @@
     "linkedin": "LinkedIn",
     "malt": "Malt",
     "website": "Site web",
-    "save": "Enregistrer",
-    "cancel": "Annuler",
+    "company": "Entreprise",
+    "email": "E-mail de connexion",
+    "add": "Ajouter",
+    "saved": "Enregistré",
+    "clear": "Effacer",
+    "emailTaken": "Cette adresse est déjà utilisée par un autre compte.",
+    "photo": {
+      "add": "Ajouter une photo",
+      "change": "Changer la photo",
+      "remove": "Retirer",
+      "fromGithub": "Votre photo vient de votre compte GitHub.",
+      "unreadable": "Ce fichier n’est pas une photo lisible. Essayez un JPEG ou un PNG.",
+      "tooLarge": "Cette photo est trop lourde."
+    },
     "Connections": {
       "title": "Connexions",
       "github": "GitHub",
@@ -872,5 +905,15 @@
   "ApiErrors": {
     "tooManyRequests": "Trop de tentatives. Réessayez dans {seconds} s.",
     "tooManyRequestsSoon": "Trop de tentatives. Réessayez dans un instant."
+  },
+  "Settings": {
+    "title": "Réglages",
+    "back": "Vos projets",
+    "appearance": "Apparence",
+    "appearanceHint": "Le thème de l'application sur cet appareil.",
+    "theme": "Thème",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_system": "Système"
   }
 }

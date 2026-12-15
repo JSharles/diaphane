@@ -1,4 +1,8 @@
-import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import * as argon2 from 'argon2';
 import {
@@ -117,6 +121,8 @@ describe('AuthService', () => {
   });
 
   describe('updateProfile', () => {
+    const fakeClient = { ...fakeUser, id: 'client-1', accountKind: 'client' };
+
     it('updates the contact/social fields via Prisma', async () => {
       prisma.user.update.mockResolvedValue({
         ...fakeUser,
@@ -128,7 +134,7 @@ describe('AuthService', () => {
         website: 'jc.dev',
       });
 
-      const result = await service.updateProfile('user-1', {
+      const result = await service.updateProfile(fakeUser as never, {
         roleTitle: 'Full-stack developer',
         phone: '0600000000',
         github: 'jc',
@@ -146,27 +152,100 @@ describe('AuthService', () => {
           linkedin: 'in/jc',
           malt: 'malt.fr/jc',
           website: 'jc.dev',
+          company: undefined,
+          email: undefined,
         },
       });
       expect(result.roleTitle).toBe('Full-stack developer');
     });
 
-    it('never touches firstName, lastName, or email', async () => {
+    it('lets a developer rename themself, trimmed, an empty last name allowed', async () => {
       prisma.user.update.mockResolvedValue(fakeUser);
 
-      await service.updateProfile('user-1', { phone: '0600000000' });
+      await service.updateProfile(fakeUser as never, {
+        firstName: '  Jean-Charles ',
+        lastName: null,
+      });
+
+      expect(prisma.user.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            firstName: 'Jean-Charles',
+            lastName: '',
+          }) as unknown,
+        }),
+      );
+    });
+
+    it('leaves the name and the email alone when they are not sent', async () => {
+      prisma.user.update.mockResolvedValue(fakeUser);
+
+      await service.updateProfile(fakeUser as never, { phone: '0600000000' });
 
       expect(prisma.user.update).toHaveBeenCalledWith({
         where: { id: 'user-1' },
         data: {
+          firstName: undefined,
+          lastName: undefined,
           roleTitle: undefined,
           phone: '0600000000',
           github: undefined,
           linkedin: undefined,
           malt: undefined,
           website: undefined,
+          company: undefined,
+          email: undefined,
         },
       });
+    });
+
+    it('lets a client change their company and their sign-in email, lowercased', async () => {
+      prisma.user.update.mockResolvedValue(fakeClient);
+
+      await service.updateProfile(fakeClient as never, {
+        company: 'Cabinet Delorme',
+        email: '  Sophie@Cabinet.FR ',
+      });
+
+      expect(prisma.user.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: 'client-1' },
+          data: expect.objectContaining({
+            company: 'Cabinet Delorme',
+            email: 'sophie@cabinet.fr',
+          }) as unknown,
+        }),
+      );
+    });
+
+    it('refuses an email change for a developer, whose address comes from GitHub', async () => {
+      await expect(
+        service.updateProfile(fakeUser as never, { email: 'new@example.com' }),
+      ).rejects.toThrow(BadRequestException);
+      expect(prisma.user.update).not.toHaveBeenCalled();
+    });
+
+    it('answers a conflict when the email belongs to another account', async () => {
+      prisma.user.update.mockRejectedValue(
+        new Prisma.PrismaClientKnownRequestError('Unique constraint', {
+          code: 'P2002',
+          clientVersion: 'test',
+        }),
+      );
+
+      await expect(
+        service.updateProfile(fakeClient as never, {
+          email: 'taken@example.com',
+        }),
+      ).rejects.toThrow(ConflictException);
+    });
+
+    it('lets any other database error through', async () => {
+      prisma.user.update.mockRejectedValue(new Error('db down'));
+
+      await expect(
+        service.updateProfile(fakeClient as never, { company: 'X' }),
+      ).rejects.toThrow('db down');
     });
   });
 

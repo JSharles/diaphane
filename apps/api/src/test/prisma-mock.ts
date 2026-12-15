@@ -54,6 +54,8 @@ const DELEGATE_NAMES = [
   'betaSignup',
   // Password reset requests.
   'passwordReset',
+  // Profile photos.
+  'userAvatar',
 ] as const;
 
 type DelegateName = (typeof DELEGATE_NAMES)[number];

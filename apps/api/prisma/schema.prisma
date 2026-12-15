@@ -204,6 +204,7 @@ model User {
   memberships      ProjectMember[]
   sessions         Session[]
   passwordResets   PasswordReset[]
+  avatar           UserAvatar?
   githubConnection GithubConnection?
   notionConnection NotionConnection?
   boardChoices     BoardConnection[]  @relation("BoardConnectionConnectedBy")
@@ -893,4 +894,19 @@ model PasswordReset {
 
   @@index([userId])
   @@map("password_resets")
+}
+
+// A photo a person uploads for their profile (2026-12-15). Kept in the
+// database, not R2: it is small (the browser sends a 512px JPEG), and the
+// image has to load as a plain <img> on every page, without a signed URL
+// that expires. One per person; users.image points at the route serving it.
+model UserAvatar {
+  userId    String   @id @map("user_id") @db.Uuid
+  data      Bytes
+  mimeType  String   @map("mime_type")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_avatars")
 }

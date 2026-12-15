@@ -25,6 +25,12 @@ _Avoid_: admin, owner, créateur
 **Invitation** :
 La proposition envoyée par email à une adresse pour devenir client d'un projet ; porte un jeton, expire, ne sert qu'une fois.
 
+### Le projet
+
+**Avancement** :
+La part des tickets du board qui sont faits, en pourcentage ; calculé, jamais saisi. Peut redescendre quand un ticket s'ajoute.
+_Avoid_: statut, progression, terminé
+
 ### Les outils
 
 **Connexion** :
@@ -132,6 +138,7 @@ _Avoid_: deadline, échéance, ETA
 | Terme | Dans le code |
 |---|---|
 | Développeur / Client | `User.accountKind` |
+| Avancement | `Project.progressPercentage` |
 | Propriétaire | `ProjectMember.isAdmin` |
 | Board | `BoardConnection` |
 | Document source | `SourceDocument` |

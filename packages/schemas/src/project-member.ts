@@ -13,6 +13,7 @@ export const ProjectMemberSchema = z.object({
   accountKind: z.enum(['developer', 'client']),
   image: z.string().nullable(),
   roleTitle: z.string().nullable(),
+  company: z.string().nullable(),
   phone: z.string().nullable(),
   github: z.string().nullable(),
   linkedin: z.string().nullable(),

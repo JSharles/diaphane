@@ -131,7 +131,7 @@ describe("BoardConnectionCard", () => {
     render(<BoardConnectionCard projectId="project-1" />);
 
     expect(screen.getByText("needsReconnect")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "openProfile" })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("link", { name: "openSettings" })).toHaveAttribute("href", "/settings");
     expect(screen.queryByRole("button", { name: "connect" })).not.toBeInTheDocument();
     expect(screen.getByTestId("connect-board-dialog")).toHaveTextContent("closed");
   });

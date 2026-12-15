@@ -1,13 +1,15 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
+import type { Project, ProjectMember } from "schemas";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useCurrentUser } from "@/shared/hooks/use-current-user";
-import { useProjects } from "../hooks";
+import { useProjectMembers, useProjects } from "../hooks";
 import { ProjectList } from "./project-list";
 
 vi.mock("../hooks", () => ({
   useProjects: vi.fn(),
+  useProjectMembers: vi.fn(),
 }));
 
 vi.mock("@/shared/hooks/use-current-user", () => ({
@@ -33,175 +35,235 @@ vi.mock("./create-project-dialog", () => ({
 }));
 
 const mockedUseProjects = vi.mocked(useProjects);
+const mockedUseProjectMembers = vi.mocked(useProjectMembers);
 const mockedUseCurrentUser = vi.mocked(useCurrentUser);
+
+function project(id: string, title: string, overrides: Partial<Project> = {}): Project {
+  return {
+    id,
+    title,
+    progressPercentage: null,
+    meetingUrl: null,
+    timezone: null,
+    dateFormat: null,
+    language: null,
+    createdAt: "2026-01-15T00:00:00.000Z",
+    updatedAt: "2026-01-15T00:00:00.000Z",
+    ...overrides,
+  };
+}
+
+function member(
+  userId: string,
+  firstName: string,
+  lastName: string,
+  accountKind: "client" | "developer",
+): ProjectMember {
+  return {
+    userId,
+    firstName,
+    lastName,
+    email: `${userId}@example.com`,
+    isAdmin: false,
+    accountKind,
+    image: null,
+    roleTitle: null,
+    company: null,
+    phone: null,
+    github: null,
+    linkedin: null,
+    malt: null,
+    website: null,
+  } as ProjectMember;
+}
+
+function viewAs(accountKind: "client" | "developer") {
+  mockedUseCurrentUser.mockReturnValue({
+    data: { accountKind },
+    isPending: false,
+  } as unknown as ReturnType<typeof useCurrentUser>);
+}
+
+function withProjects(data: Project[] | undefined, isPending = false) {
+  mockedUseProjects.mockReturnValue({ data, isPending } as unknown as ReturnType<
+    typeof useProjects
+  >);
+}
+
+function withMembers(members: ProjectMember[] | ((projectId: string) => ProjectMember[])) {
+  mockedUseProjectMembers.mockImplementation(
+    (projectId: string) =>
+      ({
+        data: typeof members === "function" ? members(projectId) : members,
+      }) as unknown as ReturnType<typeof useProjectMembers>,
+  );
+}
 
 describe("ProjectList", () => {
   beforeEach(() => {
-    mockedUseCurrentUser.mockReturnValue({
-      data: { accountKind: "developer" },
-      isPending: false,
-    } as unknown as ReturnType<typeof useCurrentUser>);
+    viewAs("developer");
+    withMembers([]);
   });
 
-  it("shows an empty state whose create button opens the create-project dialog", async () => {
-    mockedUseProjects.mockReturnValue({
-      data: [],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
-    const user = userEvent.setup();
+  it("shows skeletons while the projects load", () => {
+    withProjects(undefined, true);
+
+    const { container } = render(<ProjectList />);
+
+    expect(container.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThan(0);
+  });
+
+  it("shows an empty state when there is no project", () => {
+    withProjects([]);
 
     render(<ProjectList />);
 
     expect(screen.getByText("emptyTitle")).toBeInTheDocument();
-    expect(screen.getByTestId("create-project-dialog")).toHaveTextContent("closed");
-
-    await user.click(screen.getByRole("button", { name: "emptyCta" }));
-
-    expect(screen.getByTestId("create-project-dialog")).toHaveTextContent("open");
+    expect(screen.getByText("emptyDescription")).toBeInTheDocument();
   });
 
-  it("renders a card per project when the list is populated", () => {
-    mockedUseProjects.mockReturnValue({
-      data: [
-        {
-          id: "1",
-          title: "Site vitrine client X",
-          status: null,
-          progressPercentage: null,
-          createdAt: "2026-01-15T00:00:00.000Z",
-        },
-        {
-          id: "2",
-          title: "App mobile client Y",
-          status: null,
-          progressPercentage: null,
-          createdAt: "2026-02-01T00:00:00.000Z",
-        },
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("lists one row per project, the most recently updated first, each linking to its page", () => {
+    withProjects([
+      project("1", "Old project", { updatedAt: "2026-01-01T00:00:00.000Z" }),
+      project("2", "Fresh project", { updatedAt: "2026-03-01T00:00:00.000Z" }),
+    ]);
 
     render(<ProjectList />);
 
-    expect(screen.getByText("Site vitrine client X")).toBeInTheDocument();
-    expect(screen.getByText("App mobile client Y")).toBeInTheDocument();
-    expect(screen.queryByText("emptyTitle")).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Site vitrine client X/ })).toHaveAttribute(
-      "href",
-      "/projects/1",
-    );
+    const links = screen.getAllByRole("link");
+    expect(links.map((link) => link.textContent)).toEqual(["Fresh project", "Old project"]);
+    expect(links[0]).toHaveAttribute("href", "/projects/2");
   });
 
-  it("shows a join-meeting shortcut only on cards with a meeting link set, and it doesn't navigate to the project", async () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
-    mockedUseProjects.mockReturnValue({
-      data: [
-        {
-          id: "1",
-          title: "Site vitrine client X",
-          status: null,
-          progressPercentage: null,
-          createdAt: "2026-01-15T00:00:00.000Z",
-          meetingUrl: "https://meet.google.com/abc-defg-hij",
-        },
-        {
-          id: "2",
-          title: "App mobile client Y",
-          status: null,
-          progressPercentage: null,
-          createdAt: "2026-02-01T00:00:00.000Z",
-          meetingUrl: null,
-        },
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
-    const user = userEvent.setup();
-
-    render(<ProjectList />);
-
-    const joinButtons = screen.getAllByRole("button", { name: "joinMeeting" });
-    expect(joinButtons).toHaveLength(1);
-
-    await user.click(joinButtons[0]);
-
-    expect(openSpy).toHaveBeenCalledWith(
-      "https://meet.google.com/abc-defg-hij",
-      "_blank",
-      "noopener,noreferrer",
+  it("names the client for a developer, and says when there is none", () => {
+    withProjects([project("1", "With client"), project("2", "Without client")]);
+    withMembers((projectId) =>
+      projectId === "1"
+        ? [member("d", "Jean", "Dev", "developer"), member("c", "Sophie", "Delorme", "client")]
+        : [member("d", "Jean", "Dev", "developer")],
     );
 
-    openSpy.mockRestore();
+    render(<ProjectList />);
+
+    const [withClient, withoutClient] = screen.getAllByRole("listitem");
+    expect(within(withClient).getByText("Sophie Delorme")).toBeInTheDocument();
+    expect(within(withoutClient).getByText("noClient")).toBeInTheDocument();
   });
 
-  it("shows the creation date, and the status pill/progress bar only when a percentage is present", () => {
-    mockedUseProjects.mockReturnValue({
-      data: [
-        {
-          id: "1",
-          title: "Site vitrine client X",
-          status: null,
-          progressPercentage: null,
-          createdAt: "2026-01-15T00:00:00.000Z",
-        },
-        {
-          id: "2",
-          title: "App mobile client Y",
-          status: null,
-          progressPercentage: 42,
-          createdAt: "2026-02-01T00:00:00.000Z",
-        },
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("names the developer for a client, and summarizes several counterparts", () => {
+    viewAs("client");
+    withProjects([project("1", "Project")]);
+    withMembers([
+      member("d1", "Jean", "Dev", "developer"),
+      member("d2", "Ada", "Lovelace", "developer"),
+      member("c", "Sophie", "Delorme", "client"),
+    ]);
 
     render(<ProjectList />);
 
-    expect(screen.getAllByText("createdAt")).toHaveLength(2);
-    expect(screen.getByText("status.inProgress")).toBeInTheDocument();
-    expect(screen.getByText("42%")).toBeInTheDocument();
+    expect(screen.getByText("andOthers")).toBeInTheDocument();
+    expect(screen.queryByText("noClient")).not.toBeInTheDocument();
   });
 
-  // docs/PRODUCT.md: progress_percentage is computed from the board's task
-  // counts, not manual — the pill's label is a derived bucket of that number
-  // (0% / 1-99% / 100%), never its own free-text field.
-  it("derives the status pill's label from the progress percentage bucket", () => {
-    mockedUseProjects.mockReturnValue({
-      data: [
-        { id: "1", title: "Not started", status: null, progressPercentage: 0, createdAt: null },
-        { id: "2", title: "In progress", status: null, progressPercentage: 50, createdAt: null },
-        { id: "3", title: "Complete", status: null, progressPercentage: 100, createdAt: null },
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("stacks at most four member avatars and counts the rest", () => {
+    withProjects([project("1", "Project")]);
+    withMembers(
+      Array.from({ length: 6 }, (_, i) => member(String(i), `F${i}`, `L${i}`, "client")),
+    );
 
     render(<ProjectList />);
 
-    expect(screen.getByText("status.notStarted")).toBeInTheDocument();
-    expect(screen.getByText("status.inProgress")).toBeInTheDocument();
-    expect(screen.getByText("status.complete")).toBeInTheDocument();
+    expect(screen.getByText("+2")).toBeInTheDocument();
   });
 
-  it("shows loading skeletons while pending", () => {
-    mockedUseProjects.mockReturnValue({
-      data: undefined,
-      isPending: true,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("shows the progress when a board gives one, and says so otherwise", () => {
+    withProjects([
+      project("1", "Tracked", { progressPercentage: 40 }),
+      project("2", "Untracked"),
+    ]);
 
     render(<ProjectList />);
 
-    expect(screen.queryByText("emptyTitle")).not.toBeInTheDocument();
+    const [tracked, untracked] = screen.getAllByRole("listitem");
+    expect(within(tracked).getByText("40%")).toBeInTheDocument();
+    expect(within(tracked).getByRole("progressbar")).toBeInTheDocument();
+    expect(within(untracked).getByText("noBoard")).toBeInTheDocument();
   });
 
-  it("opens the create-project dialog from the header button", async () => {
-    mockedUseProjects.mockReturnValue({
-      data: [{ id: "p1", title: "Projet", progressPercentage: null, meetingUrl: null, createdAt: "2026-12-08T10:00:00.000Z" }],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("shows when the project was updated and created", () => {
+    withProjects([project("1", "Project")]);
+
+    render(<ProjectList />);
+
+    expect(screen.getByText("updated")).toBeInTheDocument();
+    expect(screen.getByText("createdAt")).toBeInTheDocument();
+  });
+
+  it("offers the meeting as its own link, only when the project has one", () => {
+    withProjects([
+      project("1", "With meeting", { meetingUrl: "https://meet.example.com/abc" }),
+      project("2", "Without meeting"),
+    ]);
+
+    render(<ProjectList />);
+
+    const meeting = screen.getByRole("link", { name: "joinMeeting" });
+    expect(meeting).toHaveAttribute("href", "https://meet.example.com/abc");
+    expect(meeting).toHaveAttribute("target", "_blank");
+    expect(screen.getAllByRole("link", { name: "joinMeeting" })).toHaveLength(1);
+  });
+
+  it("only offers search from six projects, and filters by title", async () => {
     const user = userEvent.setup();
+    withProjects(Array.from({ length: 6 }, (_, i) => project(String(i), `Project ${i}`)));
 
     render(<ProjectList />);
 
-    expect(screen.getByText("title")).toBeInTheDocument();
+    await user.type(screen.getByPlaceholderText("search"), "project 3");
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText("Project 3")).toBeInTheDocument();
+  });
+
+  it("says when the search matches nothing", async () => {
+    const user = userEvent.setup();
+    withProjects(Array.from({ length: 6 }, (_, i) => project(String(i), `Project ${i}`)));
+
+    render(<ProjectList />);
+
+    await user.type(screen.getByPlaceholderText("search"), "zzz");
+
+    expect(screen.getByText("noMatch")).toBeInTheDocument();
+  });
+
+  it("hides search below six projects", () => {
+    withProjects([project("1", "Project")]);
+
+    render(<ProjectList />);
+
+    expect(screen.queryByPlaceholderText("search")).not.toBeInTheDocument();
+  });
+
+  it("shows twenty rows, then more on demand", async () => {
+    const user = userEvent.setup();
+    withProjects(Array.from({ length: 25 }, (_, i) => project(String(i), `Project ${i}`)));
+
+    render(<ProjectList />);
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(20);
+
+    await user.click(screen.getByRole("button", { name: "showMore" }));
+
+    expect(screen.getAllByRole("listitem")).toHaveLength(25);
+    expect(screen.queryByRole("button", { name: "showMore" })).not.toBeInTheDocument();
+  });
+
+  it("lets a developer open the create-project dialog", async () => {
+    const user = userEvent.setup();
+    withProjects([]);
+
+    render(<ProjectList />);
+
     expect(screen.getByTestId("create-project-dialog")).toHaveTextContent("closed");
 
     await user.click(screen.getByRole("button", { name: "newProject" }));
@@ -209,20 +271,13 @@ describe("ProjectList", () => {
     expect(screen.getByTestId("create-project-dialog")).toHaveTextContent("open");
   });
 
-  it("hides every create-project affordance for a client-kind account", () => {
-    mockedUseCurrentUser.mockReturnValue({
-      data: { accountKind: "client" },
-      isPending: false,
-    } as unknown as ReturnType<typeof useCurrentUser>);
-    mockedUseProjects.mockReturnValue({
-      data: [],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjects>);
+  it("gives a client no way to create a project", () => {
+    viewAs("client");
+    withProjects([]);
 
     render(<ProjectList />);
 
     expect(screen.queryByRole("button", { name: "newProject" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "emptyCta" })).not.toBeInTheDocument();
     expect(screen.queryByTestId("create-project-dialog")).not.toBeInTheDocument();
   });
 });

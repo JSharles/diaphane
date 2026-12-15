@@ -212,7 +212,7 @@ describe('ConnectionsController', () => {
       );
     });
 
-    it('returns to the profile when the flow carried no return path', async () => {
+    it('returns to the settings when the flow carried no return path', async () => {
       const res = mockResponse();
       notionOauth.exchangeCode.mockResolvedValue(grant);
 
@@ -228,7 +228,7 @@ describe('ConnectionsController', () => {
       );
 
       expect(res.redirect).toHaveBeenCalledWith(
-        'http://localhost:3000/fr/profile',
+        'http://localhost:3000/fr/settings',
       );
     });
 
@@ -288,7 +288,7 @@ describe('ConnectionsController', () => {
 
       expect(notionOauth.exchangeCode).not.toHaveBeenCalled();
       expect(res.redirect).toHaveBeenCalledWith(
-        'http://localhost:3000/fr/profile?notion_error=denied',
+        'http://localhost:3000/fr/settings?notion_error=denied',
       );
     });
 
@@ -311,7 +311,7 @@ describe('ConnectionsController', () => {
 
       expect(notionConnections.saveFromAuthorization).not.toHaveBeenCalled();
       expect(res.redirect).toHaveBeenCalledWith(
-        'http://localhost:3000/fr/profile?notion_error=failed',
+        'http://localhost:3000/fr/settings?notion_error=failed',
       );
     });
 

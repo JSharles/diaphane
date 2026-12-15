@@ -17,6 +17,7 @@ import { DocumentationModule } from './documentation/documentation.module';
 import { RateLimitModule } from './rate-limit/rate-limit.module';
 import { BetaSignupsModule } from './beta-signups/beta-signups.module';
 import { PasswordResetModule } from './password-reset/password-reset.module';
+import { AvatarsModule } from './avatars/avatars.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { PasswordResetModule } from './password-reset/password-reset.module';
     DocumentationModule,
     BetaSignupsModule,
     PasswordResetModule,
+    AvatarsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

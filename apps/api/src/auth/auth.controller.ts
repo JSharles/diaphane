@@ -77,7 +77,7 @@ export class AuthController {
   @Patch('me')
   @UseGuards(SessionGuard)
   async updateMe(@CurrentUser() user: User, @Body() dto: UpdateProfileDto) {
-    const updated = await this.authService.updateProfile(user.id, dto);
+    const updated = await this.authService.updateProfile(user, dto);
     return toPublicUser(updated);
   }
 
