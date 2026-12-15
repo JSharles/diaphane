@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ApiError } from "@/shared/lib/api-client";
 import { BetaSignupForm } from "./beta-signup-form";
 
 const joinBeta = vi.fn();
@@ -43,5 +44,27 @@ describe("BetaSignupForm", () => {
     await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("error"));
     await userEvent.type(field, "x");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("says how long to wait when the API refuses too many attempts", async () => {
+    joinBeta.mockRejectedValue(
+      new ApiError("Too many requests. Try again in 42 seconds.", 429, "TOO_MANY_REQUESTS", 42),
+    );
+    render(<BetaSignupForm />);
+    await userEvent.type(screen.getByRole("textbox", { name: "label" }), "dev@agence.fr");
+    await userEvent.click(screen.getByRole("button", { name: "cta" }));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("tooManyRequests"));
+    expect(screen.queryByText(/Too many requests/)).not.toBeInTheDocument();
+  });
+
+  it("keeps its own sentence for any other API refusal", async () => {
+    joinBeta.mockRejectedValue(new ApiError("Internal server error", 500));
+    render(<BetaSignupForm />);
+    await userEvent.type(screen.getByRole("textbox", { name: "label" }), "dev@agence.fr");
+    await userEvent.click(screen.getByRole("button", { name: "cta" }));
+
+    await waitFor(() => expect(screen.getByRole("alert")).toHaveTextContent("error"));
+    expect(screen.queryByText(/Internal server error/)).not.toBeInTheDocument();
   });
 });

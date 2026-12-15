@@ -5,9 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Input } from "@/shared/components/ui/input";
+import { useApiErrorText } from "@/shared/hooks/use-api-error-text";
+import { ApiError, TOO_MANY_REQUESTS_CODE } from "@/shared/lib/api-client";
 import { joinBeta } from "../api";
 
-type Status = "idle" | "submitting" | "done" | "invalid" | "error";
+type Status = "idle" | "submitting" | "done" | "invalid" | "error" | "rateLimited";
 
 // The launch call to action: one e-mail field and one button, inline. Used
 // in the hero and in the closing band; the nav links to the hero's one.
@@ -17,7 +19,11 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
   const fieldId = useId();
   const messageId = useId();
   const [email, setEmail] = useState("");
+  const errorText = useApiErrorText();
   const [status, setStatus] = useState<Status>("idle");
+  // Only a rate-limit refusal gets its own sentence (with the wait); any
+  // other failure keeps the form's own "error" line, not the API's prose.
+  const [rateLimitText, setRateLimitText] = useState("");
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -31,8 +37,13 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
     try {
       await joinBeta(value, locale);
       setStatus("done");
-    } catch {
-      setStatus("error");
+    } catch (error) {
+      if (error instanceof ApiError && error.code === TOO_MANY_REQUESTS_CODE) {
+        setRateLimitText(errorText(error));
+        setStatus("rateLimited");
+      } else {
+        setStatus("error");
+      }
     }
   }
 
@@ -51,7 +62,7 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
     );
   }
 
-  const failed = status === "invalid" || status === "error";
+  const failed = status === "invalid" || status === "error" || status === "rateLimited";
   return (
     <form
       id={id}
@@ -93,7 +104,7 @@ export function BetaSignupForm({ id, align = "center" }: { id?: string; align?: 
       </div>
       {failed ? (
         <p id={messageId} role="alert" className="text-sm text-danger">
-          {t(status)}
+          {status === "rateLimited" ? rateLimitText : t(status)}
         </p>
       ) : null}
     </form>
