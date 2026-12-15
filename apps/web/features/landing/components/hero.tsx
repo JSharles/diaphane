@@ -26,13 +26,13 @@ export function Hero() {
           preserveAspectRatio="xMinYMid slice"
           className="absolute inset-0 size-full"
         >
-          <path d={BANDS} fill="var(--brand-cobalt-2)" opacity={0.45} />
+          <path d={BANDS} fill="var(--brand-cobalt-2)" />
         </svg>
         <DiaphaneMark
           top="var(--brand-brume)"
           bottom="var(--brand-brume)"
           title=""
-          className="absolute top-1/2 right-[8%] h-auto w-[78%] -translate-y-1/2"
+          className="absolute top-[55%] right-[2%] h-auto w-[92%] -translate-y-1/2"
         />
       </div>
 
