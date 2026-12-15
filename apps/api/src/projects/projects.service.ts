@@ -19,6 +19,7 @@ export interface ProjectMemberDetails {
   accountKind: AccountKind;
   image: string | null;
   roleTitle: string | null;
+  company: string | null;
   phone: string | null;
   github: string | null;
   linkedin: string | null;
@@ -139,6 +140,7 @@ export class ProjectsService {
       accountKind: member.user.accountKind,
       image: member.user.image,
       roleTitle: member.user.roleTitle,
+      company: member.user.company,
       phone: member.user.phone,
       github: member.user.github,
       linkedin: member.user.linkedin,

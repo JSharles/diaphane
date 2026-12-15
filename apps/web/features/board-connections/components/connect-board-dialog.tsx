@@ -77,7 +77,7 @@ export function ConnectBoardDialog({ projectId, open, onOpenChange }: ConnectBoa
                 : errorMessage(boards.error, tToasts("genericError"))}
             </p>
             <Button asChild variant="outline">
-              <Link href="/profile">{t("goToProfile")}</Link>
+              <Link href="/settings">{t("goToSettings")}</Link>
             </Button>
           </div>
         ) : (

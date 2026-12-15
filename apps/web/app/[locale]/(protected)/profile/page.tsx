@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { ProfileFields } from "@/features/auth/components/profile-fields";
-import { ConnectionsCard } from "@/features/connections/components/connections-card";
 import { useRouter } from "@/i18n/navigation";
 import { BackLink } from "@/shared/components/page-header";
 import { Avatar, AvatarFallback, AvatarImage } from "@/shared/components/ui/avatar";
@@ -51,7 +50,6 @@ export default function ProfilePage() {
 
       <ProfileFields user={user} />
 
-      {user.accountKind === "developer" && <ConnectionsCard />}
     </div>
   );
 }

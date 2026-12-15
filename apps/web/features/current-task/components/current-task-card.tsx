@@ -105,7 +105,9 @@ function ProgressIndicator({
       {/* No colour on the bar (DESIGN.md § 6): the track is a hairline, the
           fill is the text colour, and the sentence above says whether the
           estimate has been passed. */}
-      <Progress value={percent} aria-label={t("progressLabel")} />
+      {/* Once the estimate is passed the bar would be full and read as a
+          stray rule (unslop, 2026-12-15): the sentence says it alone. */}
+      {!isOver && <Progress value={percent} aria-label={t("progressLabel")} />}
     </div>
   );
 }
@@ -151,9 +153,16 @@ function TaskCardBody({
   t: ReturnType<typeof useTranslations>;
 }) {
   return (
-    <div className="flex min-h-0 flex-1 max-w-prose flex-col gap-5">
+    // Two columns once the card is wide enough (2026-12-15): the text at
+    // its reading measure on the left, the dates and the estimate beside it,
+    // so a card across the page has no empty half. Measured on the card
+    // (container query), since the same card also sits in a narrower
+    // carousel.
+    <div className="@container flex min-h-0 flex-1 flex-col">
+    <div className="grid min-h-0 flex-1 gap-6 @3xl:grid-cols-[minmax(0,65ch)_minmax(14rem,18rem)] @3xl:justify-between @3xl:gap-12">
+    <div className="flex min-w-0 flex-col gap-5">
       <div className="flex flex-col gap-2">
-        <Badge>{t("inProgress")}</Badge>
+        <Badge className="w-fit">{t("inProgress")}</Badge>
         {/* h2, not a bare span: the task's own title is genuinely the most
             important string on the card and belongs in the heading outline.
             It is a document title, so it speaks in the voice. */}
@@ -215,7 +224,9 @@ function TaskCardBody({
           </div>
         </SheetContent>
       </Sheet>
+    </div>
 
+    <div className="flex flex-col gap-3 @3xl:self-start @3xl:border-l @3xl:border-hairline @3xl:pl-8">
       {/* Time/estimate/confidence: one vertical reading order, not a
           separate bordered sidebar (that read as a dashboard stat panel
           bolted onto a paragraph) — a plain sentence rather than an
@@ -228,7 +239,7 @@ function TaskCardBody({
           neighbors' — auto margin absorbs whatever space the middle
           content didn't use, every card's timeline/estimate ends up flush
           against the bottom regardless of how little sits above it. */}
-      <p className="mt-auto border-t border-hairline pt-3 ui-meta text-fg-3">
+      <p className="border-t border-hairline pt-3 ui-meta text-fg-3 @3xl:border-t-0 @3xl:pt-0">
         {t("timeline", {
           started: formatRelativeTime(item.startedAt, locale),
           updated: formatRelativeTime(item.updatedAt, locale),
@@ -243,6 +254,8 @@ function TaskCardBody({
           t={t}
         />
       )}
+    </div>
+    </div>
     </div>
   );
 }

@@ -264,7 +264,7 @@
       "developer": "Developer",
       "developerHint": "with GitHub",
       "client": "Client",
-      "clientHint": "with your invitation"
+      "clientHint": "with email and password"
     },
     "ForgotPassword": {
       "title": "Forgot your password",
@@ -304,6 +304,25 @@
       "notStarted": "Not started",
       "inProgress": "In progress",
       "complete": "Complete"
+    },
+    "greeting": "Hello, {firstName}",
+    "count": "{count, plural, =0 {No projects} one {# project} other {# projects}}",
+    "projects": "Projects",
+    "search": "Search a project",
+    "noMatch": "No project matches “{query}”",
+    "showMore": "Show more",
+    "updated": "Updated {when}",
+    "noClient": "No client yet",
+    "noBoard": "No board",
+    "andOthers": "{name} and {count, plural, one {# other} other {# others}}",
+    "contact": {
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "yourClient": "Your client",
+      "yourDeveloper": "Your developer",
+      "noClientYet": "This project has no client yet.",
+      "invite": "Invite a client"
     }
   },
   "Projects": {
@@ -692,7 +711,7 @@
       "state_waiting": "Waiting",
       "state_live": "Live",
       "state_unknown": "Unknown",
-      "openProfile": "Open your profile"
+      "openSettings": "Open settings"
     },
     "ConnectBoardDialog": {
       "title": "Connect a GitHub Projects board",
@@ -701,7 +720,7 @@
       "connectPending": "Connecting…",
       "loading": "Loading your boards…",
       "githubNotConnected": "GitHub isn't connected on your account, so there are no boards to pick from.",
-      "goToProfile": "Open your profile"
+      "goToSettings": "Open settings"
     },
     "MeetingLinkCard": {
       "title": "Meetings",
@@ -820,10 +839,7 @@
   "TopNav": {
     "profile": "Profile",
     "logout": "Log out",
-    "theme": "Theme",
-    "themeLight": "Light",
-    "themeDark": "Dark",
-    "themeSystem": "Match system"
+    "settings": "Settings"
   },
   "Toasts": {
     "loggedOut": "Logged out",
@@ -838,8 +854,12 @@
     "linkedin": "LinkedIn",
     "malt": "Malt",
     "website": "Website",
-    "save": "Save",
-    "cancel": "Cancel",
+    "company": "Company",
+    "email": "Sign-in email",
+    "add": "Add",
+    "saved": "Saved",
+    "clear": "Clear",
+    "emailTaken": "This address is already used by another account.",
     "Connections": {
       "title": "Connections",
       "github": "GitHub",
@@ -872,5 +892,15 @@
   "ApiErrors": {
     "tooManyRequests": "Too many attempts. Try again in {seconds} s.",
     "tooManyRequestsSoon": "Too many attempts. Try again in a moment."
+  },
+  "Settings": {
+    "title": "Settings",
+    "back": "Your projects",
+    "appearance": "Appearance",
+    "appearanceHint": "The app's theme on this device.",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System"
   }
 }

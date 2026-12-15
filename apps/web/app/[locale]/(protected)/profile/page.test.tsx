@@ -53,21 +53,10 @@ describe("ProfilePage", () => {
     expect(screen.getByText("profile-fields")).toBeInTheDocument();
   });
 
-  it("shows the connections to a developer, whose tools live on the account", () => {
+  it("shows no tool connections: they live in the settings now", () => {
     mockedUseCurrentUser.mockReturnValue({
       isPending: false,
       data: { firstName: "Jean", lastName: "Charles", email: "jc@example.com", accountKind: "developer" },
-    } as unknown as ReturnType<typeof useCurrentUser>);
-
-    render(<ProfilePage />);
-
-    expect(screen.getByText("connections-card")).toBeInTheDocument();
-  });
-
-  it("shows no connections to a client, who connects nothing", () => {
-    mockedUseCurrentUser.mockReturnValue({
-      isPending: false,
-      data: { firstName: "Ada", lastName: "Lovelace", email: "ada@example.com", accountKind: "client" },
     } as unknown as ReturnType<typeof useCurrentUser>);
 
     render(<ProfilePage />);

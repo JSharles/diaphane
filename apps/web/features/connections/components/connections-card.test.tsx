@@ -116,7 +116,7 @@ describe("ConnectionsCard", () => {
   });
 
   describe("Notion", () => {
-    it("offers the « Connecter Notion » link, coming back to the profile, when not connected", () => {
+    it("offers the « Connecter Notion » link, coming back to the settings, when not connected", () => {
       connections({ github: GITHUB_ON, notion: NOTION_OFF });
 
       render(<ConnectionsCard />);
@@ -124,7 +124,7 @@ describe("ConnectionsCard", () => {
       expect(screen.getByText("notionNotConnected")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "connectNotion" })).toHaveAttribute(
         "href",
-        "http://localhost:3001/connections/notion?locale=fr&returnTo=%2Fprofile",
+        "http://localhost:3001/connections/notion?locale=fr&returnTo=%2Fsettings",
       );
       expect(screen.getByText("notion-connect-error")).toBeInTheDocument();
     });
@@ -168,7 +168,7 @@ describe("ConnectionsCard", () => {
       expect(screen.getByText("notionNeedsReconnect")).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "reconnect" })).toHaveAttribute(
         "href",
-        "http://localhost:3001/connections/notion?locale=fr&returnTo=%2Fprofile",
+        "http://localhost:3001/connections/notion?locale=fr&returnTo=%2Fsettings",
       );
     });
   });

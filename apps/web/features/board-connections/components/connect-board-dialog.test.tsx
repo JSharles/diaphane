@@ -78,7 +78,7 @@ describe("ConnectBoardDialog", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
-  it("sends a developer without a GitHub connection to their profile", () => {
+  it("sends a developer without a GitHub connection to the settings", () => {
     boards({
       isError: true,
       error: new ApiError("Connect GitHub from your profile first.", 400, "GITHUB_NOT_CONNECTED"),
@@ -87,16 +87,16 @@ describe("ConnectBoardDialog", () => {
     render(<ConnectBoardDialog projectId="project-1" open={true} onOpenChange={() => {}} />);
 
     expect(screen.getByText("githubNotConnected")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "goToProfile" })).toHaveAttribute("href", "/profile");
+    expect(screen.getByRole("link", { name: "goToSettings" })).toHaveAttribute("href", "/settings");
   });
 
-  it("shows the API's own message for any other failure, still with the way to the profile", () => {
+  it("shows the API's own message for any other failure, still with the way to the settings", () => {
     boards({ isError: true, error: new ApiError("GitHub is unreachable", 400) });
 
     render(<ConnectBoardDialog projectId="project-1" open={true} onOpenChange={() => {}} />);
 
     expect(screen.getByText("GitHub is unreachable")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "goToProfile" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "goToSettings" })).toBeInTheDocument();
   });
 
   it("says so when the connection sees no board", () => {

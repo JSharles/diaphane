@@ -148,7 +148,7 @@ describe('AuthController', () => {
       linkedin: 'in/jc',
     });
 
-    expect(authService.updateProfile).toHaveBeenCalledWith('user-1', {
+    expect(authService.updateProfile).toHaveBeenCalledWith(fakeUser, {
       roleTitle: 'Full-stack developer',
       linkedin: 'in/jc',
     });

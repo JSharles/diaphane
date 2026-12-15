@@ -12,9 +12,6 @@ vi.mock("react", async (importOriginal) => {
 
 vi.mock("@/features/projects/hooks", () => ({
   useProject: vi.fn(),
-  // The client's reading header names the publisher from the members; the
-  // header has its own test, here it stays quiet.
-  useProjectMembers: vi.fn(() => ({ data: undefined })),
 }));
 vi.mock("@/shared/hooks/use-current-user", () => ({
   useCurrentUser: vi.fn(),
@@ -71,8 +68,18 @@ vi.mock("@/features/projects/components/meeting-link-card", () => ({
   ),
 }));
 
-vi.mock("@/features/projects/components/meeting-card", () => ({
-  MeetingCard: ({ projectId }: { projectId: string }) => <div>meeting-card:{projectId}</div>,
+vi.mock("@/features/projects/components/project-contacts", () => ({
+  ProjectContacts: ({
+    projectId,
+    viewerIsDeveloper,
+  }: {
+    projectId: string;
+    viewerIsDeveloper: boolean;
+  }) => (
+    <div>
+      project-contacts:{projectId}:{viewerIsDeveloper ? "developer" : "client"}
+    </div>
+  ),
 }));
 
 vi.mock("@/features/projects/components/project-preferences", () => ({
@@ -185,7 +192,9 @@ describe("ProjectPage", () => {
     );
   });
 
-  it("hides the header join-meeting shortcut for a client — MeetingCard already shows one prominently in the sidebar", () => {
+  // One header for both sides (2026-12-15): the client gets the same
+  // shortcut next to the title, it is their one live way to the developer.
+  it("shows the same join-meeting shortcut next to the title for a client", () => {
     mockAccount("client");
     mockedUseProject.mockReturnValue({
       data: {
@@ -199,7 +208,10 @@ describe("ProjectPage", () => {
 
     renderPage();
 
-    expect(screen.queryByRole("link", { name: "joinMeeting" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "joinMeeting" })).toHaveAttribute(
+      "href",
+      "https://meet.google.com/abc-defg-hij",
+    );
   });
 
   it("shows the same sections to a non-admin contributor", () => {
@@ -212,15 +224,17 @@ describe("ProjectPage", () => {
     expect(screen.getByText("board-connection-card:project-1")).toBeInTheDocument();
   });
 
-  // The order is the hierarchy: the work, then access, then the wiring.
-  it("puts the work first and the wiring at the foot", () => {
+  // The order is the hierarchy: who the project is for, the team, the work,
+  // then the wiring (2026-12-15).
+  it("puts the client first, then the team and the work, and the wiring at the foot", () => {
     mockProject("contributor", true);
 
     renderPage();
 
     const labels = [
-      "documentation-summary:project-1",
+      "project-contacts:project-1:developer",
       "team-summary-card:project-1",
+      "documentation-summary:project-1",
       "connections",
       "notion-roots-card:project-1",
       "board-connection-card:project-1",
@@ -248,9 +262,31 @@ describe("ProjectPage", () => {
     expect(screen.queryByText("notion-roots-card:project-1")).not.toBeInTheDocument();
     expect(screen.queryByText("meeting-link-card:project-1")).not.toBeInTheDocument();
 
+    expect(screen.getByText("project-contacts:project-1:client")).toBeInTheDocument();
     expect(screen.getByText("team-panel:project-1")).toBeInTheDocument();
-    expect(screen.getByText("meeting-card:project-1")).toBeInTheDocument();
     expect(screen.getByText("client-main-tabs:project-1")).toBeInTheDocument();
+  });
+
+  // The client's page, top to bottom: their developer, the team, the
+  // rubriques, then the quiet "published with" line.
+  it("orders the client view: developer, team, rubriques, credit", () => {
+    mockProject("client", false);
+
+    renderPage();
+
+    const labels = [
+      "project-contacts:project-1:client",
+      "team-panel:project-1",
+      "client-main-tabs:project-1",
+      "publishedWith",
+    ];
+    for (let i = 0; i < labels.length - 1; i++) {
+      const current = screen.getByText(labels[i]);
+      const next = screen.getByText(labels[i + 1]);
+      expect(
+        current.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    }
   });
 
   it("gives an admin client the same read-only project view as any client", () => {

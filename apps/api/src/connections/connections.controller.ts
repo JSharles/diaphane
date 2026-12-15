@@ -29,9 +29,9 @@ import { NotionConnectionService } from '../notion-connection/notion-connection.
 import { NotionOauthClient } from '../notion-connection/notion-oauth.client';
 
 const NOTION = 'notion' as const;
-const DEFAULT_RETURN_TO = '/profile';
+const DEFAULT_RETURN_TO = '/settings';
 
-// The developer's connections, as the profile shows them. Connecting GitHub
+// The developer's connections, as the settings page shows them. Connecting GitHub
 // is the login itself (GET /auth/github); connecting Notion is the button
 // below, which opens Notion's own page picker and comes back here.
 @Controller('connections')

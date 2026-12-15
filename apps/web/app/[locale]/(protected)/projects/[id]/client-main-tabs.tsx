@@ -37,7 +37,7 @@ export function ClientMainTabs({
       {/* The client gets one tab per published rubrique, and the developer
           names them: a fixed row could not hold five long titles and pushed
           them out of the container instead of onto a second line. */}
-      <TabsList className="h-auto w-fit shrink-0 flex-wrap justify-start">
+      <TabsList className="h-auto w-full shrink-0 flex-wrap justify-start">
         <TabsTrigger value={CURRENT_TASK_TAB_KEY}>{currentTaskLabel}</TabsTrigger>
         {(sections ?? []).map((section) => (
           <TabsTrigger key={section.id} value={section.id}>

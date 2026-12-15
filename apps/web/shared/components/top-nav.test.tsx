@@ -10,11 +10,6 @@ vi.mock("@/features/auth/hooks", () => ({
   useLogout: vi.fn(),
 }));
 
-const setTheme = vi.fn();
-vi.mock("next-themes", () => ({
-  useTheme: () => ({ theme: "light", setTheme }),
-}));
-
 vi.mock("@/i18n/navigation", () => ({
   Link: ({
     href,
@@ -106,19 +101,15 @@ describe("TopNav", () => {
     expect(mutate).toHaveBeenCalled();
   });
 
-  // One theme for everyone, Lait by default, Graphite as the dark mode
-  // (2026-12-15): the choice lives in the account menu.
-  it("lets the user switch to the dark theme from the account menu", async () => {
+  // The menu holds places, not switches (2026-12-15): the theme moved to
+  // the settings page.
+  it("links to the settings from the user menu, and holds no theme switch", async () => {
     const user = userEvent.setup();
     render(<TopNav user={fakeUser} />);
 
     await user.click(screen.getByText("Jean Charles"));
-    expect(screen.getByRole("menuitemradio", { name: "themeLight" })).toHaveAttribute(
-      "aria-checked",
-      "true",
-    );
-    await user.click(screen.getByRole("menuitemradio", { name: "themeDark" }));
 
-    expect(setTheme).toHaveBeenCalledWith("dark");
+    expect(await screen.findByText("settings")).toHaveAttribute("href", "/settings");
+    expect(screen.queryByRole("menuitemradio")).not.toBeInTheDocument();
   });
 });

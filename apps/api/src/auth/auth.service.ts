@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   ConflictException,
   Injectable,
   UnauthorizedException,
@@ -92,18 +93,45 @@ export class AuthService {
   // Contact/social fields only — never firstName/lastName/email here (those
   // are identity, not profile info, and email in particular is tied to
   // login; changing it is a bigger, unscoped flow of its own).
-  updateProfile(userId: string, dto: UpdateProfileDto): Promise<User> {
-    return this.prisma.user.update({
-      where: { id: userId },
-      data: {
-        roleTitle: dto.roleTitle,
-        phone: dto.phone,
-        github: dto.github,
-        linkedin: dto.linkedin,
-        malt: dto.malt,
-        website: dto.website,
-      },
-    });
+  async updateProfile(user: User, dto: UpdateProfileDto): Promise<User> {
+    let email: string | undefined;
+    if (dto.email !== undefined) {
+      // A developer signs in with GitHub, which owns their address.
+      if (user.accountKind !== 'client') {
+        throw new BadRequestException({
+          code: 'EMAIL_MANAGED_BY_GITHUB',
+          message: 'A developer email comes from GitHub.',
+        });
+      }
+      email = dto.email.trim().toLowerCase();
+    }
+
+    try {
+      return await this.prisma.user.update({
+        where: { id: user.id },
+        data: {
+          roleTitle: dto.roleTitle,
+          phone: dto.phone,
+          github: dto.github,
+          linkedin: dto.linkedin,
+          malt: dto.malt,
+          website: dto.website,
+          company: dto.company,
+          email,
+        },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException({
+          code: 'EMAIL_TAKEN',
+          message: 'This email is already used by another account.',
+        });
+      }
+      throw error;
+    }
   }
 
   async logout(sessionId: string): Promise<void> {

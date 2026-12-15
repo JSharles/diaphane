@@ -55,6 +55,22 @@ describe("ProfileFields", () => {
     expect(screen.getByText("linkedin")).toBeInTheDocument();
     expect(screen.getByText("malt")).toBeInTheDocument();
     expect(screen.getByText("website")).toBeInTheDocument();
+    // A developer's email and company are not theirs to edit here.
+    expect(screen.queryByText("email")).not.toBeInTheDocument();
+    expect(screen.queryByText("company")).not.toBeInTheDocument();
+  });
+
+  it("gives a client their company and their sign-in email", () => {
+    render(
+      <ProfileFields
+        user={fakeUser({ accountKind: "client", company: "Cabinet Delorme", email: "sophie@cabinet.fr" })}
+      />,
+    );
+
+    expect(screen.getByText("company")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Cabinet Delorme")).toBeInTheDocument();
+    expect(screen.getByText("email")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("sophie@cabinet.fr")).toBeInTheDocument();
   });
 
   it("hides GitHub and Malt for a client account — meaningless for a non-developer", () => {
@@ -75,7 +91,7 @@ describe("ProfileFields", () => {
       />,
     );
 
-    expect(screen.getByText("Lead developer")).toBeInTheDocument();
-    expect(screen.getByText("0600000000")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("Lead developer")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("0600000000")).toBeInTheDocument();
   });
 });

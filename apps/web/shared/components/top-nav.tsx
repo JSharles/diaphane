@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 import { DiaphaneLogo } from "@/shared/components/diaphane-mark";
 import type { User } from "schemas";
 import { useLogout } from "@/features/auth/hooks";
@@ -11,9 +10,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
@@ -25,7 +21,6 @@ function initials(user: User) {
 export function TopNav({ user }: { user: User }) {
   const logout = useLogout();
   const t = useTranslations("TopNav");
-  const { theme, setTheme } = useTheme();
 
   return (
     // DESIGN.md § 6 Navigation: the ground itself, a hairline below, no
@@ -49,13 +44,9 @@ export function TopNav({ user }: { user: User }) {
           <DropdownMenuItem asChild>
             <Link href="/profile">{t("profile")}</Link>
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
-          <DropdownMenuLabel className="text-fg-3 font-normal">{t("theme")}</DropdownMenuLabel>
-          <DropdownMenuRadioGroup value={theme ?? "light"} onValueChange={setTheme}>
-            <DropdownMenuRadioItem value="light">{t("themeLight")}</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="dark">{t("themeDark")}</DropdownMenuRadioItem>
-            <DropdownMenuRadioItem value="system">{t("themeSystem")}</DropdownMenuRadioItem>
-          </DropdownMenuRadioGroup>
+          <DropdownMenuItem asChild>
+            <Link href="/settings">{t("settings")}</Link>
+          </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onSelect={() => logout.mutate()}>{t("logout")}</DropdownMenuItem>
         </DropdownMenuContent>

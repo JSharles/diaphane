@@ -22,19 +22,7 @@ vi.mock("@/i18n/navigation", () => ({
 
 const mockedUseProjectMembers = vi.mocked(useProjectMembers);
 
-function member(
-  userId: string,
-  firstName: string,
-  lastName: string,
-  overrides: Partial<{
-    accountKind: "client" | "developer";
-    phone: string | null;
-    github: string | null;
-    linkedin: string | null;
-    malt: string | null;
-    website: string | null;
-  }> = {},
-) {
+function member(userId: string, firstName: string, lastName: string, image: string | null = null) {
   return {
     userId,
     firstName,
@@ -42,160 +30,61 @@ function member(
     email: `${firstName.toLowerCase()}@example.com`,
     isAdmin: false,
     accountKind: "client" as const,
-    image: null,
+    image,
     roleTitle: null,
+    company: null,
     phone: null,
     github: null,
     linkedin: null,
     malt: null,
     website: null,
-    ...overrides,
   };
 }
 
+function mockMembers(data: ReturnType<typeof member>[] | undefined, isPending = false) {
+  mockedUseProjectMembers.mockReturnValue({ data, isPending } as unknown as ReturnType<
+    typeof useProjectMembers
+  >);
+}
+
 describe("TeamPanel", () => {
-  it("shows skeletons while pending", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: undefined,
-      isPending: true,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("shows a skeleton while pending", () => {
+    mockMembers(undefined, true);
 
     const { container } = render(<TeamPanel projectId="project-1" isAdmin={true} />);
 
     expect(container.querySelectorAll('[data-slot="skeleton"]').length).toBeGreaterThan(0);
   });
 
-  it("shows an empty message when there is no contributor", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Ada", "Lovelace", { accountKind: "client" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("shows an empty message when nobody is on the team", () => {
+    mockMembers([]);
 
     render(<TeamPanel projectId="project-1" isAdmin={true} />);
 
-    expect(screen.getByText("developerEmpty")).toBeInTheDocument();
+    expect(screen.getByText("teamEmpty")).toBeInTheDocument();
   });
 
-  it("shows the contributor as the developer, with every contact detail present", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [
-        member("1", "Jean", "Charles", {
-          accountKind: "developer",
-          phone: "0600000000",
-          github: "jc",
-          linkedin: "in/jean-charles",
-          malt: "malt.fr/jc",
-          website: "jeancharles.dev",
-        }),
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("shows one avatar per member, with their initials and full name", () => {
+    mockMembers([member("1", "Ada", "Lovelace"), member("2", "Alan", "Turing")]);
 
-    render(<TeamPanel projectId="project-1" isAdmin={true} />);
+    render(<TeamPanel projectId="project-1" isAdmin={false} />);
 
-    expect(screen.getByText("Jean Charles")).toBeInTheDocument();
-    expect(screen.getByText("jean@example.com")).toBeInTheDocument();
-    expect(screen.getByText("0600000000")).toBeInTheDocument();
-    expect(screen.getByText("jc")).toBeInTheDocument();
-    expect(screen.getByText("in/jean-charles")).toBeInTheDocument();
-    expect(screen.getByText("malt.fr/jc")).toBeInTheDocument();
-    expect(screen.getByText("jeancharles.dev")).toBeInTheDocument();
+    expect(screen.getByText("AL")).toBeInTheDocument();
+    expect(screen.getByText("AT")).toBeInTheDocument();
+    expect(screen.getByTitle("Ada Lovelace")).toBeInTheDocument();
   });
 
-  it("makes every contact detail a clickable link that opens in a new tab", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [
-        member("1", "Jean", "Charles", {
-          accountKind: "developer",
-          phone: "0600000000",
-          github: "github.com/jc",
-          linkedin: "linkedin.com/in/jean-charles",
-          malt: "malt.fr/jc",
-          website: "jeancharles.dev",
-        }),
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("caps the avatars at six and counts the rest", () => {
+    mockMembers(Array.from({ length: 8 }, (_, i) => member(String(i), `F${i}`, `L${i}`)));
 
-    render(<TeamPanel projectId="project-1" isAdmin={true} />);
+    render(<TeamPanel projectId="project-1" isAdmin={false} />);
 
-    expect(screen.getByRole("link", { name: /jean@example\.com/ })).toHaveAttribute(
-      "href",
-      "mailto:jean@example.com",
-    );
-    expect(screen.getByRole("link", { name: /0600000000/ })).toHaveAttribute(
-      "href",
-      "tel:0600000000",
-    );
-    expect(screen.getByRole("link", { name: /github\.com\/jc/ })).toHaveAttribute(
-      "href",
-      "https://github.com/jc",
-    );
-    const socialLink = screen.getByRole("link", { name: /linkedin\.com\/in\/jean-charles/ });
-    expect(socialLink).toHaveAttribute("href", "https://linkedin.com/in/jean-charles");
-    expect(socialLink).toHaveAttribute("target", "_blank");
+    expect(screen.getByText("+2")).toBeInTheDocument();
+    expect(screen.queryByTitle("F6 L6")).not.toBeInTheDocument();
   });
 
-  it("prepends https:// to a social/website value that has no scheme", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Jean", "Charles", { accountKind: "developer", website: "jeancharles.dev" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
-
-    render(<TeamPanel projectId="project-1" isAdmin={true} />);
-
-    expect(screen.getByRole("link", { name: /jeancharles\.dev/ })).toHaveAttribute(
-      "href",
-      "https://jeancharles.dev",
-    );
-  });
-
-  it("only renders contact rows for fields that are actually set", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Jean", "Charles", { accountKind: "developer" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
-
-    render(<TeamPanel projectId="project-1" isAdmin={true} />);
-
-    // Only email has a value in this fixture — phone/github/linkedin/malt/
-    // website are all null and must not render an icon with no text next
-    // to it.
-    expect(screen.getByText("jean@example.com")).toBeInTheDocument();
-    expect(screen.queryByText("null")).not.toBeInTheDocument();
-  });
-
-  it("shows the developer's roleTitle when set, falling back to a generic label otherwise", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Jean", "Charles", { accountKind: "developer" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
-
-    render(<TeamPanel projectId="project-1" isAdmin={true} />);
-
-    expect(screen.getByText("roleFallback")).toBeInTheDocument();
-  });
-
-  it("shows an avatar per member in the team section, plus the developer's own avatar", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [
-        member("1", "Jean", "Charles", { accountKind: "developer" }),
-        member("2", "Ada", "Lovelace"),
-      ],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
-
-    const { container } = render(<TeamPanel projectId="project-1" isAdmin={true} />);
-
-    // 2 members in the AvatarGroup + 1 for the developer highlighted above it
-    expect(container.querySelectorAll('[data-slot="avatar"]')).toHaveLength(3);
-  });
-
-  it("links to the dedicated team page, labeled 'Manage' for an admin viewer", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Jean", "Charles", { accountKind: "developer" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("links an admin to manage the team", () => {
+    mockMembers([member("1", "Ada", "Lovelace")]);
 
     render(<TeamPanel projectId="project-1" isAdmin={true} />);
 
@@ -205,15 +94,14 @@ describe("TeamPanel", () => {
     );
   });
 
-  it("labels the same link 'View' for a non-admin viewer", () => {
-    mockedUseProjectMembers.mockReturnValue({
-      data: [member("1", "Jean", "Charles", { accountKind: "developer" })],
-      isPending: false,
-    } as unknown as ReturnType<typeof useProjectMembers>);
+  it("links anyone else to view the team", () => {
+    mockMembers([member("1", "Ada", "Lovelace")]);
 
     render(<TeamPanel projectId="project-1" isAdmin={false} />);
 
-    expect(screen.getByRole("link", { name: "view" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "manage" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "view" })).toHaveAttribute(
+      "href",
+      "/projects/project-1/team",
+    );
   });
 });
