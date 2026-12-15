@@ -1,8 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-dark.svg">
-    <img src="docs/assets/logo-light.svg" alt="Diaphane" width="320">
-  </picture>
+  <img src="docs/assets/logo-light.svg#gh-light-mode-only" alt="Diaphane" width="320">
+  <img src="docs/assets/logo-dark.svg#gh-dark-mode-only" alt="Diaphane" width="320">
 </p>
 
 <h3 align="center">Make tech readable for your clients</h3>
