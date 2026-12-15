@@ -23,6 +23,10 @@ export function ProfileFields({ user }: { user: User }) {
 
   return (
     <div className="flex flex-col">
+      {/* The name first (2026-12-15): a developer's comes from GitHub and
+          can be a bare login, so both sides may write their own. */}
+      <EditableField fieldKey="firstName" label={t("firstName")} value={user.firstName} required />
+      <EditableField fieldKey="lastName" label={t("lastName")} value={user.lastName || null} />
       <EditableField fieldKey="roleTitle" label={t("roleTitle")} value={user.roleTitle} />
       {!isDeveloper && (
         <EditableField fieldKey="company" label={t("company")} value={user.company} />

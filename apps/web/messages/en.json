@@ -839,7 +839,10 @@
   "TopNav": {
     "profile": "Profile",
     "logout": "Log out",
-    "settings": "Settings"
+    "settings": "Settings",
+    "projects": "Your projects",
+    "developer": "Developer",
+    "client": "Client"
   },
   "Toasts": {
     "loggedOut": "Logged out",
@@ -847,6 +850,8 @@
     "profileSaved": "Profile saved"
   },
   "Profile": {
+    "firstName": "First name",
+    "lastName": "Last name",
     "back": "Back",
     "roleTitle": "Role title",
     "phone": "Phone",

@@ -42,6 +42,7 @@ export function useLogin() {
 // gets the generic success toast, same as useLogout below.
 export function useUpdateProfile() {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const t = useTranslations("Toasts");
 
   return useMutation({
@@ -49,6 +50,9 @@ export function useUpdateProfile() {
     meta: { skipGlobalErrorToast: true, successMessage: t("profileSaved") },
     onSuccess: (user) => {
       queryClient.setQueryData(currentUserKey, user);
+      // The top nav is rendered by the server layout from its own copy of the
+      // user: without a refresh, a new name would only show there on reload.
+      router.refresh();
     },
   });
 }
