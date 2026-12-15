@@ -45,6 +45,8 @@ const fakeUser = {
   lastName: "Charles",
   email: "jc@example.com",
   image: null,
+  accountKind: "developer",
+  roleTitle: null,
 } as User;
 
 describe("TopNav", () => {
@@ -62,6 +64,40 @@ describe("TopNav", () => {
     expect(screen.getByText("Jean Charles")).toBeInTheDocument();
   });
 
+  it("opens on who is signed in: name, email, account kind and role", async () => {
+    const user = userEvent.setup();
+    render(<TopNav user={{ ...fakeUser, roleTitle: "Product Engineer" } as User} />);
+
+    await user.click(screen.getByText("Jean Charles"));
+
+    const menu = await screen.findByRole("menu");
+    expect(menu).toHaveTextContent("Jean Charles");
+    expect(menu).toHaveTextContent("jc@example.com");
+    expect(menu).toHaveTextContent("developer");
+    expect(menu).toHaveTextContent("Product Engineer");
+  });
+
+  it("names a client account as such", async () => {
+    const user = userEvent.setup();
+    render(<TopNav user={{ ...fakeUser, accountKind: "client" } as User} />);
+
+    await user.click(screen.getByText("Jean Charles"));
+
+    expect(await screen.findByRole("menu")).toHaveTextContent("client");
+  });
+
+  it("links back to the projects from the user menu", async () => {
+    const user = userEvent.setup();
+    render(<TopNav user={fakeUser} />);
+
+    await user.click(screen.getByText("Jean Charles"));
+
+    expect(await screen.findByRole("menuitem", { name: "projects" })).toHaveAttribute(
+      "href",
+      "/home",
+    );
+  });
+
   it("does not render an avatar image when the user has none", () => {
     render(<TopNav user={fakeUser} />);
 
@@ -73,7 +109,7 @@ describe("TopNav", () => {
 
     render(<TopNav user={withImage} />);
 
-    expect(screen.getByTestId("avatar-image")).toHaveAttribute(
+    expect(screen.getAllByTestId("avatar-image")[0]).toHaveAttribute(
       "src",
       "https://example.com/avatar.png",
     );
@@ -85,7 +121,10 @@ describe("TopNav", () => {
 
     await user.click(screen.getByText("Jean Charles"));
 
-    expect(await screen.findByText("profile")).toHaveAttribute("href", "/profile");
+    expect(await screen.findByRole("menuitem", { name: "profile" })).toHaveAttribute(
+      "href",
+      "/profile",
+    );
   });
 
   it("calls logout.mutate when logout is selected", async () => {
@@ -109,7 +148,10 @@ describe("TopNav", () => {
 
     await user.click(screen.getByText("Jean Charles"));
 
-    expect(await screen.findByText("settings")).toHaveAttribute("href", "/settings");
+    expect(await screen.findByRole("menuitem", { name: "settings" })).toHaveAttribute(
+      "href",
+      "/settings",
+    );
     expect(screen.queryByRole("menuitemradio")).not.toBeInTheDocument();
   });
 });

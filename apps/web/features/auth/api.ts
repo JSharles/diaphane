@@ -22,3 +22,15 @@ export function requestPasswordReset(data: { email: string; locale: "fr" | "en" 
 export function confirmPasswordReset(data: { token: string; password: string }) {
   return apiFetch<void>("/auth/password-reset/confirm", { method: "POST", body: data });
 }
+
+// A client's own photo (2026-12-15), already cropped and shrunk in the
+// browser (see square-photo.ts).
+export function uploadAvatar(photo: Blob) {
+  const form = new FormData();
+  form.append("file", photo, "avatar.jpg");
+  return apiFetch<User>("/auth/me/avatar", { method: "PUT", body: form });
+}
+
+export function removeAvatar() {
+  return apiFetch<User>("/auth/me/avatar", { method: "DELETE" });
+}

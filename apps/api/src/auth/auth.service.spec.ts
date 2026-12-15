@@ -159,7 +159,25 @@ describe('AuthService', () => {
       expect(result.roleTitle).toBe('Full-stack developer');
     });
 
-    it('never touches firstName or lastName, nor email when not sent', async () => {
+    it('lets a developer rename themself, trimmed, an empty last name allowed', async () => {
+      prisma.user.update.mockResolvedValue(fakeUser);
+
+      await service.updateProfile(fakeUser as never, {
+        firstName: '  Jean-Charles ',
+        lastName: null,
+      });
+
+      expect(prisma.user.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            firstName: 'Jean-Charles',
+            lastName: '',
+          }) as unknown,
+        }),
+      );
+    });
+
+    it('leaves the name and the email alone when they are not sent', async () => {
       prisma.user.update.mockResolvedValue(fakeUser);
 
       await service.updateProfile(fakeUser as never, { phone: '0600000000' });
@@ -167,6 +185,8 @@ describe('AuthService', () => {
       expect(prisma.user.update).toHaveBeenCalledWith({
         where: { id: 'user-1' },
         data: {
+          firstName: undefined,
+          lastName: undefined,
           roleTitle: undefined,
           phone: '0600000000',
           github: undefined,

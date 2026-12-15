@@ -84,6 +84,14 @@ describe("ProfileFields", () => {
     expect(screen.queryByText("malt")).not.toBeInTheDocument();
   });
 
+  it("lets a developer edit the name GitHub gave them", () => {
+    render(<ProfileFields user={fakeUser({ firstName: "jeancharlesbarq", lastName: "" })} />);
+
+    expect(screen.getByText("firstName")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("jeancharlesbarq")).toBeInTheDocument();
+    expect(screen.getByText("lastName")).toBeInTheDocument();
+  });
+
   it("shows each field's current value", () => {
     render(
       <ProfileFields

@@ -90,9 +90,9 @@ export class AuthService {
     }
   }
 
-  // Contact/social fields only — never firstName/lastName/email here (those
-  // are identity, not profile info, and email in particular is tied to
-  // login; changing it is a bigger, unscoped flow of its own).
+  // Profile fields, the name included (a GitHub login is not always the name
+  // a developer goes by). The email only for a client: a developer's comes
+  // from GitHub.
   async updateProfile(user: User, dto: UpdateProfileDto): Promise<User> {
     let email: string | undefined;
     if (dto.email !== undefined) {
@@ -110,6 +110,11 @@ export class AuthService {
       return await this.prisma.user.update({
         where: { id: user.id },
         data: {
+          firstName: dto.firstName?.trim(),
+          lastName:
+            dto.lastName === undefined
+              ? undefined
+              : (dto.lastName ?? '').trim(),
           roleTitle: dto.roleTitle,
           phone: dto.phone,
           github: dto.github,

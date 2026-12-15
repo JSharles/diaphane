@@ -1,8 +1,28 @@
-import { IsEmail, IsOptional, IsString, MaxLength } from 'class-validator';
+import {
+  IsEmail,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  MaxLength,
+} from 'class-validator';
 
 // null explicitly clears a field; undefined (field omitted) leaves it
 // untouched — same convention as UpdateProjectDto.
 export class UpdateProfileDto {
+  // The name a developer gets from GitHub can be a bare login (2026-12-15):
+  // both sides may write their own. A first name is never empty; a last name
+  // may be (null clears it to an empty string).
+  @IsOptional()
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(100)
+  firstName?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  lastName?: string | null;
+
   @IsOptional()
   @IsString()
   roleTitle?: string | null;
