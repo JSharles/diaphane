@@ -25,6 +25,20 @@ _Avoid_: admin, owner, créateur
 **Invitation** :
 La proposition envoyée par email à une adresse pour devenir client d'un projet ; porte un jeton, expire, ne sert qu'une fois.
 
+### Le projet
+
+**Avancement** :
+La part des tickets du board qui sont faits, en pourcentage ; calculé, jamais saisi. Peut redescendre quand un ticket s'ajoute.
+_Avoid_: statut, progression, terminé
+
+**Actif** :
+L'état d'un projet sur lequel le développeur travaille, maintenance comprise. L'état par défaut.
+_Avoid_: en cours, ouvert
+
+**Archivé** :
+L'état d'un projet que le développeur a rangé parce qu'il n'y travaille plus activement ; décidé à la main, réversible, sans lien avec l'avancement. Le client garde la lecture de tout ce qui est publié. Retirer l'accès est une autre action.
+_Avoid_: terminé, clos, fini, supprimé
+
 ### Les outils
 
 **Connexion** :
@@ -132,6 +146,7 @@ _Avoid_: deadline, échéance, ETA
 | Terme | Dans le code |
 |---|---|
 | Développeur / Client | `User.accountKind` |
+| Avancement | `Project.progressPercentage` |
 | Propriétaire | `ProjectMember.isAdmin` |
 | Board | `BoardConnection` |
 | Document source | `SourceDocument` |
