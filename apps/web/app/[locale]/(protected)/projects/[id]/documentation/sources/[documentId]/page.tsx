@@ -2,7 +2,6 @@
 
 import {
   AlertCircle,
-  ArrowLeft,
   Download,
   ExternalLink,
   FileText,
@@ -14,7 +13,8 @@ import { RemoveDocumentDialog } from "@/features/documentation/components/remove
 import { DocumentStatus } from "@/features/documentation/components/document-status";
 import { useSourceDocument } from "@/features/documentation/hooks";
 import { useProject } from "@/features/projects/hooks";
-import { Link, useRouter } from "@/i18n/navigation";
+import { useRouter } from "@/i18n/navigation";
+import { BackLink } from "@/shared/components/page-header";
 import { Button } from "@/shared/components/ui/button";
 import { Skeleton } from "@/shared/components/ui/skeleton";
 import { useCurrentUser } from "@/shared/hooks/use-current-user";
@@ -60,14 +60,8 @@ export default function SourceDocumentPage({
   const item = document.data;
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6">
-      <Link
-        href={`/projects/${id}/documentation/sources`}
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" />
-        {t("back")}
-      </Link>
+    <div className="flex w-full max-w-4xl flex-col gap-6">
+      <BackLink href={`/projects/${id}/documentation/sources`}>{t("back")}</BackLink>
 
       <article className="overflow-hidden rounded-xl border border-border bg-card">
         <header className="flex flex-col gap-4 border-b border-border px-6 py-5 sm:flex-row sm:items-start sm:justify-between">

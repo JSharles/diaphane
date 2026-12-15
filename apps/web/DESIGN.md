@@ -415,7 +415,7 @@ Icons: `app/favicon.ico`, `app/icon.svg` (a Cobalt rounded square with a Lait pe
 
 ### Workspace (Graphite)
 
-Nav § 6. Content max 1120 px, padding 24 px (48 px from 1024 px). Page header: breadcrumb in
+Nav § 6. Content max 92.5rem on every page, padding 24 px (48 px from 1024 px); pages cap their own content aligned left, never centred, so the way back (BackLink) and the title sit at the same place everywhere. Page header: breadcrumb in
 `ui-meta` `text-3`, title `voice-page`, primary action on the right. Sections separated by a
 hairline and 40 px. Card grid 1 → 2 → 3 columns, gap 20 px.
 
