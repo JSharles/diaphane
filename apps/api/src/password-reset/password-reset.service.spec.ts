@@ -1,4 +1,4 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, Logger } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import type { MailerService } from '../mailer/mailer.service';
 import {
@@ -117,6 +117,42 @@ describe('PasswordResetService', () => {
       await expect(
         service.request({ email: 'sophie@cabinet.fr' }),
       ).resolves.toBeUndefined();
+    });
+
+    describe('when the email cannot be sent', () => {
+      const originalEnv = process.env.NODE_ENV;
+      let warn: jest.SpyInstance;
+
+      beforeEach(() => {
+        prisma.user.findUnique.mockResolvedValue(client);
+        mailer.sendPasswordReset.mockRejectedValue(new Error('down'));
+        warn = jest
+          .spyOn(Logger.prototype, 'warn')
+          .mockImplementation(() => undefined);
+      });
+
+      afterEach(() => {
+        process.env.NODE_ENV = originalEnv;
+        warn.mockRestore();
+      });
+
+      it('prints the link in local dev so the flow can be tested', async () => {
+        process.env.NODE_ENV = 'development';
+
+        await service.request({ email: 'sophie@cabinet.fr' });
+
+        expect(warn).toHaveBeenCalledWith(
+          expect.stringMatching(/reset-password\?token=/),
+        );
+      });
+
+      it('never prints the link in production', async () => {
+        process.env.NODE_ENV = 'production';
+
+        await service.request({ email: 'sophie@cabinet.fr' });
+
+        expect(warn).not.toHaveBeenCalledWith(expect.stringMatching(/token=/));
+      });
     });
   });
 
